@@ -144,11 +144,7 @@ deployt. Danach stellt ein erneuter Lauf von `deploy.yml` die Seite wieder her.
 
 ## Analytics
 
-`index.html` enthält ein vorbereitetes Snippet für
-[GoatCounter](https://www.goatcounter.com) (cookielose Reichweitenmessung). Solange
-dort der Platzhalter steht, wird das Script gar nicht erst geladen — die Seite ist
-im Auslieferungszustand vollständig tracking- und cookiefrei. Zum Aktivieren den
-Platzhalter durch den eigenen Site-Code ersetzen.
+Die Seite setzt keine Cookies und bindet keine Analyse- oder Tracking-Dienste ein.
 
 ## Kontakt
 

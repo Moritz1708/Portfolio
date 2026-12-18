@@ -144,11 +144,7 @@ workflow (`workflow_dispatch`) that deploys a static maintenance page. Re-runnin
 
 ## Analytics
 
-`index.html` contains a prepared snippet for
-[GoatCounter](https://www.goatcounter.com) (cookieless analytics). As long as the
-placeholder is in place the script is never even loaded — as shipped, the site is
-entirely free of tracking and cookies. To enable it, replace the placeholder with
-your own site code.
+The site sets no cookies and includes no analytics or tracking services.
 
 ## Contact
 

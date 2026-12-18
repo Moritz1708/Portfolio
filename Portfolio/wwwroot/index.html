@@ -89,21 +89,6 @@
         });
         navigator.serviceWorker.register('service-worker.js', { updateViaCache: 'none' });
     </script>
-
-    <!-- Cookielose Reichweitenmessung (GoatCounter). Erst aktiv, sobald ein echter
-         Site-Code (siehe https://www.goatcounter.com) den Platzhalter ersetzt —
-         solange der Platzhalter drin steht, wird das Script gar nicht erst geladen. -->
-    <script>
-        (function () {
-            const code = '[PLATZHALTER-GOATCOUNTER-CODE]';
-            if (code.includes('PLATZHALTER')) return;
-            const s = document.createElement('script');
-            s.async = true;
-            s.src = '//gc.zgo.at/count.js';
-            s.dataset.goatcounter = 'https://' + code + '.goatcounter.com/count';
-            document.body.appendChild(s);
-        })();
-    </script>
 </body>
 
 </html>

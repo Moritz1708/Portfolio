@@ -4,8 +4,27 @@
     {
       "name": "portfolio-dev",
       "runtimeExecutable": "dotnet",
-      "runtimeArgs": ["run", "--project", "Portfolio", "--launch-profile", "http"],
+      "runtimeArgs": [
+        "run",
+        "--project",
+        "Portfolio",
+        "--launch-profile",
+        "http"
+      ],
       "port": 5162
+    },
+    {
+      "name": "portfolio-https",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": [
+        "run",
+        "--project",
+        "Portfolio",
+        "--launch-profile",
+        "https"
+      ],
+      "port": 7191,
+      "url": "https://localhost:7191"
     }
   ]
 }
