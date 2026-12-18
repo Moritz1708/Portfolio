@@ -6,7 +6,7 @@ Personal portfolio site of Moritz Waldau (IT consultant focused on .NET and the 
 cloud). A single-page application built with **Blazor WebAssembly** and served
 entirely as static files from Azure Static Web Apps — no backend, no database.
 
-**Live:** https://moritzwaldau.github.io/Portfolio/
+**Live:** https://moritzwaldau.de
 
 ## Features
 
@@ -146,6 +146,32 @@ The site runs on [Azure Static Web Apps](https://learn.microsoft.com/azure/stati
 
    While the secret is missing, `deploy.yml` only builds and skips the deployment.
 
+### Custom domain
+
+The site is set up for `https://moritzwaldau.de` (canonical links, sitemap, Open Graph
+tags; constant `SiteContent.SiteUrl`). The domain is connected once in the Azure
+portal rather than in Bicep, because validation depends on DNS records at the domain
+registrar:
+
+1. Check that the site works on its `*.azurestaticapps.net` address.
+2. Static Web App → **Custom domains** → **+ Add** → *Custom domain on other DNS*,
+   enter `moritzwaldau.de`, choose **TXT** validation and generate the code.
+3. Create the TXT record at the registrar. Copy host and value exactly as the portal
+   shows them.
+4. Point the apex domain at the app: an `ALIAS`/`ANAME` record to the
+   `*.azurestaticapps.net` address if the registrar supports it, otherwise an `A`
+   record to the `stableInboundIP` (portal → Overview → *JSON View*).
+5. Add a `CNAME` for `www` to the `*.azurestaticapps.net` address and add
+   `www.moritzwaldau.de` as a second custom domain.
+6. Mark `moritzwaldau.de` as **default** so that `www` and the `azurestaticapps.net`
+   address redirect to it (check first that the Free plan offers this).
+7. If the zone already has `CAA` records, add `0 issue "digicert.com"`; otherwise
+   Azure cannot issue the certificate.
+
+DNS changes can take up to 48 hours. Run
+[`pages-redirect.yml`](.github/workflows/pages-redirect.yml) only once
+`https://moritzwaldau.de` loads with a valid certificate (see below).
+
 ### Workflows
 
 [`deploy.yml`](.github/workflows/deploy.yml) runs on every push to `master` and on
@@ -166,6 +192,12 @@ controls the SPA fallback, caching and security headers.
 
 [`offline.yml`](.github/workflows/offline.yml) is a manually triggered workflow that
 deploys a maintenance page. Running `deploy.yml` again restores the site.
+
+[`pages-redirect.yml`](.github/workflows/pages-redirect.yml) replaces the old GitHub
+Pages site (`https://moritz1708.github.io/Portfolio/`) with a redirect to
+`https://moritzwaldau.de`, keeping the path. A bundled service worker clears the cached
+old app for returning visitors. Keep GitHub Pages enabled afterwards, or the redirect
+goes away.
 
 > **Testing after a deploy:** the service worker caches aggressively. A hard reload
 > (`Ctrl`+`Shift`+`R`) shows the new version.

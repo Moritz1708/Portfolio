@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://moritzwaldau.github.io/Portfolio/sitemap.xml
+Sitemap: https://moritzwaldau.de/sitemap.xml

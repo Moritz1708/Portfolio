@@ -4,6 +4,7 @@
 @if (Project is not { } project)
 {
     <PageTitle>@Chrome.NotFoundTitle – @SiteContent.Name</PageTitle>
+    <PageMeta NoIndex="true" />
     <section class="section page-top">
         <div class="container">
             <h1>@Chrome.NotFoundTitle</h1>
@@ -15,6 +16,7 @@
 else
 {
     <PageTitle>@project.Title – @SiteContent.Name</PageTitle>
+    <PageMeta Path="@($"/projekte/{project.Slug}")" />
 
     <article class="case">
         <header class="case-head page-top">

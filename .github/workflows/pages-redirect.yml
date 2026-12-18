@@ -1,0 +1,84 @@
+name: Redirect GitHub Pages to custom domain
+
+# Replaces the old GitHub Pages site (https://moritz1708.github.io/Portfolio/)
+# with a redirect to the custom domain. Run this once, only after the custom
+# domain serves the site with a valid certificate. Keep GitHub Pages enabled
+# afterwards: disabling it would also remove the redirect.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  TARGET: https://moritzwaldau.de
+
+jobs:
+  redirect:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Create redirect site
+        run: |
+          mkdir -p dist
+          cat > dist/index.html << 'HTMLEOF'
+          <!DOCTYPE html>
+          <html lang="de">
+          <head>
+            <meta charset="utf-8" />
+            <meta name="robots" content="noindex" />
+            <link rel="canonical" href="__TARGET__/" />
+            <meta http-equiv="refresh" content="0; url=__TARGET__/" />
+            <title>Moritz Waldau – Portfolio</title>
+            <script>
+              // Keep the path below /Portfolio/, the query and the hash.
+              var path = location.pathname.replace(/^\/Portfolio/, '') || '/';
+              location.replace('__TARGET__' + path + location.search + location.hash);
+            </script>
+          </head>
+          <body>
+            <p>Diese Seite ist umgezogen: <a href="__TARGET__/">__TARGET__</a></p>
+          </body>
+          </html>
+          HTMLEOF
+          sed -i "s|__TARGET__|${TARGET}|g" dist/index.html
+          # GitHub Pages serves 404.html for every unknown path (deep links).
+          cp dist/index.html dist/404.html
+
+          # The old site was a PWA. Returning visitors still have its service
+          # worker, which would keep serving the cached app. This replacement
+          # clears its caches, unregisters itself and reloads open pages, so
+          # they then reach the redirect above.
+          cat > dist/service-worker.js << 'JSEOF'
+          self.addEventListener('install', () => self.skipWaiting());
+          self.addEventListener('activate', (event) => {
+            event.waitUntil((async () => {
+              const keys = await caches.keys();
+              await Promise.all(keys.map((key) => caches.delete(key)));
+              await self.registration.unregister();
+              const clients = await self.clients.matchAll({ type: 'window' });
+              clients.forEach((client) => client.navigate(client.url));
+            })());
+          });
+          JSEOF
+
+          touch dist/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
