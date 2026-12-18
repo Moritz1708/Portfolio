@@ -14,7 +14,7 @@
 
             <div class="btn-row contact-actions">
                 <a class="btn btn-primary" href="mailto:@SiteContent.Email">@Chrome.EmailCta</a>
-                <button type="button" class="btn btn-secondary" @onclick="CopyEmail" aria-label="@Chrome.CopyEmailLabel">
+                <button type="button" class="btn btn-secondary" @onclick="CopyEmail">
                     <Icon Name="@(_copied ? "check" : "copy")" />
                     @(_copied ? Chrome.CopiedToast : Chrome.CopyEmailLabel)
                 </button>

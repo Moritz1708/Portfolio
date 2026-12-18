@@ -25,7 +25,7 @@
                         <ProjectDiagram Graphic="@project.Graphic" />
                     </figure>
 
-                    <ul class="tag-list feature-tech" role="list" aria-label="Tech-Stack">
+                    <ul class="tag-list feature-tech" role="list">
                         @foreach (var tech in project.Technologies)
                         {
                             <li><TechChip Name="@tech" /></li>
@@ -51,7 +51,7 @@
                     <article class="project-item">
                         <h4>@project.Title</h4>
                         <p>@project.Description</p>
-                        <ul class="tag-list" role="list" aria-label="Technologien">
+                        <ul class="tag-list" role="list">
                             @foreach (var tech in project.Technologies)
                             {
                                 <li><TechChip Name="@tech" /></li>

@@ -31,7 +31,6 @@ entirely as static files from GitHub Pages — no backend, no database.
 | Styling | Custom CSS design system (design tokens, `@layer`), scoped CSS (`*.razor.css`) |
 | Scripts | Vanilla JS as ES modules (`wwwroot/js/`), interop via `window.portfolio` |
 | Fonts | Inter, self-hosted as WOFF2 |
-| Icons | Tech logos as an SVG sprite (Devicon, MIT / Simple Icons, CC0) |
 | PWA | `service-worker.js` / `service-worker.published.js` |
 | Hosting | GitHub Pages via GitHub Actions |
 
