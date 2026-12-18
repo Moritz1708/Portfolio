@@ -1,29 +1,37 @@
 name: Take site offline
 
+# Replaces the production site with a maintenance page.
+# To bring the site back, run "Deploy to Azure Static Web Apps" again.
+
 on:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: swa-production
   cancel-in-progress: false
 
 jobs:
   offline:
     runs-on: ubuntu-latest
     environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      name: production
 
     steps:
-      - name: Create offline page
+      - name: Create maintenance page
         run: |
           mkdir -p dist
-          touch dist/.nojekyll
+          cat > dist/staticwebapp.config.json << 'JSONEOF'
+          {
+            "navigationFallback": { "rewrite": "/index.html" },
+            "globalHeaders": {
+              "Cache-Control": "no-cache",
+              "X-Robots-Tag": "noindex"
+            }
+          }
+          JSONEOF
           cat > dist/index.html << 'HTMLEOF'
           <!DOCTYPE html>
           <html lang="de">
@@ -33,79 +41,39 @@ jobs:
             <meta name="robots" content="noindex, nofollow" />
             <title>Moritz Waldau – Wartung</title>
             <style>
-              *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
               body {
-                min-height: 100svh;
+                margin: 0;
+                min-height: 100vh;
                 display: grid;
                 place-items: center;
-                background: #0a1628;
-                background-image:
-                  radial-gradient(ellipse 60% 50% at 20% 30%, rgba(30,80,160,0.35) 0%, transparent 70%),
-                  radial-gradient(ellipse 50% 40% at 80% 70%, rgba(10,50,120,0.25) 0%, transparent 70%);
-                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-                color: #e8eef8;
+                background: #fafaf9;
+                color: #34373c;
+                font: 1rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
               }
-
-              .card {
-                text-align: center;
-                padding: 3rem 2.5rem;
-                max-width: 440px;
-                width: 90%;
-                background: rgba(255,255,255,0.06);
-                border: 1px solid rgba(255,255,255,0.12);
-                border-radius: 20px;
-                backdrop-filter: blur(16px) saturate(160%);
-                -webkit-backdrop-filter: blur(16px) saturate(160%);
-                box-shadow: 0 8px 40px rgba(0,0,0,0.4);
-              }
-
-              .icon {
-                font-size: 3rem;
-                margin-bottom: 1.25rem;
-                display: block;
-                opacity: 0.85;
-              }
-
-              h1 {
-                font-size: 1.5rem;
-                font-weight: 600;
-                letter-spacing: 0.01em;
-                margin-bottom: 0.75rem;
-              }
-
-              p {
-                font-size: 1rem;
-                color: rgba(232,238,248,0.7);
-                line-height: 1.6;
-              }
-
-              .name {
-                margin-top: 2rem;
-                font-size: 0.8rem;
-                letter-spacing: 0.12em;
-                text-transform: uppercase;
-                color: rgba(255,255,255,0.35);
+              main { max-width: 32rem; padding: 2rem; }
+              h1 { margin: 0 0 0.5rem; font-size: 1.5rem; color: #16181b; }
+              p { margin: 0; }
+              @media (prefers-color-scheme: dark) {
+                body { background: #141517; color: #c8cbd0; }
+                h1 { color: #f1f2f3; }
               }
             </style>
           </head>
           <body>
-            <div class="card">
-              <span class="icon">🛠️</span>
-              <h1>Seite vorübergehend offline</h1>
+            <main>
+              <h1>Moritz Waldau</h1>
               <p>Die Seite wird gerade gewartet und ist in Kürze wieder erreichbar.</p>
-              <p class="name">Moritz Waldau</p>
-            </div>
+            </main>
           </body>
           </html>
           HTMLEOF
-          cp dist/index.html dist/404.html
 
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Deploy maintenance page
+        uses: Azure/static-web-apps-deploy@v1
         with:
-          path: dist
-
-      - name: Deploy offline page
-        id: deployment
-        uses: actions/deploy-pages@v4
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: dist
+          output_location: ''
+          skip_app_build: true
+          skip_api_build: true

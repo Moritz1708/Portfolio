@@ -17,4 +17,10 @@
     <ServiceWorker Include="wwwroot\service-worker.js" PublishedContent="wwwroot\service-worker.published.js" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Template for Azure Static Web Apps; the deploy workflow fills in the CSP hashes
+         and writes it into the published wwwroot (see build/write-swa-config.py). -->
+    <Content Update="staticwebapp.config.json" CopyToOutputDirectory="Never" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
 </Project>
