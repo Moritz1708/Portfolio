@@ -4,7 +4,7 @@
 
 Persönliche Portfolio-Website von Moritz Waldau (IT-Consultant, Schwerpunkt .NET und
 Azure Cloud). Single-Page-Anwendung auf Basis von **Blazor WebAssembly**, komplett
-statisch ausgeliefert über GitHub Pages — kein Backend, keine Datenbank.
+statisch ausgeliefert über Azure Static Web Apps — kein Backend, keine Datenbank.
 
 **Live:** https://moritzwaldau.github.io/Portfolio/
 
@@ -32,7 +32,7 @@ statisch ausgeliefert über GitHub Pages — kein Backend, keine Datenbank.
 | Scripts | Vanilla-JS als ES-Module (`wwwroot/js/`), Interop über `window.portfolio` |
 | Fonts | Inter, selbst gehostet als WOFF2 |
 | PWA | `service-worker.js` / `service-worker.published.js` |
-| Hosting | GitHub Pages via GitHub Actions |
+| Hosting | Azure Static Web Apps (Bicep), Deployment per GitHub Actions |
 
 ## Lokal starten
 
@@ -124,20 +124,48 @@ Initialen-Avatar.
 
 ## Deployment
 
-Jeder Push auf `master` startet
-[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). Der Workflow:
+Die Seite läuft auf [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/)
+(Free-Tarif).
 
-1. setzt `<base href="/" />` in `index.html` auf `/Portfolio/` (Unterpfad von
-   GitHub Pages),
-2. baut mit `dotnet publish -c Release`,
-3. kopiert `index.html` nach `404.html` (SPA-Fallback für Deep Links),
-4. legt `.nojekyll` an, damit die `_framework/`-Dateien nicht von Jekyll
-   gefiltert werden,
-5. veröffentlicht das Ergebnis auf GitHub Pages.
+### Einmalige Einrichtung
 
-Zusätzlich gibt es [`offline.yml`](.github/workflows/offline.yml) — ein manuell
-auslösbarer Workflow (`workflow_dispatch`), der eine statische Wartungsseite
-deployt. Danach stellt ein erneuter Lauf von `deploy.yml` die Seite wieder her.
+1. Ressource anlegen (Infrastruktur in [`infra/main.bicep`](infra/main.bicep)):
+
+   ```powershell
+   az group create --name rg-portfolio --location westeurope
+   az deployment group create --resource-group rg-portfolio --parameters infra/main.bicepparam
+   ```
+
+2. Deployment-Token auslesen und als GitHub-Secret `AZURE_STATIC_WEB_APPS_API_TOKEN`
+   hinterlegen:
+
+   ```powershell
+   az staticwebapp secrets list --name stapp-portfolio --resource-group rg-portfolio --query properties.apiKey -o tsv | gh secret set AZURE_STATIC_WEB_APPS_API_TOKEN
+   ```
+
+   Solange das Secret fehlt, baut `deploy.yml` nur und überspringt das Deployment.
+
+### Workflows
+
+[`deploy.yml`](.github/workflows/deploy.yml) läuft bei jedem Push auf `master` und
+bei Pull Requests:
+
+1. baut mit `dotnet publish -c Release`,
+2. erzeugt mit [`build/write-swa-config.py`](build/write-swa-config.py) die
+   `staticwebapp.config.json` im veröffentlichten `wwwroot`. Das Skript trägt die
+   SHA-256-Hashes der Inline-Skripte aus `index.html` in die Content-Security-Policy
+   ein, weil sich die Import-Map bei jedem Build ändert,
+3. lädt das Ergebnis mit `Azure/static-web-apps-deploy` hoch.
+
+Pull Requests bekommen eine eigene Vorschau-Umgebung, deren URL die Action als
+Kommentar in den PR schreibt. Beim Schließen des PRs wird sie wieder entfernt.
+
+Die Vorlage [`Portfolio/staticwebapp.config.json`](Portfolio/staticwebapp.config.json)
+regelt SPA-Fallback, Caching und Sicherheits-Header.
+
+[`offline.yml`](.github/workflows/offline.yml) ist ein manuell auslösbarer Workflow,
+der eine Wartungsseite deployt. Ein erneuter Lauf von `deploy.yml` stellt die Seite
+wieder her.
 
 > **Hinweis beim Testen nach einem Deploy:** Der Service Worker cached aggressiv.
 > Ein Hard Reload (`Strg`+`Umschalt`+`R`) zeigt die neue Version.
