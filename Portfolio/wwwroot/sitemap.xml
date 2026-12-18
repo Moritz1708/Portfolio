@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-        <loc>https://moritzwaldau.de/</loc>
+        <loc>https://mw-software-solutions.de/</loc>
         <priority>1.0</priority>
     </url>
     <url>
-        <loc>https://moritzwaldau.de/impressum</loc>
+        <loc>https://mw-software-solutions.de/impressum</loc>
         <priority>0.3</priority>
     </url>
     <url>
-        <loc>https://moritzwaldau.de/datenschutz</loc>
+        <loc>https://mw-software-solutions.de/datenschutz</loc>
         <priority>0.3</priority>
     </url>
     <url>
-        <loc>https://moritzwaldau.de/projekte/ordersphere</loc>
+        <loc>https://mw-software-solutions.de/projekte/ordersphere</loc>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://moritzwaldau.de/projekte/employeemanagementsystem</loc>
+        <loc>https://mw-software-solutions.de/projekte/employeemanagementsystem</loc>
         <priority>0.7</priority>
     </url>
 </urlset>

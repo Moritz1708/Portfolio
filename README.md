@@ -6,7 +6,7 @@ Persönliche Portfolio-Website von Moritz Waldau (IT-Consultant, Schwerpunkt .NE
 Azure Cloud). Single-Page-Anwendung auf Basis von **Blazor WebAssembly**, komplett
 statisch ausgeliefert über Azure Static Web Apps — kein Backend, keine Datenbank.
 
-**Live:** https://moritzwaldau.de
+**Live:** https://mw-software-solutions.de
 
 ## Features
 
@@ -147,29 +147,29 @@ Die Seite läuft auf [Azure Static Web Apps](https://learn.microsoft.com/azure/s
 
 ### Eigene Domain
 
-Die Seite ist für `https://moritzwaldau.de` eingerichtet (Canonical-Links, Sitemap,
+Die Seite ist für `https://mw-software-solutions.de` eingerichtet (Canonical-Links, Sitemap,
 Open-Graph-Tags; Konstante `SiteContent.SiteUrl`). Die Domain wird einmalig im
 Azure-Portal verbunden, nicht per Bicep, weil die Prüfung von DNS-Einträgen beim
 Domain-Anbieter abhängt:
 
 1. Prüfen, dass die Seite unter ihrer `*.azurestaticapps.net`-Adresse läuft.
 2. Static Web App → **Custom domains** → **+ Add** → *Custom domain on other DNS*,
-   `moritzwaldau.de` eintragen, Validierung per **TXT** wählen und den Code erzeugen.
+   `mw-software-solutions.de` eintragen, Validierung per **TXT** wählen und den Code erzeugen.
 3. Beim Domain-Anbieter den TXT-Eintrag anlegen. Host und Wert genau so übernehmen,
    wie das Portal sie anzeigt.
 4. Die Apex-Domain auf die App zeigen lassen: ein `ALIAS`/`ANAME`-Eintrag auf die
    `*.azurestaticapps.net`-Adresse, falls der Anbieter das kann, sonst ein `A`-Eintrag
    auf die `stableInboundIP` (Portal → Übersicht → *JSON View*).
 5. `www` als `CNAME` auf die `*.azurestaticapps.net`-Adresse setzen und
-   `www.moritzwaldau.de` als zweite Custom Domain hinzufügen.
-6. `moritzwaldau.de` als **Default** markieren, damit `www` und die
+   `www.mw-software-solutions.de` als zweite Custom Domain hinzufügen.
+6. `mw-software-solutions.de` als **Default** markieren, damit `www` und die
    `azurestaticapps.net`-Adresse dorthin weiterleiten (vorher prüfen, ob das im
    Free-Tarif angeboten wird).
 7. Falls die Zone bereits `CAA`-Einträge hat, `0 issue "digicert.com"` ergänzen, sonst
    kann Azure kein Zertifikat ausstellen.
 
 DNS-Änderungen können bis zu 48 Stunden brauchen. Erst wenn
-`https://moritzwaldau.de` mit gültigem Zertifikat erreichbar ist, den Workflow
+`https://mw-software-solutions.de` mit gültigem Zertifikat erreichbar ist, den Workflow
 [`pages-redirect.yml`](.github/workflows/pages-redirect.yml) starten (siehe unten).
 
 ### Workflows
@@ -196,7 +196,7 @@ wieder her.
 
 [`pages-redirect.yml`](.github/workflows/pages-redirect.yml) ersetzt die alte
 GitHub-Pages-Seite (`https://moritz1708.github.io/Portfolio/`) durch eine
-Weiterleitung auf `https://moritzwaldau.de`, inklusive Pfad. Ein mitgelieferter
+Weiterleitung auf `https://mw-software-solutions.de`, inklusive Pfad. Ein mitgelieferter
 Service Worker räumt bei wiederkehrenden Besuchern die zwischengespeicherte alte App
 ab. GitHub Pages danach aktiviert lassen, sonst entfällt die Weiterleitung.
 

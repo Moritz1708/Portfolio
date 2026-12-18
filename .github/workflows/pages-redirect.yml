@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  TARGET: https://moritzwaldau.de
+  TARGET: https://mw-software-solutions.de
 
 jobs:
   redirect:
