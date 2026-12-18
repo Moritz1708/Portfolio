@@ -1,0 +1,78 @@
+@inherits LocalizedComponentBase
+
+@*
+    Schwebende Glas-Navigation + Fullscreen-Menü für Mobilgeräte.
+    Auf/Zu, Scrollspy-Indikator und Hide-on-scroll übernimmt js/nav.js (delegierte Listener),
+    damit das Menü unabhängig vom Blazor-Render-Zyklus reagiert.
+*@
+<header class="site-header">
+    <nav class="nav-shell" aria-label="@Chrome.NavLabel">
+        <a class="brand" href="." data-magnetic="0.2">
+            <span class="brand-mark" aria-hidden="true">MW</span>
+            <span class="brand-name">@SiteContent.Name</span>
+        </a>
+
+        <div class="nav-links">
+            <span class="nav-indicator" aria-hidden="true"></span>
+            <ul role="list">
+                @foreach (var (href, label) in Links)
+                {
+                    <li><a class="nav-link" href="@href" data-nav-link>@label</a></li>
+                }
+            </ul>
+        </div>
+
+        <div class="nav-actions">
+            <button type="button" class="icon-btn nav-cmdk" data-cmdk-open aria-label="@Chrome.CmdkOpenLabel" title="@Chrome.CmdkOpenLabel">
+                <Icon Name="search" />
+            </button>
+            <LanguageSwitch Class="nav-lang" />
+            <ThemeToggle />
+            <a class="btn btn-primary btn-sm nav-cta" href="#kontakt" data-magnetic="0.25">
+                @Chrome.NavContact
+                <Icon Name="arrow-up-right" Class="icon-lift" />
+            </a>
+            <button type="button" class="menu-toggle" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false" aria-label="@Chrome.MenuOpen">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<div id="mobile-menu" class="mobile-menu">
+    <div class="mobile-menu-glow" aria-hidden="true"></div>
+    <nav class="mobile-menu-inner" aria-label="@Chrome.NavLabel">
+        <ol class="mobile-links" role="list">
+            @foreach (var ((href, label), index) in AllLinks.Select((l, i) => (l, i)))
+            {
+                <li>
+                    <a href="@href" data-nav-link>
+                        <span class="mobile-link" data-menu-item>
+                            <span class="mobile-num">@((index + 1).ToString("00"))</span>
+                            @label
+                        </span>
+                    </a>
+                </li>
+            }
+        </ol>
+        <div class="mobile-menu-foot" data-menu-item>
+            <LanguageSwitch />
+            <ThemeToggle />
+            <SocialLinks IncludeEmail="true" />
+        </div>
+    </nav>
+</div>
+
+@code {
+    private static IEnumerable<(string Href, string Label)> Links =>
+    [
+        ("#ueber-mich", Chrome.NavAbout),
+        ("#schwerpunkte", Chrome.NavFocus),
+        ("#projekte", Chrome.NavProjects),
+        ("#werdegang", Chrome.NavCareer),
+        ("#skills", Chrome.NavSkills),
+    ];
+
+    private static IEnumerable<(string Href, string Label)> AllLinks => Links.Append(("#kontakt", Chrome.NavContact));
+}

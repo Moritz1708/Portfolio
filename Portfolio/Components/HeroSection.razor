@@ -1,0 +1,104 @@
+@inherits LocalizedComponentBase
+
+<section id="start" class="hero" data-animate>
+    <div class="hero-aurora" aria-hidden="true" data-hero="0" data-hero-from="fade">
+        <span class="aurora-blob a1 loop"></span>
+        <span class="aurora-blob a2 loop"></span>
+        <span class="aurora-blob a3 loop"></span>
+        <span class="aurora-pointer"></span>
+    </div>
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-fade" aria-hidden="true"></div>
+
+    <div class="container hero-inner">
+        <div class="hero-copy">
+            <p class="hero-badge" data-hero="1">
+                <span class="live-dot" aria-hidden="true"></span>
+                @C.HeroBadge
+            </p>
+
+            <h1 class="hero-name" data-intro-split>
+                <span class="hero-name-line"><AnimatedText Text="@FirstName" Mode="chars" /></span>
+                <span class="hero-name-line hero-name-accent gradient-text gradient-text-animated" data-hero="1" data-hero-from="wipe">@LastName</span>
+            </h1>
+
+            <p class="hero-lead" data-hero="2">
+                <span>@Chrome.HeroLeadIn</span>
+                <span class="rotator" data-rotator @key="C">
+                    @foreach (var word in C.HeroWords)
+                    {
+                        <span class="rot-word gradient-text">@word</span>
+                    }
+                </span>
+            </p>
+
+            <p class="hero-tagline" data-hero="3">@C.Tagline</p>
+
+            <div class="hero-actions" data-hero="4">
+                <a class="btn btn-primary btn-lg" href="#kontakt" data-magnetic>
+                    @Chrome.HeroCtaContact
+                    <Icon Name="arrow-right" Class="icon-slide" />
+                </a>
+                <a class="btn btn-ghost btn-lg" href="#projekte" data-magnetic>
+                    @Chrome.HeroCtaProjects
+                </a>
+            </div>
+
+            <SocialLinks Class="hero-socials" />
+        </div>
+
+        <div class="hero-visual" data-hero="3" data-hero-from="scale">
+            <div class="hero-orbit">
+                <div class="orbit orbit-outer loop">
+                    @foreach (var (tech, index) in OuterOrbit.Select((t, i) => (t, i)))
+                    {
+                        <span class="orbit-item" style="--a: @(index * 360 / OuterOrbit.Count)deg">
+                            <span class="orbit-counter">
+                                <span class="orbit-chip loop" style="--brand: @tech.Logo.BrandColor" title="@tech.Name"><TechLogo Name="@tech.Name" /></span>
+                            </span>
+                        </span>
+                    }
+                </div>
+                <div class="orbit orbit-inner loop">
+                    @foreach (var (tech, index) in InnerOrbit.Select((t, i) => (t, i)))
+                    {
+                        <span class="orbit-item" style="--a: @(index * 360 / InnerOrbit.Count + 45)deg">
+                            <span class="orbit-counter">
+                                <span class="orbit-chip loop" style="--brand: @tech.Logo.BrandColor" title="@tech.Name"><TechLogo Name="@tech.Name" /></span>
+                            </span>
+                        </span>
+                    }
+                </div>
+                <div class="hero-avatar">
+                    <div class="avatar-ring loop" aria-hidden="true"></div>
+                    <div class="avatar-core">
+                        @if (SiteContent.IsProvided(SiteContent.PortraitPath))
+                        {
+                            <img src="@SiteContent.PortraitPath" alt="Porträt von @SiteContent.Name" />
+                        }
+                        else
+                        {
+                            <span class="avatar-initials" aria-hidden="true">@SiteContent.Initials</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a class="scroll-hint" href="#ueber-mich" data-hero="5" data-hero-from="fade">
+        <span class="mouse" aria-hidden="true"><span class="wheel"></span></span>
+        <span>@Chrome.ScrollHint</span>
+    </a>
+</section>
+
+@code {
+    private static readonly string FirstName = SiteContent.Name.Split(' ')[0];
+    private static readonly string LastName = SiteContent.Name[(FirstName.Length + 1)..];
+
+    private static readonly IReadOnlyList<(string Name, TechLogoInfo Logo)> InnerOrbit =
+        TechLogos.Showcase.Where(t => t.Name is ".NET" or "C#" or "Azure" or "Blazor").ToList();
+
+    private static readonly IReadOnlyList<(string Name, TechLogoInfo Logo)> OuterOrbit =
+        TechLogos.Showcase.Where(t => t.Name is "Docker" or "GitHub Actions" or "PostgreSQL" or "Claude Code" or "GitHub Copilot" or "MCP" or "Redis").ToList();
+}

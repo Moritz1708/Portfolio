@@ -1,0 +1,24 @@
+@page "/not-found"
+@* NotFoundPage des Routers bekommt kein DefaultLayout — Layout daher explizit setzen. *@
+@layout MainLayout
+@inherits LocalizedComponentBase
+
+<PageTitle>404 – @SiteContent.Name</PageTitle>
+
+<section class="section page-top not-found">
+    <div class="container nf-inner">
+        <div class="nf-visual" data-animate>
+            <MeshBrokenGraphic />
+        </div>
+        <p class="nf-code" aria-hidden="true"><span class="glitch loop" data-text="404">404</span></p>
+        <h1>@Chrome.NotFoundTitle</h1>
+        <p class="nf-lead">@Chrome.NotFoundLead</p>
+        <div class="nf-actions">
+            <a class="btn btn-primary btn-lg" href="." data-magnetic>
+                <Icon Name="arrow-left" />
+                @Chrome.NotFoundHome
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#projekte" data-magnetic>@Chrome.NotFoundProjects</a>
+        </div>
+    </div>
+</section>

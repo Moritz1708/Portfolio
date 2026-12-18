@@ -1,0 +1,103 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+
+<a class="skip-link" href="#main-content">@SiteContent.Current.Chrome.SkipLink</a>
+
+<NavMenu />
+
+<main id="main-content" tabindex="-1">
+    @Body
+</main>
+
+<SiteFooter />
+
+<button type="button" class="icon-btn back-to-top" data-back-to-top data-magnetic
+        aria-label="@SiteContent.Current.Chrome.BackToTopLabel">
+    <svg class="ring" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="24" pathLength="1" /></svg>
+    <Icon Name="arrow-up" />
+</button>
+
+<CommandPalette />
+
+@code {
+    protected override void OnInitialized()
+    {
+        // Der Blazor-Router scrollt bei Anker-Links (z.B. /#projekte) nicht selbst zur Sektion.
+        Nav.LocationChanged += OnLocationChanged;
+        SiteContent.LanguageChanged += OnLanguageChanged;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+        {
+            return;
+        }
+
+        try
+        {
+            await InitLanguageAsync();
+            // Blendet den Intro-Loader aus und startet die Hero-Animation (js/main.js).
+            await JS.InvokeVoidAsync("portfolio.appReady");
+            await ScrollToFragmentAsync();
+        }
+        catch (JSException)
+        {
+            // js/main.js nicht geladen — Seite bleibt ohne Animationen voll benutzbar.
+        }
+    }
+
+    private void OnLanguageChanged() => InvokeAsync(StateHasChanged);
+
+    private async Task InitLanguageAsync()
+    {
+        string? stored = null;
+        try
+        {
+            stored = await JS.InvokeAsync<string?>("localStorage.getItem", "lang");
+        }
+        catch (JSException)
+        {
+            // localStorage gesperrt (z.B. privater Modus) — Browsersprache entscheidet.
+        }
+
+        var english = stored switch
+        {
+            "en" => true,
+            "de" => false,
+            _ => (await JS.InvokeAsync<string>("portfolio.getBrowserLanguage")).StartsWith("en", StringComparison.OrdinalIgnoreCase),
+        };
+        SiteContent.SetLanguage(english);
+        await JS.InvokeVoidAsync("portfolio.setLanguage", english ? "en" : "de", false);
+    }
+
+    private async void OnLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e)
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("portfolio.onRouteChange");
+            await ScrollToFragmentAsync();
+        }
+        catch (JSException)
+        {
+            // Interop-API fehlt — Navigation funktioniert trotzdem.
+        }
+    }
+
+    private async Task ScrollToFragmentAsync()
+    {
+        var fragment = new Uri(Nav.Uri).Fragment;
+        if (fragment.Length > 1)
+        {
+            await JS.InvokeVoidAsync("portfolio.scrollToFragment", fragment[1..]);
+        }
+    }
+
+    public void Dispose()
+    {
+        Nav.LocationChanged -= OnLocationChanged;
+        SiteContent.LanguageChanged -= OnLanguageChanged;
+    }
+}

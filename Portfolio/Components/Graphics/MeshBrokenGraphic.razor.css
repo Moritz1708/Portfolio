@@ -1,0 +1,59 @@
+.mesh {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.link {
+    fill: none;
+    stroke: var(--border-strong);
+    stroke-width: 1.5;
+}
+
+.link-broken {
+    stroke: var(--danger);
+    stroke-dasharray: 4 7;
+    opacity: 0.55;
+    animation: dash-flow 1.2s linear infinite;
+}
+
+.node {
+    fill: var(--surface-2);
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 40%, transparent));
+}
+
+.broken-core {
+    fill: color-mix(in srgb, var(--danger) 18%, var(--surface-2));
+    stroke: var(--danger);
+    stroke-width: 1.5;
+    animation: blink-danger 1.4s ease-in-out infinite;
+}
+
+.broken-ring {
+    fill: none;
+    stroke: var(--danger);
+    stroke-width: 1;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ping 2s var(--ease-out) infinite;
+}
+
+.broken-x {
+    stroke: var(--danger);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
+
+.packet {
+    fill: var(--accent-2);
+    filter: drop-shadow(0 0 5px var(--accent-2));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .packets {
+        display: none;
+    }
+}

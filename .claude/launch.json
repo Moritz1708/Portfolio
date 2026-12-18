@@ -4,7 +4,7 @@
     {
       "name": "portfolio-dev",
       "runtimeExecutable": "dotnet",
-      "runtimeArgs": ["run", "--project", "TestApp", "--launch-profile", "http"],
+      "runtimeArgs": ["run", "--project", "Portfolio", "--launch-profile", "http"],
       "port": 5162
     }
   ]

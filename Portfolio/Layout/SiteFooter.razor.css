@@ -1,0 +1,147 @@
+.site-footer {
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(4rem, 8vw, 6rem);
+    border-top: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--bg-raised), var(--bg));
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+.footer-glow {
+    position: absolute;
+    left: 50%;
+    bottom: -30rem;
+    width: 70rem;
+    height: 40rem;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, var(--aurora-1), var(--aurora-3) 45%, transparent);
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.footer-top {
+    position: relative;
+    display: grid;
+    gap: 2.5rem;
+}
+
+@media (min-width: 48rem) {
+    .footer-top {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .footer-cta {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 64rem) {
+    .footer-top {
+        grid-template-columns: 1.8fr 1fr 1fr 1fr;
+    }
+
+    .footer-cta {
+        grid-column: auto;
+    }
+}
+
+.footer-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.footer-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--heading);
+    font: 700 clamp(1.1rem, 0.85rem + 1vw, 1.55rem)/1.25 var(--font-display);
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+    transition: background-size 0.5s var(--ease-out), color 0.3s;
+}
+
+.footer-email:hover {
+    background-size: 100% 2px;
+    color: var(--accent);
+}
+
+.footer-email ::deep .icon {
+    transition: transform 0.4s var(--ease-out);
+}
+
+.footer-email:hover ::deep .icon {
+    transform: translate(3px, -3px);
+}
+
+.footer-heading {
+    margin-bottom: 1rem;
+    font: 600 0.75rem/1.2 var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--heading);
+}
+
+.footer-col ul {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer-col a {
+    transition: color 0.25s var(--ease-out), padding 0.3s var(--ease-out);
+}
+
+.footer-col a:hover {
+    color: var(--heading);
+    padding-left: 0.3rem;
+}
+
+.footer-toggles {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+/* Riesige Wortmarke (Zeichen splittet js/motion.js) */
+.footer-wordmark {
+    position: relative;
+    margin-top: clamp(3rem, 7vw, 5rem);
+    padding-inline: 1vw;
+    text-align: center;
+    white-space: nowrap;
+    user-select: none;
+    font: 700 12.2vw/0.9 var(--font-display);
+    letter-spacing: -0.045em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--border-strong);
+    -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+}
+
+.footer-wordmark ::deep .wm-char {
+    transition: color 0.5s var(--ease-out), -webkit-text-stroke-color 0.5s;
+}
+
+.footer-wordmark:hover ::deep .wm-char {
+    color: color-mix(in srgb, var(--accent) 22%, transparent);
+    -webkit-text-stroke-color: var(--accent);
+}
+
+.footer-bottom {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-block: 1.5rem 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+}

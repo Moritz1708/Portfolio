@@ -1,0 +1,37 @@
+@* Endlos laufendes Tech-Logo-Band (zwei Reihen, gegenläufig). Die Liste ist doppelt
+   gerendert, damit die Schleife nahtlos ist; die Kopie ist für Screenreader ausgeblendet. *@
+<section class="tech-marquee" data-marquee aria-label="Tech-Stack">
+    @foreach (var (row, rowIndex) in Rows.Select((r, i) => (r, i)))
+    {
+        <div class="marquee-row">
+            <ul class="marquee-track" role="list" data-direction="@(rowIndex == 1 ? "reverse" : null)" data-duration="@(rowIndex == 1 ? 58 : 48)">
+                @for (var copy = 0; copy < 2; copy++)
+                {
+                    foreach (var tech in row)
+                    {
+                        <li class="marquee-item" aria-hidden="@(copy == 1 ? "true" : null)" style="--brand: @tech.Logo.BrandColor">
+                            @if (tech.Logo.IsWordmark)
+                            {
+                                <TechLogo Name="@tech.Name" Class="is-wordmark" />
+                                <span class="visually-hidden">@tech.Name</span>
+                            }
+                            else
+                            {
+                                <TechLogo Name="@tech.Name" />
+                                <span>@tech.Name</span>
+                            }
+                        </li>
+                    }
+                }
+            </ul>
+        </div>
+    }
+</section>
+
+@code {
+    private static readonly IReadOnlyList<(string Name, TechLogoInfo Logo)>[] Rows =
+    [
+        TechLogos.Showcase.Take(9).ToList(),
+        TechLogos.Showcase.Skip(9).ToList(),
+    ];
+}

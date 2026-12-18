@@ -1,0 +1,94 @@
+@inherits LocalizedComponentBase
+
+<section id="ueber-mich" class="section about">
+    <div class="container">
+        <SectionHeader Kicker="@Copy.AboutKicker" Title="@Copy.AboutTitle" />
+
+        <div class="bento">
+            <article class="bento-tile tile-bio glass spot" data-reveal="scale">
+                <div class="bio-head">
+                    <span class="bio-avatar" aria-hidden="true">@SiteContent.Initials</span>
+                    <div>
+                        <p class="bio-name">@SiteContent.Name</p>
+                        <p class="bio-role"><span class="live-dot" aria-hidden="true"></span>@C.HeroBadge</p>
+                    </div>
+                </div>
+                <p class="bio-text">@C.AboutText</p>
+                <ul class="bio-highlights" role="list">
+                    @foreach (var highlight in C.AboutHighlights)
+                    {
+                        <li class="chip chip-accent"><Icon Name="check" />@highlight</li>
+                    }
+                </ul>
+            </article>
+
+            @foreach (var (stat, index) in C.Stats.Select((s, i) => (s, i)))
+            {
+                <article class="bento-tile tile-stat tile-s@(index + 1) glass spot" data-reveal="scale" data-animate>
+                    <span class="stat-icon"><Icon Name="@stat.Icon" /></span>
+                    <p class="stat-value">
+                        <span class="stat-num" data-count-to="@stat.Value" @key="stat.Value">@stat.Value</span><span class="stat-suffix">@stat.Suffix</span>
+                    </p>
+                    <p class="stat-label">@stat.Label</p>
+                    <svg class="stat-spark" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true">
+                        <path class="draw-path" pathLength="1" d="@Sparklines[index % Sparklines.Length]" />
+                    </svg>
+                </article>
+            }
+
+            <article class="bento-tile tile-code glass" data-reveal="scale">
+                <div class="code-window">
+                    <div class="code-window-bar">
+                        <span class="code-window-dot"></span>
+                        <span class="code-window-dot"></span>
+                        <span class="code-window-dot"></span>
+                        <span class="code-window-tab">moritz.cs</span>
+                    </div>
+                    <div class="code-body" data-typing @key="SiteContent.IsEnglish">
+                        <span class="code-line"><span class="tok-com">// @(SiteContent.IsEnglish ? "Hello there 👋" : "Hallo 👋")</span></span>
+                        <span class="code-line"><span class="tok-kw">var</span> consultant = <span class="tok-kw">new</span> <span class="tok-type">Engineer</span></span>
+                        <span class="code-line">{</span>
+                        <span class="code-line indent"><span class="tok-prop">Name</span> = <span class="tok-str">"@SiteContent.Name"</span>,</span>
+                        <span class="code-line indent"><span class="tok-prop">Role</span> = <span class="tok-str">"@C.JobTitle"</span>,</span>
+                        <span class="code-line indent"><span class="tok-prop">Location</span> = <span class="tok-str">"@(SiteContent.IsEnglish ? "Hanover" : "Hannover")"</span>,</span>
+                        <span class="code-line indent"><span class="tok-prop">Focus</span> = [<span class="tok-str">".NET"</span>, <span class="tok-str">"Azure"</span>, <span class="tok-str">"AI Agents"</span>],</span>
+                        <span class="code-line">};<span class="code-caret" aria-hidden="true"></span></span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="bento-tile tile-hobby glass" data-reveal="scale" data-animate>
+                <MountainGraphic />
+                <div class="hobby-copy">
+                    <h3>@Copy.AboutHobbyTitle</h3>
+                    <p>@C.HobbyText</p>
+                </div>
+            </article>
+
+            <article class="bento-tile tile-ai glass spot" data-reveal="scale" data-animate>
+                <div class="ai-copy">
+                    <span class="tile-icon"><Icon Name="sparkles" /></span>
+                    <h3>@Copy.AboutAiTitle</h3>
+                    <p>@C.AiText</p>
+                    <div class="cluster">
+                        <TechChip Name="Claude Code" />
+                        <TechChip Name="GitHub Copilot" />
+                        <TechChip Name="MCP" />
+                        <TechChip Name="Azure OpenAI" />
+                    </div>
+                </div>
+                <AiFlowGraphic Steps="@C.AiFlowSteps" />
+            </article>
+        </div>
+    </div>
+</section>
+
+@code {
+    private static readonly string[] Sparklines =
+    [
+        "M0 30 C 15 28, 25 22, 38 24 S 60 12, 75 14 S 100 6, 120 4",
+        "M0 32 L 18 30 L 30 20 L 48 24 L 62 12 L 80 16 L 98 6 L 120 3",
+        "M0 28 C 20 30, 30 18, 50 20 S 80 26, 95 12 S 110 8, 120 6",
+        "M0 30 Q 30 30, 45 18 T 90 12 T 120 4",
+    ];
+}

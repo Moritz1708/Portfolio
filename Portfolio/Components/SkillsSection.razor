@@ -1,0 +1,26 @@
+@inherits LocalizedComponentBase
+
+<section id="skills" class="section skills">
+    <div class="container">
+        <SectionHeader Kicker="@Copy.SkillsKicker" Title="@Copy.SkillsTitle" />
+
+        <div class="skills-grid">
+            @foreach (var (group, index) in C.SkillGroups.Select((g, i) => (g, i)))
+            {
+                <article class="skill-card skill-@group.Icon glass spot" data-reveal="scale">
+                    <span class="skill-watermark" aria-hidden="true"><Icon Name="@group.Icon" /></span>
+                    <div class="skill-head">
+                        <span class="skill-icon"><Icon Name="@group.Icon" /></span>
+                        <h3>@group.Title</h3>
+                    </div>
+                    <ul class="skill-list" role="list">
+                        @foreach (var skill in group.Skills)
+                        {
+                            <li><TechChip Name="@skill" /></li>
+                        }
+                    </ul>
+                </article>
+            }
+        </div>
+    </div>
+</section>

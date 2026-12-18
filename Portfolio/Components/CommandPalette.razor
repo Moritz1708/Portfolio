@@ -1,0 +1,208 @@
+@inherits LocalizedComponentBase
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+
+@* Befehlspalette (Strg/Cmd+K). Tastenkürzel und Öffnen-Buttons (data-cmdk-open) verdrahtet js/ui.js. *@
+@if (isOpen)
+{
+    <div class="cmdk-backdrop" @onclick="Close">
+        <div class="cmdk-panel" @onclick:stopPropagation="true" role="dialog" aria-modal="true" aria-label="Command palette">
+            <div class="cmdk-input-row">
+                <Icon Name="search" Class="cmdk-icon" />
+                <input @ref="inputRef" class="cmdk-input" type="text" value="@query" @oninput="OnInput" @onkeydown="OnKeyDown"
+                       placeholder="@Chrome.CmdkPlaceholder" autocomplete="off" spellcheck="false"
+                       role="combobox" aria-expanded="true" aria-controls="cmdk-list" />
+                <kbd class="cmdk-kbd">Esc</kbd>
+            </div>
+            <ul id="cmdk-list" class="cmdk-list" role="listbox">
+                @foreach (var group in filtered.GroupBy(i => i.Group))
+                {
+                    <li class="cmdk-group" role="presentation">@group.Key</li>
+                    @foreach (var item in group)
+                    {
+                        var idx = filtered.IndexOf(item);
+                        <li class="cmdk-item @(idx == activeIndex ? "is-active" : null)" role="option" aria-selected="@(idx == activeIndex)"
+                            @onclick="() => Run(item)" @onmouseenter="() => activeIndex = idx">
+                            <span class="cmdk-item-icon"><Icon Name="@item.Icon" /></span>
+                            <span class="cmdk-item-label">@item.Label</span>
+                            <Icon Name="arrow-right" Class="cmdk-item-go" />
+                        </li>
+                    }
+                }
+                @if (filtered.Count == 0)
+                {
+                    <li class="cmdk-empty">@Chrome.CmdkNoResults</li>
+                }
+            </ul>
+            <div class="cmdk-foot">@Chrome.CmdkHint</div>
+        </div>
+    </div>
+}
+
+@code {
+    private bool isOpen;
+    private bool shouldFocus;
+    private string query = "";
+    private int activeIndex;
+    private ElementReference inputRef;
+    private DotNetObjectReference<CommandPalette>? dotNetRef;
+    private List<CmdItem> allItems = [];
+    private List<CmdItem> filtered = [];
+
+    private sealed record CmdItem(string Label, string Group, string Icon, Action Run);
+
+    protected override void OnInitialized() => BuildItems();
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        try
+        {
+            if (firstRender)
+            {
+                dotNetRef = DotNetObjectReference.Create(this);
+                await JS.InvokeVoidAsync("portfolio.initCommandPalette", dotNetRef);
+            }
+
+            if (shouldFocus)
+            {
+                shouldFocus = false;
+                await JS.InvokeVoidAsync("portfolio.focusElement", inputRef);
+            }
+        }
+        catch (JSException)
+        {
+            // js/main.js nicht geladen — Palette bleibt per Klick bedienbar, nur ohne Tastenkürzel.
+        }
+    }
+
+    protected override void OnLanguageChanged()
+    {
+        BuildItems();
+        base.OnLanguageChanged();
+    }
+
+    private void BuildItems()
+    {
+        var chrome = SiteContent.Current.Chrome;
+        var items = new List<CmdItem>
+        {
+            new(chrome.NavAbout, chrome.CmdkSectionNav, "users", () => GoTo("#ueber-mich")),
+            new(chrome.NavFocus, chrome.CmdkSectionNav, "sparkles", () => GoTo("#schwerpunkte")),
+            new(chrome.NavProjects, chrome.CmdkSectionNav, "layers", () => GoTo("#projekte")),
+            new(chrome.NavCareer, chrome.CmdkSectionNav, "briefcase", () => GoTo("#werdegang")),
+            new(chrome.NavSkills, chrome.CmdkSectionNav, "backend", () => GoTo("#skills")),
+            new(chrome.NavContact, chrome.CmdkSectionNav, "mail", () => GoTo("#kontakt")),
+        };
+
+        foreach (var project in SiteContent.Current.FeaturedProjects)
+        {
+            items.Add(new(project.Title, chrome.CmdkSectionProjects, "architecture", () => GoTo($"projekte/{project.Slug}")));
+        }
+
+        items.Add(new(chrome.CmdkTheme, chrome.CmdkSectionActions, "moon", ToggleTheme));
+        items.Add(new(SiteContent.IsEnglish ? "Deutsch" : "English", chrome.CmdkSectionActions, "languages", ToggleLanguage));
+        items.Add(new(chrome.EmailCta, chrome.CmdkSectionActions, "mail", () => OpenExternal($"mailto:{SiteContent.Email}")));
+
+        if (SiteContent.IsProvided(SiteContent.GitHubUrl))
+        {
+            items.Add(new("GitHub", chrome.CmdkSectionActions, "github", () => OpenExternal(SiteContent.GitHubUrl)));
+        }
+
+        if (SiteContent.IsProvided(SiteContent.LinkedInUrl))
+        {
+            items.Add(new("LinkedIn", chrome.CmdkSectionActions, "linkedin", () => OpenExternal(SiteContent.LinkedInUrl)));
+        }
+
+        allItems = items;
+        Filter();
+    }
+
+    private void Filter()
+    {
+        filtered = string.IsNullOrWhiteSpace(query)
+            ? allItems
+            : allItems.Where(i => i.Label.Contains(query, StringComparison.OrdinalIgnoreCase)).ToList();
+        activeIndex = 0;
+    }
+
+    private void OnInput(ChangeEventArgs e)
+    {
+        query = e.Value?.ToString() ?? "";
+        Filter();
+    }
+
+    private void OnKeyDown(KeyboardEventArgs e)
+    {
+        switch (e.Key)
+        {
+            case "ArrowDown":
+                if (filtered.Count > 0) activeIndex = (activeIndex + 1) % filtered.Count;
+                break;
+            case "ArrowUp":
+                if (filtered.Count > 0) activeIndex = (activeIndex - 1 + filtered.Count) % filtered.Count;
+                break;
+            case "Enter":
+                if (filtered.Count > 0) Run(filtered[activeIndex]);
+                break;
+            case "Escape":
+                Close();
+                break;
+        }
+    }
+
+    private void Run(CmdItem item)
+    {
+        Close();
+        item.Run();
+    }
+
+    private void Open()
+    {
+        query = "";
+        BuildItems();
+        isOpen = true;
+        shouldFocus = true;
+    }
+
+    private void Close() => isOpen = false;
+
+    private void GoTo(string url) => Nav.NavigateTo(url);
+
+    private void ToggleTheme() => _ = JS.InvokeVoidAsync("portfolio.toggleTheme");
+
+    private void ToggleLanguage()
+    {
+        SiteContent.SetLanguage(!SiteContent.IsEnglish);
+        _ = JS.InvokeVoidAsync("portfolio.setLanguage", SiteContent.IsEnglish ? "en" : "de");
+    }
+
+    private void OpenExternal(string url) => _ = JS.InvokeVoidAsync("open", url, "_blank", "noopener");
+
+    [JSInvokable]
+    public void Toggle()
+    {
+        if (isOpen)
+        {
+            Close();
+        }
+        else
+        {
+            Open();
+        }
+        StateHasChanged();
+    }
+
+    [JSInvokable]
+    public void CloseIfOpen()
+    {
+        if (!isOpen) return;
+        Close();
+        StateHasChanged();
+    }
+
+    public override void Dispose()
+    {
+        base.Dispose();
+        dotNetRef?.Dispose();
+    }
+}

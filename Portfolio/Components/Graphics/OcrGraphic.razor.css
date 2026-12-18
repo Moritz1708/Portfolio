@@ -1,0 +1,71 @@
+.mini { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.id {
+    fill: color-mix(in srgb, var(--accent) 8%, var(--surface-2));
+    stroke: var(--border-strong);
+}
+
+.photo { fill: color-mix(in srgb, var(--text-muted) 18%, transparent); }
+.photo-f { fill: color-mix(in srgb, var(--text-muted) 40%, transparent); }
+
+.field {
+    fill: color-mix(in srgb, var(--text-muted) 35%, transparent);
+    animation: field-hit 3.2s ease-in-out infinite;
+}
+
+.f2 { animation-delay: 0.35s; }
+.f3 { animation-delay: 0.7s; }
+
+@keyframes field-hit {
+    0%, 20%, 100% { fill: color-mix(in srgb, var(--text-muted) 35%, transparent); }
+    30%, 60% { fill: var(--accent-2); }
+}
+
+.mrz {
+    fill: var(--text-muted);
+    font: 600 7.5px/1 var(--font-mono);
+    letter-spacing: 0.08em;
+}
+
+.beam {
+    fill: var(--accent-2);
+    filter: drop-shadow(0 0 8px var(--accent-2));
+    animation: ocr-scan 3.2s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes ocr-scan {
+    from { transform: translateY(0); }
+    to { transform: translateY(100px); }
+}
+
+.flow {
+    fill: none;
+    stroke: var(--accent-2);
+    stroke-width: 2;
+    stroke-dasharray: 4 5;
+    animation: dash-flow 0.9s linear infinite;
+}
+
+.json-box {
+    fill: var(--code-bg);
+    stroke: var(--accent-soft-border);
+}
+
+.brace {
+    fill: var(--code-kw);
+    font: 700 14px/1 var(--font-mono);
+}
+
+.out {
+    fill: var(--code-str);
+    opacity: 0.25;
+    animation: out-fill 3.2s ease-in-out infinite;
+}
+
+.o2 { fill: var(--code-type); animation-delay: 0.35s; }
+.o3 { fill: var(--code-prop); animation-delay: 0.7s; }
+
+@keyframes out-fill {
+    0%, 30%, 100% { opacity: 0.25; }
+    45%, 80% { opacity: 1; }
+}

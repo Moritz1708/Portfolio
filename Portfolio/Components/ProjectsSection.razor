@@ -1,0 +1,96 @@
+@inherits LocalizedComponentBase
+
+<section id="projekte" class="section projects">
+    <div class="container">
+        <SectionHeader Kicker="@Copy.ProjectsKicker" Title="@Copy.ProjectsTitle" Intro="@Copy.ProjectsIntro" />
+
+        <div class="features">
+            @foreach (var (project, index) in C.FeaturedProjects.Select((p, i) => (p, i)))
+            {
+                <article class="project-feature @(index % 2 == 1 ? "is-flipped" : null)">
+                    <div class="feature-copy" data-reveal="up">
+                        <div class="feature-meta">
+                            <span class="feature-index">@((index + 1).ToString("00"))</span>
+                            <span class="chip chip-accent">@project.Kicker</span>
+                        </div>
+                        <h3 class="feature-title">@TextBreaks.CamelCase(project.Title)</h3>
+                        <GitHubActivityBadge Repo="@RepoPath(project)" />
+                        <p class="feature-text">@project.Description</p>
+                        <ul class="feature-list" role="list">
+                            @foreach (var highlight in project.Highlights)
+                            {
+                                <li><span class="check" aria-hidden="true"><Icon Name="check" /></span>@highlight</li>
+                            }
+                        </ul>
+                        <div class="feature-tech">
+                            @foreach (var tech in project.Technologies)
+                            {
+                                <TechChip Name="@tech" />
+                            }
+                        </div>
+                        <div class="feature-actions">
+                            <a class="btn btn-primary" href="@("projekte/" + project.Slug)" data-magnetic>
+                                @Chrome.ProjectDetailMore
+                                <Icon Name="arrow-right" Class="icon-slide" />
+                            </a>
+                            <a class="btn btn-ghost" href="@project.RepoUrl" target="_blank" rel="noopener" data-magnetic>
+                                <Icon Name="github" />
+                                @Chrome.ViewOnGitHub
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="feature-visual" data-reveal="@(index % 2 == 1 ? "left" : "right")">
+                        <a class="diagram-panel glass" href="@("projekte/" + project.Slug)" data-animate
+                           data-cursor-label="@Chrome.CursorView" aria-label="@($"{Chrome.ProjectDetailMore}: {project.Title}")">
+                            <div class="panel-chrome">
+                                <span class="live-dot" aria-hidden="true"></span>
+                                <span>@project.Slug/architecture.svg</span>
+                                <span class="spacer"></span>
+                                <Icon Name="arrow-up-right" />
+                            </div>
+                            <div class="diagram-body">
+                                <ProjectDiagram Graphic="@project.Graphic" />
+                            </div>
+                            <p class="diagram-caption">@Chrome.DiagramCaption</p>
+                        </a>
+                    </div>
+                </article>
+            }
+        </div>
+
+        <h3 class="projects-subtitle" data-reveal>@Copy.ProjectsSecondaryTitle</h3>
+
+        <div class="project-grid">
+            @foreach (var project in C.Projects)
+            {
+                <article class="project-card glass spot" data-reveal="up" data-animate>
+                    <div class="project-card-graphic">
+                        <ProjectCardGraphic Graphic="@project.Graphic" />
+                    </div>
+                    <div class="project-card-body">
+                        <h4>@project.Title</h4>
+                        <p>@project.Description</p>
+                        <div class="project-card-tech">
+                            @foreach (var tech in project.Technologies)
+                            {
+                                <TechChip Name="@tech" />
+                            }
+                        </div>
+                        @if (project.Link is not null)
+                        {
+                            <a class="btn btn-ghost btn-sm" href="@project.Link" target="_blank" rel="noopener">
+                                @Chrome.ViewProject
+                                <Icon Name="arrow-up-right" Class="icon-lift" />
+                            </a>
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+@code {
+    private static string RepoPath(FeaturedProject project) => project.RepoUrl.Replace("https://github.com/", "");
+}
