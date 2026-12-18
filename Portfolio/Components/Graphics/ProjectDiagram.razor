@@ -1,0 +1,14 @@
+@* Wählt das Architekturdiagramm eines Featured-Projekts anhand seines Graphic-Keys. *@
+@switch (Graphic)
+{
+    case "orderSphere":
+        <OrderSphereDiagram />
+        break;
+    case "employeeManagement":
+        <EmployeeManagementDiagram />
+        break;
+}
+
+@code {
+    [Parameter, EditorRequired] public string Graphic { get; set; } = "";
+}

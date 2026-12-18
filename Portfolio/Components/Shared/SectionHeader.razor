@@ -1,0 +1,19 @@
+@* Einheitlicher Sektionskopf: Kicker, animierte Headline (SplitText) und optionales Intro. *@
+<header class="section-head @(Center ? "is-center" : null)">
+    <p class="kicker" data-reveal="fade"><span class="kicker-dot" aria-hidden="true"></span>@Kicker</p>
+    <h2 class="section-title"><AnimatedText Text="@Title" /></h2>
+    @if (!string.IsNullOrWhiteSpace(Intro))
+    {
+        <p class="section-intro" data-reveal>@Intro</p>
+    }
+</header>
+
+@code {
+    [Parameter, EditorRequired] public string Kicker { get; set; } = "";
+
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+
+    [Parameter] public string? Intro { get; set; }
+
+    [Parameter] public bool Center { get; set; }
+}

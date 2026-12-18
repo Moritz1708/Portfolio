@@ -1,0 +1,84 @@
+.tech-marquee {
+    position: relative;
+    display: grid;
+    gap: 0.9rem;
+    padding-block: 2.2rem;
+    border-block: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg-raised) 70%, transparent);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.marquee-row {
+    overflow: hidden;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    animation: marquee 48s linear infinite;
+}
+
+.marquee-track[data-direction="reverse"] {
+    animation-direction: reverse;
+    animation-duration: 58s;
+}
+
+/* Mit GSAP übernimmt js/motion.js (inkl. Scroll-Boost) */
+.motion-ready .marquee-track {
+    animation: none;
+}
+
+.marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.75rem 1.3rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: var(--glass);
+    color: var(--text-muted);
+    font: 600 0.95rem/1 var(--font-display);
+    white-space: nowrap;
+    transition: color 0.3s var(--ease-out), border-color 0.3s var(--ease-out), background-color 0.3s;
+}
+
+.marquee-item ::deep .tech-logo {
+    width: 1.35rem;
+    height: 1.35rem;
+    transition: color 0.3s var(--ease-out);
+}
+
+.marquee-item ::deep .tech-logo.is-wordmark {
+    width: 3.2rem;
+    height: 1.35rem;
+}
+
+.marquee-item:hover {
+    color: var(--heading);
+    border-color: color-mix(in srgb, var(--brand) 50%, transparent);
+    background: color-mix(in srgb, var(--brand) 10%, var(--glass));
+}
+
+.marquee-item:hover ::deep .tech-logo {
+    color: var(--brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: auto;
+        padding-inline: var(--gutter);
+        animation: none;
+    }
+
+    .marquee-item[aria-hidden="true"] {
+        display: none;
+    }
+}

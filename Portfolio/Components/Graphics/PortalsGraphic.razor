@@ -1,0 +1,33 @@
+@* Beraterportale: tausende Nutzer, die zwei Anwendungen mit Java-Backend nutzen. *@
+<svg class="mini" viewBox="0 0 320 160" aria-hidden="true" focusable="false">
+    <g class="users">
+        @foreach (var (x, y, d) in Users)
+        {
+            <line x1="@x" y1="@y" x2="160" y2="80" class="beam loop" style="--d: @d" />
+        }
+        @foreach (var (x, y, d) in Users)
+        {
+            <circle cx="@x" cy="@y" r="4" class="user pop loop" style="--d: @d" />
+        }
+    </g>
+    <g class="hub pop" style="--d: 0.2">
+        <circle cx="160" cy="80" r="34" class="hub-ring loop" />
+        <circle cx="160" cy="80" r="26" class="hub-core" />
+        <text x="160" y="85" class="hub-num">13k+</text>
+    </g>
+</svg>
+
+@code {
+    // Kreisförmig verteilte Nutzer-Punkte (Werte als Strings: kulturunabhängiger Dezimalpunkt).
+    private static readonly (string X, string Y, string D)[] Users = Enumerable.Range(0, 16)
+        .Select(i =>
+        {
+            var angle = i / 16.0 * Math.PI * 2;
+            var radius = i % 2 == 0 ? 68 : 54;
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            return ((160 + Math.Cos(angle) * radius * 1.9).ToString("0.0", inv),
+                    (80 + Math.Sin(angle) * radius).ToString("0.0", inv),
+                    (i * 0.12).ToString("0.00", inv));
+        })
+        .ToArray();
+}

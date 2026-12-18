@@ -1,0 +1,32 @@
+@inherits LocalizedComponentBase
+
+<section id="kontakt" class="section contact">
+    <div class="container">
+        <div class="contact-panel glass" data-reveal="scale" data-animate>
+            <div class="contact-radar" aria-hidden="true">
+                <span class="ring loop"></span>
+                <span class="ring loop"></span>
+                <span class="ring loop"></span>
+            </div>
+            <div class="contact-aurora" aria-hidden="true"></div>
+
+            <div class="contact-content">
+                <SectionHeader Kicker="@Copy.ContactKicker" Title="@Copy.ContactTitle" Intro="@Copy.ContactIntro" Center="true" />
+
+                <div class="contact-actions">
+                    <a class="btn btn-primary btn-lg" href="mailto:@SiteContent.Email" data-magnetic>
+                        <Icon Name="mail" />
+                        @Chrome.EmailCta
+                    </a>
+                    <button type="button" class="btn btn-ghost btn-lg contact-copy" data-copy="@SiteContent.Email"
+                            data-copied-label="@Chrome.CopiedToast" aria-label="@Chrome.CopyEmailLabel" data-magnetic>
+                        <span class="mono">@SiteContent.Email</span>
+                        <Icon Name="copy" />
+                    </button>
+                </div>
+
+                <SocialLinks Class="contact-socials" />
+            </div>
+        </div>
+    </div>
+</section>

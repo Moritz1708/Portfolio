@@ -361,3 +361,34 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+##
+## Ergänzungen zur Visual-Studio-Vorlage
+##
+
+# JetBrains Rider / IntelliJ
+# (.idea/ ist der Rider-Gegenpart zu .vs/ — reine lokale IDE-Metadaten)
+.idea/
+.idea.*/
+*.iml
+*.ipr
+*.iws
+*.sln.iml
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+.fleet/
+
+# Weitere Editoren
+.vscode/
+*.code-workspace
+
+# Tooling-Artefakte
+.playwright-mcp/
+graphify-out/
+
+# Betriebssystem
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini

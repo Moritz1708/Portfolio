@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Druckansicht (Lebenslauf als PDF über den Browser-Druckdialog).
+   Eingebunden mit media="print" — wirkt nur beim Drucken.
+   ========================================================================== */
+:root {
+    color-scheme: light;
+    --bg: #fff;
+    --text: #222;
+    --text-muted: #444;
+    --heading: #000;
+    --border: #ccc;
+    --accent: #1d4fd8;
+}
+
+html, body {
+    background: #fff !important;
+    color: #222 !important;
+}
+
+body::before,
+body::after,
+#boot-loader,
+.site-header,
+.mobile-menu,
+.back-to-top,
+#scroll-progress,
+.cursor-dot,
+.cursor-ring,
+.toast,
+.skip-link,
+.hero-aurora,
+.hero-canvas,
+.hero-orbit,
+.hero-actions,
+.scroll-hint,
+.tech-marquee,
+.cmdk-trigger,
+.cmdk-backdrop,
+.btn,
+.icon-btn,
+.theme-toggle,
+.lang-switch,
+.social-links,
+.site-footer,
+.gh-badge,
+.bento-graphic,
+.project-visual,
+.project-card-graphic,
+.contact-radar {
+    display: none !important;
+}
+
+main {
+    padding-top: 0 !important;
+}
+
+.section {
+    padding-block: 1rem !important;
+    break-inside: avoid;
+}
+
+.glass,
+.bento-tile,
+.focus-card,
+.project-card,
+.project-feature,
+.timeline-card,
+.skill-card,
+.contact-panel {
+    background: none !important;
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    break-inside: avoid;
+}
+
+.gradient-text,
+.split,
+h1, h2, h3 {
+    color: #000 !important;
+    -webkit-text-fill-color: #000 !important;
+    background: none !important;
+}
+
+[data-reveal],
+[data-split],
+[data-hero] {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+.chip {
+    background: #f2f2f2 !important;
+    border-color: #ccc !important;
+    color: #222 !important;
+}
+
+a {
+    color: #222 !important;
+    text-decoration: underline;
+}

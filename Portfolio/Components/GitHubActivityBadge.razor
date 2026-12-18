@@ -1,0 +1,63 @@
+@inherits LocalizedComponentBase
+
+@if (stats is not null)
+{
+    <p class="gh-badge">
+        <span class="live-dot" aria-hidden="true"></span>
+        @if (stats.StargazersCount > 0)
+        {
+            <Icon Name="star" />
+            <span>@stats.StargazersCount</span>
+            <span aria-hidden="true">·</span>
+        }
+        <span>@UpdatedText</span>
+    </p>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public string Repo { get; set; } = "";
+
+    private RepoStats? stats;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(5) };
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("MoritzWaldau-Portfolio");
+            client.DefaultRequestHeaders.Accept.Add(
+                new System.Net.Http.Headers.MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
+            stats = await client.GetFromJsonAsync<RepoStats>($"https://api.github.com/repos/{Repo}");
+        }
+        catch
+        {
+            // GitHub-API nicht erreichbar oder Rate-Limit erreicht — Badge bleibt einfach unsichtbar.
+            stats = null;
+        }
+    }
+
+    private string UpdatedText
+    {
+        get
+        {
+            if (stats is null) return "";
+            var days = (int)(DateTime.UtcNow - stats.PushedAt).TotalDays;
+            return days switch
+            {
+                <= 0 => Chrome.GitHubUpdatedToday,
+                1 => Chrome.GitHubUpdatedYesterday,
+                _ => string.Format(Chrome.GitHubUpdatedDaysAgo, days),
+            };
+        }
+    }
+
+    private sealed class RepoStats
+    {
+        [System.Text.Json.Serialization.JsonPropertyName("stargazers_count")]
+        public int StargazersCount { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("pushed_at")]
+        public DateTime PushedAt { get; set; }
+    }
+}

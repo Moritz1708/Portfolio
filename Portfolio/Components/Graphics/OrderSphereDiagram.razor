@@ -1,0 +1,119 @@
+@inherits LocalizedComponentBase
+
+@*
+    OrderSphere-Architektur: Client → YARP/BFF → 8 Services (je eigene PostgreSQL) → Azure Service Bus
+    → Infrastruktur. Kanten zeichnen sich beim Sichtbarwerden, Knoten ploppen auf, Datenpakete
+    (SMIL animateMotion) zeigen den Nachrichtenfluss. Tooltips über <title>.
+*@
+<svg class="diagram" viewBox="0 8 740 400" role="img" aria-label="@AriaLabel">
+    <defs>
+        <linearGradient id="os-bus" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" class="stop-a" />
+            <stop offset="0.5" class="stop-b" />
+            <stop offset="1" class="stop-c" />
+        </linearGradient>
+    </defs>
+
+    @* Kanten *@
+    <g class="edges">
+        <path class="edge draw-path" pathLength="1" style="--d: 0.1" d="M230 47 H275" />
+        <path class="edge edge-dashed pop" style="--d: 0.6" d="M445 47 H490" />
+        @for (var i = 0; i < Services.Length; i++)
+        {
+            <path class="edge draw-path" pathLength="1" style="--d: @Delay(0.3, i)" d="@GatewayEdge(i)" />
+            <path class="edge draw-path" pathLength="1" style="--d: @Delay(0.9, i)" d="@BusEdge(i)" />
+        }
+        <path class="edge draw-path" pathLength="1" style="--d: 1.5" d="M114 286 V346" />
+        <path class="edge draw-path" pathLength="1" style="--d: 1.6" d="M360 286 V346" />
+        <path class="edge draw-path" pathLength="1" style="--d: 1.7" d="M606 286 V346" />
+        <path class="edge edge-dashed edge-ai pop" style="--d: 1.9" d="M706 170 C 736 200, 736 330, 706 369" />
+    </g>
+
+    @* Knoten: Client, Gateway, Auth0 *@
+    <g class="node pop" style="--d: 0">
+        <title>Blazor WebAssembly · MudBlazor</title>
+        <rect x="60" y="24" width="170" height="46" rx="12" />
+        <text x="145" y="47">Blazor WASM</text>
+    </g>
+    <g class="node node-accent pop" style="--d: 0.15">
+        <title>YARP Reverse Proxy · Backend-for-Frontend</title>
+        <rect x="275" y="24" width="170" height="46" rx="12" />
+        <text x="360" y="47">YARP · BFF</text>
+    </g>
+    <g class="node pop" style="--d: 0.3">
+        <title>Auth0 Login</title>
+        <rect x="490" y="24" width="170" height="46" rx="12" />
+        <text x="575" y="47">Auth0</text>
+    </g>
+
+    @* 8 Services, jeweils mit eigener Datenbank *@
+    @for (var i = 0; i < Services.Length; i++)
+    {
+        var x = 14 + i * 88;
+        <g class="node node-service pop" style="--d: @Delay(0.5, i)">
+            <title>@Services[i] Service · PostgreSQL</title>
+            <rect x="@x" y="140" width="76" height="60" rx="11" />
+            <text x="@(x + 38)" y="160">@Services[i]</text>
+            <g class="db">
+                <ellipse cx="@(x + 38)" cy="176" rx="9" ry="3" />
+                <path d="M@(x + 29) 176 v9 a9 3 0 0 0 18 0 v-9" />
+            </g>
+        </g>
+    }
+
+    @* Service Bus *@
+    <g class="bus pop" style="--d: 1.1">
+        <title>Azure Service Bus · Outbox/Inbox-Pattern</title>
+        <rect x="14" y="248" width="692" height="38" rx="19" />
+        <text x="360" y="267">Azure Service Bus · Outbox / Inbox</text>
+    </g>
+
+    @* Infrastruktur *@
+    <g class="node pop" style="--d: 1.6">
+        <title>Redis HybridCache</title>
+        <rect x="14" y="346" width="200" height="46" rx="12" />
+        <text x="114" y="369">Redis HybridCache</text>
+    </g>
+    <g class="node pop" style="--d: 1.7">
+        <title>OpenTelemetry · .NET Aspire</title>
+        <rect x="260" y="346" width="200" height="46" rx="12" />
+        <text x="360" y="369">OpenTelemetry · Aspire</text>
+    </g>
+    <g class="node node-ai pop" style="--d: 1.8">
+        <title>Azure OpenAI · MCP-Server</title>
+        <rect x="506" y="346" width="200" height="46" rx="12" />
+        <text x="606" y="369">Azure OpenAI · MCP</text>
+    </g>
+
+    @* Datenpakete *@
+    <g class="packets">
+        <circle class="packet" r="3.5"><animateMotion dur="1.6s" repeatCount="indefinite" path="M230 47 H275" /></circle>
+        <circle class="packet" r="3.5"><animateMotion dur="2.4s" begin="0.4s" repeatCount="indefinite" path="@GatewayEdge(0)" /></circle>
+        <circle class="packet" r="3.5"><animateMotion dur="2.1s" begin="1s" repeatCount="indefinite" path="@GatewayEdge(2)" /></circle>
+        <circle class="packet" r="3.5"><animateMotion dur="2.6s" begin="1.6s" repeatCount="indefinite" path="@GatewayEdge(5)" /></circle>
+        <circle class="packet packet-alt" r="3.5"><animateMotion dur="1.1s" begin="0.5s" repeatCount="indefinite" path="@BusEdge(2)" /></circle>
+        <circle class="packet packet-alt" r="3.5"><animateMotion dur="5s" repeatCount="indefinite" path="M40 267 H680" /></circle>
+        <circle class="packet packet-alt" r="3.5"><animateMotion dur="1.2s" begin="2.2s" repeatCount="indefinite" path="M492 248 V200" /></circle>
+        <circle class="packet packet-alt" r="3.5"><animateMotion dur="1.3s" begin="3s" repeatCount="indefinite" path="M580 248 V200" /></circle>
+        <circle class="packet packet-ai" r="3.5"><animateMotion dur="2.6s" begin="0.8s" repeatCount="indefinite" path="M706 170 C 736 200, 736 330, 706 369" /></circle>
+        <circle class="packet" r="3.5"><animateMotion dur="1.4s" begin="1.4s" repeatCount="indefinite" path="M606 286 V346" /></circle>
+    </g>
+</svg>
+
+@code {
+    private static readonly string[] Services =
+        ["Catalog", "Basket", "Ordering", "Payment", "UserProfile", "Notification", "Webhooks", "Advisory"];
+
+    private string AriaLabel => SiteContent.IsEnglish
+        ? "OrderSphere architecture: Blazor client, YARP gateway with BFF, eight microservices each with its own PostgreSQL database, Azure Service Bus, Redis, OpenTelemetry and Azure OpenAI."
+        : "OrderSphere-Architektur: Blazor-Client, YARP-Gateway mit BFF, acht Microservices mit je eigener PostgreSQL-Datenbank, Azure Service Bus, Redis, OpenTelemetry und Azure OpenAI.";
+
+    private static int Center(int i) => 52 + i * 88;
+
+    private static string GatewayEdge(int i) => $"M360 70 C360 105, {Center(i)} 105, {Center(i)} 140";
+
+    private static string BusEdge(int i) => $"M{Center(i)} 200 V248";
+
+    private static string Delay(double start, int i) =>
+        (start + i * 0.06).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
+}

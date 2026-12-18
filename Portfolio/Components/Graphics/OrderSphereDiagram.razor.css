@@ -1,0 +1,106 @@
+.diagram {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.edge {
+    fill: none;
+    stroke: var(--border-strong);
+    stroke-width: 1.4;
+}
+
+.edge-dashed {
+    stroke-dasharray: 5 6;
+    animation: dash-flow 1.6s linear infinite;
+}
+
+.edge-ai {
+    stroke: var(--accent-3);
+}
+
+.node rect,
+.bus rect {
+    fill: var(--surface-2);
+    stroke: var(--border-strong);
+    stroke-width: 1;
+    transition: fill 0.3s, stroke 0.3s;
+}
+
+.node text,
+.bus text {
+    fill: var(--heading);
+    font: 600 12px/1 var(--font-sans);
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+}
+
+.node-service text {
+    font-size: 10px;
+}
+
+.node-accent rect {
+    stroke: var(--accent);
+    fill: color-mix(in srgb, var(--accent) 14%, var(--surface-2));
+}
+
+.node-ai rect {
+    stroke: var(--accent-3);
+    fill: color-mix(in srgb, var(--accent-3) 14%, var(--surface-2));
+}
+
+.node:hover rect {
+    stroke: var(--accent-2);
+    fill: color-mix(in srgb, var(--accent-2) 16%, var(--surface-2));
+}
+
+.db ellipse,
+.db path {
+    fill: none;
+    stroke: var(--accent-2);
+    stroke-width: 1.2;
+    opacity: 0.85;
+}
+
+.bus rect {
+    fill: url(#os-bus);
+    stroke: color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+.stop-a { stop-color: color-mix(in srgb, var(--accent) 22%, var(--surface-2)); }
+.stop-b { stop-color: color-mix(in srgb, var(--accent-2) 18%, var(--surface-2)); }
+.stop-c { stop-color: color-mix(in srgb, var(--accent-3) 22%, var(--surface-2)); }
+
+.packet {
+    fill: var(--accent-2);
+    filter: drop-shadow(0 0 4px var(--accent-2));
+}
+
+.packet-alt {
+    fill: var(--accent);
+    filter: drop-shadow(0 0 4px var(--accent));
+}
+
+.packet-ai {
+    fill: var(--accent-3);
+    filter: drop-shadow(0 0 4px var(--accent-3));
+}
+
+/* Pakete erst zeigen, wenn das Diagramm gezeichnet ist */
+.packets {
+    opacity: 0;
+    transition: opacity 0.6s var(--ease-out) 2s;
+}
+
+[data-inview] .packets,
+:root:not(.motion-ready) .packets {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .packets {
+        display: none;
+    }
+}

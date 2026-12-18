@@ -32,10 +32,10 @@ jobs:
 
       - name: Set base href for GitHub Pages
         run: |
-          sed -i 's|<base href="/" />|<base href="/Portfolio/" />|g' TestApp/wwwroot/index.html
+          sed -i 's|<base href="/" />|<base href="/Portfolio/" />|g' Portfolio/wwwroot/index.html
 
       - name: Publish
-        run: dotnet publish TestApp/TestApp.csproj -c Release -o publish
+        run: dotnet publish Portfolio/Portfolio.csproj -c Release -o publish
 
       - name: Fix SPA routing (404 → index fallback)
         run: cp publish/wwwroot/index.html publish/wwwroot/404.html

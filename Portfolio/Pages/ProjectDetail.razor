@@ -1,0 +1,150 @@
+@page "/projekte/{Slug}"
+@inherits LocalizedComponentBase
+
+@if (Project is not { } project)
+{
+    <PageTitle>@Chrome.NotFoundTitle – @SiteContent.Name</PageTitle>
+    <section class="section page-top case-missing">
+        <div class="container text-center">
+            <h1>@Chrome.NotFoundTitle</h1>
+            <p class="case-lead">@Chrome.NotFoundLead</p>
+            <a class="btn btn-primary btn-lg" href="#projekte">@Chrome.NotFoundProjects</a>
+        </div>
+    </section>
+}
+else
+{
+    <PageTitle>@project.Title – @SiteContent.Name</PageTitle>
+
+    <article class="case">
+        <header class="case-hero page-top">
+            <div class="case-aurora" aria-hidden="true"></div>
+            <div class="container">
+                <a class="btn btn-link case-back" href="#projekte">
+                    <Icon Name="arrow-left" />
+                    @Chrome.ProjectDetailBack
+                </a>
+                <div class="case-meta" data-reveal="fade">
+                    <span class="chip chip-accent">@project.Kicker</span>
+                    <GitHubActivityBadge Repo="@RepoPath(project)" />
+                </div>
+                <h1 class="case-title"><AnimatedText Text="@TextBreaks.CamelCase(project.Title)" Mode="chars" /></h1>
+                <p class="case-lead" data-reveal>@project.Description</p>
+                <div class="case-actions" data-reveal>
+                    <a class="btn btn-primary btn-lg" href="@project.RepoUrl" target="_blank" rel="noopener" data-magnetic>
+                        <Icon Name="github" />
+                        @Chrome.ViewOnGitHub
+                        <Icon Name="arrow-up-right" Class="icon-lift" />
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="diagram-panel glass" data-reveal="scale" data-animate>
+                <div class="panel-chrome">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    <span>@project.Slug/architecture.svg</span>
+                    <span class="spacer"></span>
+                    <span>@Chrome.CaseArchitecture</span>
+                </div>
+                <div class="diagram-body" @key="project.Slug">
+                    <ProjectDiagram Graphic="@project.Graphic" />
+                </div>
+                <p class="diagram-caption">@Chrome.DiagramCaption</p>
+            </div>
+        </div>
+
+        <section class="case-block">
+            <div class="container case-row">
+                <header class="case-label" data-reveal="fade">
+                    <span class="case-num">01</span>
+                    <h2>@Chrome.CaseContext</h2>
+                </header>
+                <p class="case-text" data-reveal>@project.Context</p>
+            </div>
+        </section>
+
+        <section class="case-block">
+            <div class="container case-row">
+                <header class="case-label" data-reveal="fade">
+                    <span class="case-num">02</span>
+                    <h2>@Chrome.ProjectDetailHighlights</h2>
+                </header>
+                <ul class="case-highlights" role="list">
+                    @foreach (var highlight in project.Highlights)
+                    {
+                        <li data-reveal>
+                            <span class="check" aria-hidden="true"><Icon Name="check" /></span>
+                            @highlight
+                        </li>
+                    }
+                </ul>
+            </div>
+        </section>
+
+        <section class="case-block">
+            <div class="container case-row">
+                <header class="case-label" data-reveal="fade">
+                    <span class="case-num">03</span>
+                    <h2>@Chrome.CaseDecisions</h2>
+                </header>
+                <div class="decision-grid">
+                    @foreach (var (decision, index) in project.Decisions.Select((d, i) => (d, i)))
+                    {
+                        <article class="decision-card glass spot" data-reveal="up" data-animate>
+                            <div class="decision-top">
+                                <span class="decision-icon" data-draw><Icon Name="@decision.Icon" Draw="true" /></span>
+                                <span class="decision-num">@((index + 1).ToString("00"))</span>
+                            </div>
+                            <h3>@decision.Title</h3>
+                            <p>@decision.Text</p>
+                        </article>
+                    }
+                </div>
+            </div>
+        </section>
+
+        <section class="case-block">
+            <div class="container case-row">
+                <header class="case-label" data-reveal="fade">
+                    <span class="case-num">04</span>
+                    <h2>@Chrome.ProjectDetailTechStack</h2>
+                </header>
+                <div class="case-stack" data-reveal>
+                    @foreach (var tech in project.Technologies)
+                    {
+                        <TechChip Name="@tech" />
+                    }
+                </div>
+            </div>
+        </section>
+
+        <section class="section case-next-section">
+            <div class="container">
+                <a class="next-card glass spot" href="@("projekte/" + Next(project).Slug)" data-reveal="scale"
+                   data-cursor-label="@Chrome.CursorView">
+                    <span class="kicker"><span class="kicker-dot" aria-hidden="true"></span>@Chrome.CaseNext</span>
+                    <span class="next-title">@TextBreaks.CamelCase(Next(project).Title)</span>
+                    <span class="next-kicker">@Next(project).Kicker</span>
+                    <span class="next-arrow" aria-hidden="true"><Icon Name="arrow-right" /></span>
+                </a>
+            </div>
+        </section>
+    </article>
+}
+
+@code {
+    [Parameter] public string Slug { get; set; } = "";
+
+    private FeaturedProject? Project => C.FeaturedProjects.FirstOrDefault(p => p.Slug == Slug);
+
+    private static FeaturedProject Next(FeaturedProject project)
+    {
+        var all = SiteContent.Current.FeaturedProjects;
+        var index = all.ToList().FindIndex(p => p.Slug == project.Slug);
+        return all[(index + 1) % all.Count];
+    }
+
+    private static string RepoPath(FeaturedProject project) => project.RepoUrl.Replace("https://github.com/", "");
+}

@@ -1,0 +1,46 @@
+.mini { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.win { fill: var(--surface-2); stroke: var(--border-strong); }
+.win-bar { fill: color-mix(in srgb, var(--text-muted) 25%, var(--surface-2)); }
+.blk { fill: color-mix(in srgb, var(--text-muted) 30%, transparent); }
+.btn-old { fill: none; stroke: var(--text-muted); stroke-dasharray: 2 2; }
+.old { filter: grayscale(1); opacity: 0.8; }
+
+.flow {
+    fill: none;
+    stroke: var(--accent-2);
+    stroke-width: 2;
+    stroke-dasharray: 4 5;
+    animation: dash-flow 0.9s linear infinite;
+}
+
+.flow-head {
+    fill: none;
+    stroke: var(--accent-2);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.dev {
+    fill: color-mix(in srgb, var(--accent) 10%, var(--surface-2));
+    stroke: var(--accent);
+    stroke-width: 1.4;
+}
+
+.phone { fill: color-mix(in srgb, var(--accent-3) 12%, var(--surface-2)); stroke: var(--accent-3); }
+.line-a { fill: var(--accent-2); }
+.line-b { fill: color-mix(in srgb, var(--text-muted) 45%, transparent); }
+.pill { fill: var(--accent); }
+
+.cap {
+    fill: var(--text-muted);
+    font: 600 10px/1 var(--font-mono);
+    text-anchor: middle;
+}
+
+.cap-new { fill: var(--accent); }
+
+.new {
+    filter: drop-shadow(0 8px 18px color-mix(in srgb, var(--accent) 35%, transparent));
+}

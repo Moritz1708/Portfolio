@@ -1,0 +1,27 @@
+@* GitHub/LinkedIn (und optional E-Mail) als magnetische Icon-Buttons; ungepflegte Links bleiben ausgeblendet. *@
+<div class="social-links @Class">
+    @if (SiteContent.IsProvided(SiteContent.GitHubUrl))
+    {
+        <a class="icon-btn" href="@SiteContent.GitHubUrl" target="_blank" rel="noopener" aria-label="GitHub" data-magnetic>
+            <Icon Name="github" />
+        </a>
+    }
+    @if (SiteContent.IsProvided(SiteContent.LinkedInUrl))
+    {
+        <a class="icon-btn" href="@SiteContent.LinkedInUrl" target="_blank" rel="noopener" aria-label="LinkedIn" data-magnetic>
+            <Icon Name="linkedin" />
+        </a>
+    }
+    @if (IncludeEmail)
+    {
+        <a class="icon-btn" href="mailto:@SiteContent.Email" aria-label="E-Mail" data-magnetic>
+            <Icon Name="mail" />
+        </a>
+    }
+</div>
+
+@code {
+    [Parameter] public bool IncludeEmail { get; set; }
+
+    [Parameter] public string? Class { get; set; }
+}
