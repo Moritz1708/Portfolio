@@ -1,239 +1,43 @@
-/* ---------- Bento-Raster ---------- */
-.bento {
+.about-body {
     display: grid;
-    gap: 1rem;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas:
-        "bio bio"
-        "s1 s2"
-        "s3 s4"
-        "code code"
-        "hobby hobby"
-        "ai ai";
+    gap: 2.5rem;
 }
 
-@media (min-width: 64rem) {
-    .bento {
-        gap: 1.25rem;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        grid-template-areas:
-            "bio bio s1 s2"
-            "bio bio s3 s4"
-            "code code hobby hobby"
-            "ai ai ai ai";
+@media (min-width: 1100px) {
+    .about-body {
+        grid-template-columns: minmax(0, 1fr) 15rem;
+        gap: 3.5rem;
     }
 }
 
-.bento-tile {
-    overflow: hidden;
-    padding: clamp(1.25rem, 2.4vw, 1.9rem);
+.about-text {
+    max-width: var(--measure);
 }
 
-.tile-bio { grid-area: bio; }
-.tile-s1 { grid-area: s1; }
-.tile-s2 { grid-area: s2; }
-.tile-s3 { grid-area: s3; }
-.tile-s4 { grid-area: s4; }
-.tile-code { grid-area: code; padding: 0; }
-.tile-hobby { grid-area: hobby; }
-.tile-ai { grid-area: ai; }
-
-.bento-tile h3 {
-    font-size: var(--fs-h3);
-    margin-bottom: 0.6rem;
+.about-text h3 {
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
 }
 
-/* ---------- Bio ---------- */
-.tile-bio {
-    display: flex;
-    flex-direction: column;
-    gap: 1.4rem;
-}
-
-.bio-head {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-}
-
-.bio-avatar {
-    display: grid;
-    place-items: center;
-    width: 3.4rem;
-    height: 3.4rem;
-    flex: none;
-    border-radius: 1.1rem;
-    background: var(--gradient);
-    color: #fff;
-    font: 700 1.1rem/1 var(--font-display);
-    box-shadow: 0 10px 30px -10px var(--accent);
-}
-
-.bio-name {
+.about-lead {
+    font-size: var(--fs-lg);
+    line-height: 1.6;
     color: var(--heading);
-    font: 700 1.2rem/1.2 var(--font-display);
 }
 
-.bio-role {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+.about-hobby {
+    margin-top: 1.5rem;
     color: var(--text-muted);
-    font: 500 0.8rem/1.4 var(--font-mono);
 }
 
-.bio-text {
-    font-size: 1rem;
-    line-height: 1.75;
+.about-facts {
+    align-self: start;
+    border-top: 1px solid var(--border);
+    font-size: var(--fs-sm);
 }
 
-.bio-highlights {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: auto 0 0;
-    padding: 0;
-    list-style: none;
-}
-
-/* ---------- Stat-Kacheln ---------- */
-.tile-stat {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    min-height: 12rem;
-}
-
-.stat-icon {
-    display: grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 0.8rem;
-    background: var(--accent-soft);
-    border: 1px solid var(--accent-soft-border);
-    color: var(--accent);
-}
-
-.stat-value {
-    margin-top: 0.4rem;
-    font: 700 clamp(2.2rem, 1.6rem + 2vw, 3.1rem)/1 var(--font-display);
-    letter-spacing: -0.04em;
-    font-variant-numeric: tabular-nums;
-    background: var(--gradient-text);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-.stat-label {
-    color: var(--text-muted);
-    font-size: 0.88rem;
-    line-height: 1.4;
-}
-
-.stat-spark {
-    position: relative;
-    flex: 1;
-    width: 100%;
-    min-height: 2.8rem;
-    max-height: 6rem;
-    margin-block: 1rem 0.2rem;
-    overflow: visible;
-    opacity: 0.85;
-}
-
-.stat-spark path {
-    fill: none;
-    stroke: var(--accent-2);
-    stroke-width: 2;
-    stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
-    filter: drop-shadow(0 0 6px var(--accent-2));
-}
-
-/* ---------- Code-Fenster ---------- */
-.tile-code ::deep .code-window {
-    height: 100%;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    background: var(--code-bg);
-}
-
-.code-body {
-    padding: 1.3rem 1.4rem 1.6rem;
-    font-family: var(--font-mono);
-    font-size: clamp(0.78rem, 0.72rem + 0.3vw, 0.9rem);
-    line-height: 1.85;
-    color: var(--text);
-    overflow-x: auto;
-}
-
-.code-line {
-    display: block;
-    width: fit-content;
-    white-space: pre;
-}
-
-.code-line.indent {
-    padding-left: 4ch;
-}
-
-/* ---------- Berge ---------- */
-.tile-hobby {
-    position: relative;
-    min-height: 17rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    padding: 0;
-}
-
-.hobby-copy {
-    position: relative;
-    z-index: 1;
-    max-width: 24rem;
-    padding: clamp(1.25rem, 2.4vw, 1.9rem);
-}
-
-.hobby-copy p {
-    color: var(--text);
-}
-
-/* ---------- KI-Workflow ---------- */
-.tile-ai {
-    display: grid;
-    gap: 2rem;
-    align-items: center;
-}
-
-@media (min-width: 64rem) {
-    .tile-ai {
-        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-        gap: 3rem;
-    }
-}
-
-.ai-copy {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.4rem;
-}
-
-.ai-copy p {
-    margin-bottom: 0.9rem;
-}
-
-.tile-icon {
-    display: grid;
-    place-items: center;
-    width: 2.6rem;
-    height: 2.6rem;
-    margin-bottom: 0.6rem;
-    border-radius: 0.85rem;
-    background: var(--gradient);
-    color: #fff;
-    box-shadow: 0 10px 28px -10px var(--accent-3);
+.about-facts li {
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--heading);
 }

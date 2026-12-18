@@ -10,7 +10,7 @@ public static class SiteContent
 {
     public const string Name = "Moritz Waldau";
 
-    /// <summary>Pfad relativ zu wwwroot (z.B. "img/portrait.jpg"); Datei dort ablegen oder leer lassen, dann wird ein Initialen-Avatar gezeigt.</summary>
+    /// <summary>Pfad relativ zu wwwroot (z.B. "img/portrait.jpg"); leer lassen, dann zeigt der Hero kein Bild.</summary>
     public const string PortraitPath = "";
 
     public const string Email = "moritzwaldau99@gmail.com";
@@ -238,7 +238,7 @@ public sealed record Content(
             new("04/2025 – heute",
                 "IT-Consultant",
                 "Cluster Reply, München",
-                "Mitverantwortung für Systemarchitektur (Legacy .NET 4.8 → .NET 9 MAUI)," +
+                "Mitverantwortung für Systemarchitektur (Legacy .NET 4.8 → .NET 9 MAUI), " +
                 "Ansprechpartner der OEM-Kundenseite, Unterstützung als Anlaufstelle für Architektur- und " +
                 "Implementierungsfragen.",
                 CvKind.Work),
@@ -306,9 +306,9 @@ public sealed record Content(
             FooterCta: "Lust auf ein Gespräch?",
             ImpressumLabel: "Impressum",
             DatenschutzLabel: "Datenschutz",
-            FooterBuiltWith: "Gebaut mit Blazor WebAssembly, GSAP & ☕ — gehostet auf GitHub Pages",
-            NotFoundTitle: "Diese Seite ist im Deployment verloren gegangen.",
-            NotFoundLead: "Die gesuchte Seite existiert leider nicht — ein Service im Netz antwortet nicht.",
+            FooterBuiltWith: "Gebaut mit Blazor WebAssembly",
+            NotFoundTitle: "Seite nicht gefunden",
+            NotFoundLead: "Die angeforderte Seite existiert nicht oder wurde verschoben.",
             NotFoundHome: "Zur Startseite",
             NotFoundProjects: "Zu den Projekten",
             HeroLeadIn: "Ich gestalte",
@@ -334,7 +334,7 @@ public sealed record Content(
             CaseArchitecture: "Architektur",
             CaseDecisions: "Entscheidungen",
             CaseNext: "Nächstes Projekt",
-            DiagramCaption: "Live-Architektur — Datenpakete zeigen den Nachrichtenfluss",
+            DiagramCaption: "Architekturübersicht",
             CmdkPlaceholder: "Suchen oder Befehl eingeben…",
             CmdkNoResults: "Keine Treffer",
             CmdkSectionNav: "Navigation",
@@ -571,9 +571,9 @@ public sealed record Content(
             FooterCta: "Up for a chat?",
             ImpressumLabel: "Imprint (German)",
             DatenschutzLabel: "Privacy Policy (German)",
-            FooterBuiltWith: "Built with Blazor WebAssembly, GSAP & ☕ — hosted on GitHub Pages",
-            NotFoundTitle: "This page got lost somewhere in the deployment.",
-            NotFoundLead: "Sorry, the page you're looking for doesn't exist — one service in the mesh isn't responding.",
+            FooterBuiltWith: "Built with Blazor WebAssembly",
+            NotFoundTitle: "Page not found",
+            NotFoundLead: "The requested page does not exist or has been moved.",
             NotFoundHome: "Back to Home",
             NotFoundProjects: "View Projects",
             HeroLeadIn: "I build",
@@ -599,7 +599,7 @@ public sealed record Content(
             CaseArchitecture: "Architecture",
             CaseDecisions: "Key Decisions",
             CaseNext: "Next Project",
-            DiagramCaption: "Live architecture — data packets show the message flow",
+            DiagramCaption: "Architecture overview",
             CmdkPlaceholder: "Search or type a command…",
             CmdkNoResults: "No results",
             CmdkSectionNav: "Navigation",

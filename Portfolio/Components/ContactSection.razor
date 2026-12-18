@@ -1,32 +1,46 @@
 @inherits LocalizedComponentBase
+@inject IJSRuntime JS
 
 <section id="kontakt" class="section contact">
-    <div class="container">
-        <div class="contact-panel glass" data-reveal="scale" data-animate>
-            <div class="contact-radar" aria-hidden="true">
-                <span class="ring loop"></span>
-                <span class="ring loop"></span>
-                <span class="ring loop"></span>
+    <div class="container section-grid">
+        <SectionHeader Title="@Copy.ContactTitle" />
+
+        <div class="section-body">
+            <p class="contact-intro">@Copy.ContactIntro</p>
+
+            <p class="contact-mail">
+                <a class="link" href="mailto:@SiteContent.Email">@SiteContent.Email</a>
+            </p>
+
+            <div class="btn-row contact-actions">
+                <a class="btn btn-primary" href="mailto:@SiteContent.Email">@Chrome.EmailCta</a>
+                <button type="button" class="btn btn-secondary" @onclick="CopyEmail" aria-label="@Chrome.CopyEmailLabel">
+                    <Icon Name="@(_copied ? "check" : "copy")" />
+                    @(_copied ? Chrome.CopiedToast : Chrome.CopyEmailLabel)
+                </button>
             </div>
-            <div class="contact-aurora" aria-hidden="true"></div>
 
-            <div class="contact-content">
-                <SectionHeader Kicker="@Copy.ContactKicker" Title="@Copy.ContactTitle" Intro="@Copy.ContactIntro" Center="true" />
-
-                <div class="contact-actions">
-                    <a class="btn btn-primary btn-lg" href="mailto:@SiteContent.Email" data-magnetic>
-                        <Icon Name="mail" />
-                        @Chrome.EmailCta
-                    </a>
-                    <button type="button" class="btn btn-ghost btn-lg contact-copy" data-copy="@SiteContent.Email"
-                            data-copied-label="@Chrome.CopiedToast" aria-label="@Chrome.CopyEmailLabel" data-magnetic>
-                        <span class="mono">@SiteContent.Email</span>
-                        <Icon Name="copy" />
-                    </button>
-                </div>
-
-                <SocialLinks Class="contact-socials" />
-            </div>
+            <SocialLinks Class="contact-socials" />
         </div>
     </div>
 </section>
+
+@code {
+    private bool _copied;
+
+    private async Task CopyEmail()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", SiteContent.Email);
+            _copied = true;
+            StateHasChanged();
+            await Task.Delay(2500);
+            _copied = false;
+        }
+        catch (JSException)
+        {
+            // Zwischenablage nicht verfügbar (z.B. kein HTTPS) — der mailto-Link bleibt die Alternative.
+        }
+    }
+}

@@ -1,90 +1,47 @@
 @inherits LocalizedComponentBase
 
 @*
-    Delivery-Pipeline des EmployeeManagementSystem als „Schlange" in zwei Reihen:
+    Delivery-Pipeline des EmployeeManagementSystem (statisch), in zwei Reihen:
     .NET 9 + Aspire → GitHub → GitHub Actions ↓ Docker-Image → Azure Container Apps.
-    Zwei Reihen statt einer halten das Seitenverhältnis kompakt, damit Schrift und Logos
-    im Diagramm-Panel lesbar bleiben. Pakete laufen durch die Pipeline, die Produktion „pulsiert".
 *@
-<svg class="diagram" viewBox="0 0 740 310" role="img" aria-label="@AriaLabel">
+<svg class="diagram" viewBox="0 30 740 280" role="img" aria-label="@AriaLabel">
     <defs>
         <marker id="ems-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0 0 L10 5 L0 10z" class="arrow-head" />
         </marker>
     </defs>
 
-    <text x="20" y="30" class="lane">DELIVERY PIPELINE</text>
-
-    @* Pakete liegen unter den Knoten und sind nur zwischen den Stationen sichtbar *@
-    <g class="packets">
-        <circle class="packet" r="4.5"><animateMotion dur="5s" repeatCount="indefinite" path="@PacketPath" /></circle>
-        <circle class="packet packet-alt" r="3.5"><animateMotion dur="5s" begin="2.5s" repeatCount="indefinite" path="@PacketPath" /></circle>
-    </g>
-
     <g class="edges">
-        <path class="edge draw-path" pathLength="1" style="--d: 0.2" marker-end="url(#ems-arrow)" d="M220 90 H264" />
-        <path class="edge draw-path" pathLength="1" style="--d: 0.45" marker-end="url(#ems-arrow)" d="M470 90 H514" />
-        <path class="edge draw-path" pathLength="1" style="--d: 0.7" marker-end="url(#ems-arrow)" d="M620 130 V204" />
-        <path class="edge draw-path" pathLength="1" style="--d: 0.95" marker-end="url(#ems-arrow)" d="M520 250 H476" />
+        <path class="edge" marker-end="url(#ems-arrow)" d="M220 90 H264" />
+        <path class="edge" marker-end="url(#ems-arrow)" d="M470 90 H514" />
+        <path class="edge" marker-end="url(#ems-arrow)" d="M620 130 V204" />
+        <path class="edge" marker-end="url(#ems-arrow)" d="M520 250 H476" />
     </g>
 
     @for (var i = 0; i < Stages.Length; i++)
     {
-        var (title, sub, logo, x, y) = Stages[i];
-        <g class="node @StageClass(i) pop" style="--d: @Delays[i]">
+        var (title, sub, x, y) = Stages[i];
+        <g class="node @(i == 4 ? "node-accent" : null)">
             <title>@title</title>
-            <rect x="@x" y="@y" width="200" height="80" rx="16" />
-            @if (logo == "dotnet")
-            {
-                <use href="img/tech-sprite.svg#ti-dotnet" x="@(x + 16)" y="@(y + 31)" width="32" height="18" class="logo" />
-            }
-            else
-            {
-                <use href="img/tech-sprite.svg#ti-@logo" x="@(x + 16)" y="@(y + 24)" width="32" height="32" class="logo" />
-            }
-            <text x="@(x + 60)" y="@(y + 35)" class="title">@title</text>
-            <text x="@(x + 60)" y="@(y + 56)" class="sub">@sub</text>
+            <rect x="@x" y="@y" width="200" height="80" rx="6" />
+            <text x="@(x + 20)" y="@(y + 34)" class="title">@title</text>
+            <text x="@(x + 20)" y="@(y + 56)" class="sub">@sub</text>
         </g>
     }
-
-    @* Live-Indikator an der Produktionsumgebung *@
-    <g class="live pop" style="--d: 1.2">
-        <circle cx="456" cy="224" r="4" class="live-core" />
-        <circle cx="456" cy="224" r="4" class="live-ring loop" />
-    </g>
-
-    @* Mini-Terminal: was ein Push auslöst *@
-    <g class="terminal pop" style="--d: 1.3" aria-hidden="true">
-        <rect x="20" y="210" width="200" height="80" rx="16" class="term-box" />
-        <text x="38" y="238" class="term-line"><tspan class="prompt">$</tspan> git push</text>
-        <text x="38" y="258" class="term-line"><tspan class="ok">✓</tspan> build · test</text>
-        <text x="38" y="278" class="term-line"><tspan class="ok">✓</tspan> deploy → ACA</text>
-    </g>
 </svg>
 
 @code {
-    private const string PacketPath = "M120 90 H620 V250 H370";
-
-    private static readonly (string Title, string SubDe, string SubEn, string Logo, int X, int Y)[] StageData =
+    private static readonly (string Title, string SubDe, string SubEn, int X, int Y)[] StageData =
     [
-        (".NET 9 · Aspire", "Orchestrierung", "Orchestration", "dotnet", 20, 50),
-        ("GitHub", "Repository", "Repository", "github", 270, 50),
-        ("GitHub Actions", "Build · Test", "Build · Test", "githubactions", 520, 50),
-        ("Docker", "Container-Image", "Container image", "docker", 520, 210),
-        ("Container Apps", "Azure · Produktion", "Azure · Production", "azure", 270, 210),
+        (".NET 9 · Aspire", "Orchestrierung", "Orchestration", 20, 50),
+        ("GitHub", "Repository", "Repository", 270, 50),
+        ("GitHub Actions", "Build · Test", "Build · Test", 520, 50),
+        ("Docker", "Container-Image", "Container image", 520, 210),
+        ("Container Apps", "Azure · Produktion", "Azure · Production", 270, 210),
     ];
 
-    private static readonly string[] Delays = ["0.05", "0.3", "0.55", "0.8", "1.05"];
-
-    private (string Title, string Sub, string Logo, int X, int Y)[] Stages =>
-        StageData.Select(s => (s.Title, SiteContent.IsEnglish ? s.SubEn : s.SubDe, s.Logo, s.X, s.Y)).ToArray();
-
-    private static string? StageClass(int i) => i switch
-    {
-        0 => "node-accent",
-        4 => "node-live",
-        _ => null,
-    };
+    private (string Title, string Sub, int X, int Y)[] Stages =>
+        StageData.Select(s => (s.Title, SiteContent.IsEnglish ? s.SubEn : s.SubDe, s.X, s.Y)).ToArray();
 
     private string AriaLabel => SiteContent.IsEnglish
         ? "Delivery pipeline: .NET 9 with .NET Aspire, GitHub, GitHub Actions, Docker image, Azure Container Apps."

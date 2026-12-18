@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="dark">
+<html lang="de" data-theme="light">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="Moritz Waldau – IT-Consultant für Systemarchitektur und Full-Stack-Entwicklung mit .NET, Azure und Microservices. Aktiv in KI-Entwicklung mit AI Agents, MCP, Claude Code und GitHub Copilot. Open-Source-Projekte (OrderSphere, EmployeeManagementSystem), Skills und Werdegang." />
-    <meta name="theme-color" content="#05070d" />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#fafaf9" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="canonical" href="https://moritzwaldau.github.io/Portfolio/" />
 
     <meta property="og:type" content="website" />
@@ -30,7 +30,7 @@
             var theme = null;
             try { theme = localStorage.getItem('theme'); } catch (e) { }
             if (theme !== 'light' && theme !== 'dark') {
-                theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             }
             document.documentElement.setAttribute('data-theme', theme);
         })();
@@ -53,11 +53,9 @@
     }
     </script>
     <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/components.css" />
-    <link rel="stylesheet" href="css/motion.css" />
     <link rel="stylesheet" href="Portfolio.styles.css" />
     <link rel="stylesheet" href="css/print.css" media="print" />
     <link rel="icon" type="image/png" href="favicon.png" />
@@ -68,26 +66,9 @@
 </head>
 
 <body>
-    <!-- Intro-Loader: zeigt den WASM-Ladefortschritt, js/loader.js blendet ihn aus -->
-    <div id="boot-loader" role="progressbar" aria-label="Seite lädt">
-        <div class="boot-inner">
-            <svg class="boot-logo" viewBox="0 0 132 72" aria-hidden="true">
-                <defs>
-                    <linearGradient id="boot-gradient" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0" stop-color="#4f8dfb" />
-                        <stop offset="0.5" stop-color="#38d6f5" />
-                        <stop offset="1" stop-color="#a78bfa" />
-                    </linearGradient>
-                </defs>
-                <path pathLength="1" d="M6 66V6l27 36L60 6v60" />
-                <path pathLength="1" d="M72 6l12 60 16-40 16 40 12-60" />
-            </svg>
-            <div class="boot-bar"><span></span></div>
-            <div class="boot-meta"><span>Moritz Waldau</span><span class="boot-pct"></span></div>
-        </div>
+    <div id="app">
+        <p class="boot-placeholder">Moritz Waldau</p>
     </div>
-
-    <div id="app"></div>
 
     <div id="blazor-error-ui">
         Ein unerwarteter Fehler ist aufgetreten.
@@ -95,23 +76,12 @@
         <span class="dismiss" aria-label="Schließen">✕</span>
     </div>
 
-    <script src="lib/gsap/gsap.min.js"></script>
-    <script src="lib/gsap/ScrollTrigger.min.js"></script>
-    <script src="lib/gsap/SplitText.min.js"></script>
     <script src="_framework/blazor.webassembly#[.{fingerprint}].js" autostart="false"></script>
     <script type="module" src="js/main.js"></script>
     <script>
         // Fallback: Blazor trotzdem starten, falls js/main.js nicht geladen werden konnte.
         window.addEventListener('load', function () {
             if (window.portfolio) return;
-            // Ohne js/main.js: Loader entfernen, sobald Blazor gerendert hat.
-            var app = document.getElementById('app');
-            new MutationObserver(function (m, observer) {
-                if (!app.children.length) return;
-                var loader = document.getElementById('boot-loader');
-                if (loader) loader.remove();
-                observer.disconnect();
-            }).observe(app, { childList: true });
             if (!window.__blazorStarted && window.Blazor) {
                 window.__blazorStarted = true;
                 window.Blazor.start();

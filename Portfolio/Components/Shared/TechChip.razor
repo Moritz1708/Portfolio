@@ -1,17 +1,8 @@
-@* Technologie-Chip mit optionalem Logo; die Markenfarbe färbt Logo und Rahmen beim Hover.
-   Schriftzug-Logos (.NET, AWS) entfallen hier, weil der Chip-Text sie ohnehin nennt. *@
-<span class="chip @Class" style="@(Logo is null ? null : $"--brand: {Logo.BrandColor}")">
-    @if (Logo is { IsWordmark: false })
-    {
-        <TechLogo Name="@Name" />
-    }
-    <span>@Name</span>
-</span>
+@* Technologie als schlichtes Textlabel. *@
+<span class="tag @Class">@Name</span>
 
 @code {
     [Parameter, EditorRequired] public string Name { get; set; } = "";
 
     [Parameter] public string? Class { get; set; }
-
-    private TechLogoInfo? Logo => TechLogos.Find(Name);
 }

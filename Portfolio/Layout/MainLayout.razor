@@ -13,14 +13,6 @@
 
 <SiteFooter />
 
-<button type="button" class="icon-btn back-to-top" data-back-to-top data-magnetic
-        aria-label="@SiteContent.Current.Chrome.BackToTopLabel">
-    <svg class="ring" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="24" pathLength="1" /></svg>
-    <Icon Name="arrow-up" />
-</button>
-
-<CommandPalette />
-
 @code {
     protected override void OnInitialized()
     {
@@ -39,8 +31,6 @@
         try
         {
             await InitLanguageAsync();
-            // Blendet den Intro-Loader aus und startet die Hero-Animation (js/main.js).
-            await JS.InvokeVoidAsync("portfolio.appReady");
             await ScrollToFragmentAsync();
         }
         catch (JSException)

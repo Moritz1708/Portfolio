@@ -1,11 +1,11 @@
 @inherits LocalizedComponentBase
 @inject IJSRuntime JS
 
-@* DE/EN-Segmented-Control; der Indikator gleitet per CSS über data-lang. *@
+@* DE | EN — die aktive Sprache ist hervorgehoben. *@
 <button type="button" class="lang-switch @Class" data-lang="@(SiteContent.IsEnglish ? "en" : "de")"
         @onclick="Toggle" aria-label="@Chrome.LanguageToggleLabel">
-    <span class="lang-indicator" aria-hidden="true"></span>
     <span class="lang-opt" lang="de">DE</span>
+    <span class="lang-sep" aria-hidden="true">|</span>
     <span class="lang-opt" lang="en">EN</span>
 </button>
 
