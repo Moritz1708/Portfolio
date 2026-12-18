@@ -10,20 +10,15 @@ statisch ausgeliefert über GitHub Pages — kein Backend, keine Datenbank.
 
 ## Features
 
-- **Dark & Light Mode** — folgt dem System, bis man selbst wählt; Umschalten per
-  kreisförmigem View-Transition-Reveal, Wahl bleibt in `localStorage` erhalten, kein
-  Flackern beim Laden (Theme wird vor dem ersten Paint gesetzt)
-- **Animationen** — GSAP + ScrollTrigger: Intro-Ladebildschirm, Split-Text-Headlines,
-  Scroll-Reveals, Zähler, sich zeichnende Timeline, Tech-Marquee, Custom Cursor und
-  magnetische Buttons; `prefers-reduced-motion` wird respektiert
-- **Live-Grafiken** — Architekturdiagramme als SVG mit fließenden Datenpaketen,
-  Service-Mesh-Canvas im Hero, animierte Mini-Grafiken je Projekt
+- **Dark & Light Mode** — folgt dem System, bis man selbst wählt; Wahl bleibt in
+  `localStorage` erhalten, kein Flackern beim Laden (Theme wird vor dem ersten Paint gesetzt)
+- **Schlichtes Design** — eine Akzentfarbe, Typografie und Weißraum statt Effekten,
+  keine Animationen; alle Inhalte sind ohne JavaScript-Effekte sofort sichtbar
+- **Architekturdiagramme** — statische SVGs, die sich dem Theme anpassen
 - **Case Studies** — eigene Seite je Featured-Projekt mit Kontext, Architektur,
   Entscheidungen und Tech-Stack
 - **Zweisprachig zur Laufzeit** — Deutsch/Englisch, umschaltbar ohne Reload; die
   Startsprache wird aus `navigator.language` abgeleitet
-- **Command-Palette** (`Strg`+`K`) — Navigation über alle Sektionen und Projekte,
-  Theme- und Sprachwechsel
 - **PWA** — Service Worker, Web-App-Manifest, installierbar und offline-fähig
 - **SEO** — Open Graph, Twitter Cards, JSON-LD (`schema.org/Person`), `sitemap.xml`
 - **Cookielos** — kein Tracking aktiv (siehe [Analytics](#analytics))
@@ -34,10 +29,8 @@ statisch ausgeliefert über GitHub Pages — kein Backend, keine Datenbank.
 |---|---|
 | Framework | .NET 10, Blazor WebAssembly (standalone) |
 | Styling | Eigenes CSS-Designsystem (Design-Tokens, `@layer`), Scoped CSS (`*.razor.css`) |
-| Animation | [GSAP 3](https://gsap.com) mit ScrollTrigger und SplitText, selbst gehostet |
 | Scripts | Vanilla-JS als ES-Module (`wwwroot/js/`), Interop über `window.portfolio` |
-| Fonts | Inter und Space Grotesk, selbst gehostet als WOFF2 |
-| Icons | Tech-Logos als SVG-Sprite (Devicon, MIT / Simple Icons, CC0) |
+| Fonts | Inter, selbst gehostet als WOFF2 |
 | PWA | `service-worker.js` / `service-worker.published.js` |
 | Hosting | GitHub Pages via GitHub Actions |
 
@@ -72,17 +65,15 @@ Portfolio/
 ├── Program.cs                  WASM-Host, Root-Komponenten
 ├── App.razor                   Router
 ├── Components/                 Sektionen der Startseite (Hero, About, Focus, Projects, …)
-│   ├── Shared/                 Bausteine: Icon, TechLogo, AnimatedText, ThemeToggle,
+│   ├── Shared/                 Bausteine: Icon, TechChip, SectionHeader, ThemeToggle,
 │   │                           LocalizedComponentBase, …
-│   └── Graphics/               SVG-Grafiken: Architekturdiagramme, Projekt-Grafiken
+│   └── Graphics/               Architekturdiagramme (SVG)
 ├── Data/SiteContent.cs         ► sämtliche Inhalte der Seite
 ├── Layout/                     MainLayout, NavMenu, SiteFooter (+ Scoped CSS)
 ├── Pages/                      Routen (siehe unten)
 └── wwwroot/
-    ├── css/                    tokens · base · components · motion · print
-    ├── js/                     main (Einstieg) · theme · loader · nav · motion · hero · cursor · ui
-    ├── img/tech-sprite.svg     Tech-Logos
-    ├── lib/gsap/               GSAP, ScrollTrigger, SplitText
+    ├── css/                    tokens · base · components · print
+    ├── js/                     main (Einstieg, Interop-API) · theme · nav
     └── index.html, Fonts, Icons, Service Worker
 .github/workflows/              Deployment
 ```
@@ -113,17 +104,11 @@ Komponenten enthalten kein hartkodiertes Copy.
   Komponenten erben von `LocalizedComponentBase`, das `LanguageChanged` abonniert
   und neu rendert.
 
-### Animationen und Blazor
+### Skripte und Blazor
 
-Die Animationen laufen in `wwwroot/js/` und hängen sich über `data-*`-Attribute
-(`data-reveal`, `data-split`, `data-count-to`, `data-magnetic`, …) an das von Blazor
-gerenderte Markup; ein `MutationObserver` erfasst neu gerenderte Elemente automatisch.
-Zwei Regeln halten das robust:
-
-- Text, den GSAP zerlegt (SplitText), steckt in `AnimatedText` mit `@key` — so ersetzt
-  Blazor beim Sprachwechsel das ganze Element, statt einen umgebauten Knoten zu patchen.
-- Inhalte werden nur unter `html.motion-ready` initial versteckt. Lädt das Script nicht
-  oder ist reduzierte Bewegung aktiv, bleibt alles sichtbar.
+Die Skripte in `wwwroot/js/` sind bewusst klein: `main.js` stellt die Interop-API
+`window.portfolio` bereit und startet danach Blazor, `theme.js` schaltet Hell/Dunkel,
+`nav.js` öffnet und schließt das mobile Menü.
 
 ### Platzhalter-Konvention
 
@@ -159,11 +144,7 @@ deployt. Danach stellt ein erneuter Lauf von `deploy.yml` die Seite wieder her.
 
 ## Analytics
 
-`index.html` enthält ein vorbereitetes Snippet für
-[GoatCounter](https://www.goatcounter.com) (cookielose Reichweitenmessung). Solange
-dort der Platzhalter steht, wird das Script gar nicht erst geladen — die Seite ist
-im Auslieferungszustand vollständig tracking- und cookiefrei. Zum Aktivieren den
-Platzhalter durch den eigenen Site-Code ersetzen.
+Die Seite setzt keine Cookies und bindet keine Analyse- oder Tracking-Dienste ein.
 
 ## Kontakt
 

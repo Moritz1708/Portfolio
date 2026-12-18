@@ -1,12 +1,10 @@
-@* Rendert ein Icon aus der zentralen Registry (Icons.cs). Draw=true macht die Konturen per CSS „zeichenbar". *@
-<svg class="icon @Class" viewBox="@Def.ViewBox" aria-hidden="true" focusable="false" data-filled="@(Def.Filled ? "true" : null)">@((MarkupString)(Draw ? Icons.Drawable(Def.Body) : Def.Body))</svg>
+@* Rendert ein Icon aus der zentralen Registry (Icons.cs). *@
+<svg class="icon @Class" viewBox="@Def.ViewBox" aria-hidden="true" focusable="false" data-filled="@(Def.Filled ? "true" : null)">@((MarkupString)Def.Body)</svg>
 
 @code {
     [Parameter, EditorRequired] public string Name { get; set; } = "";
 
     [Parameter] public string? Class { get; set; }
-
-    [Parameter] public bool Draw { get; set; }
 
     private IconDef Def => Icons.Get(Name);
 }

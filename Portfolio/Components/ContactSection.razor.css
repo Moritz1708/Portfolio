@@ -1,78 +1,18 @@
-.contact-panel {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.6rem;
-    max-width: 62rem;
-    margin-inline: auto;
-    padding: clamp(3.5rem, 8vw, 6rem) clamp(1.25rem, 5vw, 4rem);
-    overflow: hidden;
-    border-radius: var(--radius-xl);
-    text-align: center;
+.contact-intro {
+    max-width: var(--measure);
+    font-size: var(--fs-lg);
+    color: var(--heading);
 }
 
-.contact-panel ::deep .section-head {
-    margin-bottom: 0.4rem;
-}
-
-.contact-aurora {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background:
-        radial-gradient(30rem 18rem at 15% 110%, var(--aurora-1), transparent 70%),
-        radial-gradient(30rem 18rem at 90% -10%, var(--aurora-3), transparent 70%);
-    opacity: 0.7;
-}
-
-/* Radar-Ringe hinter dem Titel */
-.contact-radar {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    z-index: 0;
-    width: 34rem;
-    height: 34rem;
-    margin: -17rem 0 0 -17rem;
-    pointer-events: none;
-    opacity: 0.5;
-}
-
-.ring {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    border: 1px solid var(--accent-soft-border);
-    animation: radar 4.5s var(--ease-out) infinite;
-}
-
-.ring:nth-child(2) { animation-delay: 1.5s; }
-.ring:nth-child(3) { animation-delay: 3s; }
-
-.contact-content {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.6rem;
+.contact-mail {
+    margin-top: 1rem;
+    font-size: var(--fs-lg);
 }
 
 .contact-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.8rem;
+    margin-top: 1.75rem;
 }
 
-.contact-copy .mono {
-    font-size: 0.9rem;
-}
-
-@media (max-width: 30rem) {
-    .contact-copy .mono {
-        font-size: 0.78rem;
-    }
+.section-body ::deep .contact-socials {
+    margin-top: 1.25rem;
 }

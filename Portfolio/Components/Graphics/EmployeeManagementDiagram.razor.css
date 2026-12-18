@@ -1,18 +1,8 @@
-/* Begrenzt: auf der Case-Study-Seite wirkt die schlanke Pipeline in voller Breite überdimensioniert */
 .diagram {
-    display: block;
     width: 100%;
-    max-width: 860px;
     height: auto;
-    margin-inline: auto;
     overflow: visible;
-}
-
-.lane {
-    fill: var(--text-muted);
-    font: 600 11px/1 var(--font-mono);
-    letter-spacing: 0.14em;
-    opacity: 0.8;
+    font-family: var(--font-sans);
 }
 
 .edge {
@@ -26,97 +16,23 @@
 }
 
 .node rect {
-    fill: var(--surface-2);
+    fill: var(--surface);
     stroke: var(--border-strong);
     stroke-width: 1;
-    transition: fill 0.3s, stroke 0.3s;
-}
-
-.node:hover rect {
-    stroke: var(--accent-2);
-    fill: color-mix(in srgb, var(--accent-2) 14%, var(--surface-2));
 }
 
 .node-accent rect {
     stroke: var(--accent);
-    fill: color-mix(in srgb, var(--accent) 12%, var(--surface-2));
-}
-
-.node-live rect {
-    stroke: color-mix(in srgb, var(--success) 60%, transparent);
-}
-
-.logo {
-    color: var(--heading);
-    fill: var(--heading);
+    stroke-width: 1.5;
 }
 
 .title {
     fill: var(--heading);
-    font: 700 15px/1 var(--font-sans);
+    font-size: 16px;
+    font-weight: 600;
 }
 
 .sub {
     fill: var(--text-muted);
-    font: 500 12px/1 var(--font-mono);
-}
-
-.term-box {
-    fill: color-mix(in srgb, var(--bg) 70%, var(--surface-2));
-    stroke: var(--border);
-    stroke-dasharray: 4 5;
-}
-
-.term-line {
-    fill: var(--text);
-    font: 500 12.5px/1 var(--font-mono);
-}
-
-.prompt {
-    fill: var(--accent-2);
-    font-weight: 700;
-}
-
-.ok {
-    fill: var(--success);
-    font-weight: 700;
-}
-
-.live-core {
-    fill: var(--success);
-}
-
-.live-ring {
-    fill: none;
-    stroke: var(--success);
-    stroke-width: 1.5;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: ping 2s var(--ease-out) infinite;
-}
-
-.packet {
-    fill: var(--accent-2);
-    filter: drop-shadow(0 0 5px var(--accent-2));
-}
-
-.packet-alt {
-    fill: var(--accent);
-    filter: drop-shadow(0 0 4px var(--accent));
-}
-
-.packets {
-    opacity: 0;
-    transition: opacity 0.6s var(--ease-out) 1.4s;
-}
-
-[data-inview] .packets,
-:root:not(.motion-ready) .packets {
-    opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .packets {
-        display: none;
-    }
+    font-size: 13px;
 }

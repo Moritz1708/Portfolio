@@ -1,72 +1,21 @@
 .not-found {
-    min-height: 100svh;
-}
-
-.nf-inner {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.2rem;
-    text-align: center;
-}
-
-.nf-visual {
-    width: min(26rem, 90%);
+    min-height: 70vh;
 }
 
 .nf-code {
-    font: 700 clamp(5rem, 3rem + 10vw, 9rem)/0.9 var(--font-display);
-    letter-spacing: -0.06em;
-}
-
-.glitch {
-    position: relative;
-    display: inline-block;
-    background: var(--gradient-text);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: glitch 3.5s steps(1) infinite;
-}
-
-.glitch::before,
-.glitch::after {
-    content: attr(data-text);
-    position: absolute;
-    inset: 0;
-    background: inherit;
-    -webkit-background-clip: text;
-    background-clip: text;
-    opacity: 0.7;
-}
-
-.glitch::before {
-    transform: translate(3px, 0);
-    filter: hue-rotate(60deg);
-    clip-path: inset(0 0 60% 0);
-}
-
-.glitch::after {
-    transform: translate(-3px, 0);
-    filter: hue-rotate(-60deg);
-    clip-path: inset(60% 0 0 0);
-}
-
-.nf-inner h1 {
-    font-size: var(--fs-h2);
-    max-width: 40rem;
+    margin-bottom: 0.75rem;
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
 }
 
 .nf-lead {
-    max-width: 34rem;
-    color: var(--text-muted);
+    margin-top: 1rem;
+    max-width: var(--measure);
     font-size: var(--fs-lg);
 }
 
 .nf-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.8rem;
-    margin-top: 0.6rem;
+    margin-top: 2rem;
 }

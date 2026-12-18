@@ -1,148 +1,101 @@
-/* ---------- Featured-Projekte: Text + sticky Architekturdiagramm ---------- */
-.features {
-    display: grid;
-    gap: clamp(5rem, 10vw, 8rem);
+.feature {
+    padding-bottom: 3.5rem;
+    margin-bottom: 3.5rem;
+    border-bottom: 1px solid var(--border);
 }
 
-.project-feature {
-    display: grid;
-    gap: clamp(2rem, 5vw, 4rem);
-    align-items: start;
-}
-
-@media (min-width: 64rem) {
-    .project-feature {
-        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-    }
-
-    .project-feature.is-flipped .feature-copy {
-        order: 2;
-    }
-
-    .feature-visual {
-        position: sticky;
-        top: calc(var(--nav-h) + 2rem);
-    }
-}
-
-.feature-copy {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.1rem;
-}
-
-.feature-meta {
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-}
-
-.feature-index {
-    font: 700 clamp(2.4rem, 2rem + 2vw, 3.6rem)/1 var(--font-display);
-    letter-spacing: -0.04em;
-    color: transparent;
-    -webkit-text-stroke: 1.5px var(--border-strong);
+.feature-kicker {
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    font-weight: 500;
 }
 
 .feature-title {
-    font-size: clamp(2.2rem, 1.2rem + 3.6vw, 4.4rem);
-    letter-spacing: -0.04em;
-    overflow-wrap: anywhere;
+    margin-top: 0.35rem;
+    font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
+    letter-spacing: -0.02em;
+}
+
+.feature-title a {
+    text-decoration: none;
+}
+
+.feature-title a:hover {
+    color: var(--accent);
 }
 
 .feature-text {
-    font-size: var(--fs-lg);
-    color: var(--text);
+    margin-top: 0.75rem;
+    max-width: var(--measure);
 }
 
 .feature-list {
-    display: grid;
-    gap: 0.65rem;
-    margin: 0.3rem 0;
-    padding: 0;
-    list-style: none;
+    margin-top: 1rem;
+    padding-left: 1.15rem;
+    max-width: var(--measure);
 }
 
 .feature-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.7rem;
-    color: var(--text);
+    padding-left: 0.25rem;
+}
+
+.feature-list li + li {
+    margin-top: 0.35rem;
+}
+
+.feature-list li::marker {
+    color: var(--text-muted);
+}
+
+.feature-diagram {
+    margin-top: 2rem;
 }
 
 .feature-tech {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
+    margin-top: 1.5rem;
 }
 
-.feature-actions {
+.feature-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 0.6rem;
+    gap: 0.5rem 1.75rem;
+    margin-top: 1.25rem;
+    font-size: var(--fs-sm);
 }
 
-/* ---------- Weitere Projekte ---------- */
 .projects-subtitle {
-    margin: clamp(5rem, 10vw, 7rem) 0 2rem;
-    font-size: var(--fs-h3);
+    margin-bottom: 1.5rem;
 }
 
-.project-grid {
+.project-list {
     display: grid;
-    gap: 1.25rem;
+    gap: 2rem 2.5rem;
 }
 
-@media (min-width: 56rem) {
-    .project-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+@media (min-width: 700px) {
+    .project-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-.project-card {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    transition: box-shadow 0.5s var(--ease-out);
+.project-item {
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
 }
 
-.project-card:hover {
-    box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-lg);
+.project-item h4 {
+    color: var(--heading);
+    font-size: var(--fs-base);
+    font-weight: 600;
 }
 
-.project-card-graphic {
-    height: 11rem;
-    padding: 1rem 1.2rem;
-    border-bottom: 1px solid var(--border);
-    background:
-        radial-gradient(circle at 50% 120%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
-        radial-gradient(circle, var(--grid-line) 1px, transparent 1px);
-    background-size: auto, 16px 16px;
+.project-item p {
+    margin-top: 0.4rem;
+    margin-bottom: 0.85rem;
+    font-size: var(--fs-sm);
 }
 
-.project-card-body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.9rem;
-    padding: clamp(1.25rem, 2.4vw, 1.6rem);
-}
-
-.project-card-body h4 {
-    font-size: 1.2rem;
-    line-height: 1.25;
-}
-
-.project-card-body p {
-    flex: 1;
-    font-size: 0.95rem;
-}
-
-.project-card-tech {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
+.project-link {
+    margin-top: 0.85rem;
+    font-size: var(--fs-sm);
 }

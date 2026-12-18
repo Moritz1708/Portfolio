@@ -1,40 +1,21 @@
 @inherits LocalizedComponentBase
 
 <section id="werdegang" class="section career">
-    <div class="container">
-        <SectionHeader Kicker="@Copy.TimelineKicker" Title="@Copy.TimelineTitle" Center="true" />
+    <div class="container section-grid">
+        <SectionHeader Title="@Copy.TimelineTitle" />
 
-        @* Linie wächst mit dem Scroll (--progress), Marker „zünden" per data-lit (js/motion.js). *@
-        <div class="timeline" data-timeline data-parallax-scope>
-            <div class="timeline-line" aria-hidden="true"><span class="timeline-progress"></span></div>
-            <ol class="timeline-list" role="list">
-                @foreach (var (entry, index) in C.Career.Select((e, i) => (e, i)))
-                {
-                    <li class="tl-entry @(index % 2 == 0 ? "is-left" : "is-right")" data-timeline-entry>
-                        <span class="tl-year" aria-hidden="true" data-parallax="0.3">@Year(entry.Period)</span>
-                        <span class="tl-marker" aria-hidden="true">
-                            <Icon Name="@(entry.Kind == CvKind.Work ? "briefcase" : "graduation")" />
-                        </span>
-                        <article class="tl-card glass spot" data-reveal="@(index % 2 == 0 ? "left" : "right")">
-                            <div class="tl-card-top">
-                                <span class="tl-period">@entry.Period</span>
-                                @if (index == 0)
-                                {
-                                    <span class="tl-current"><span class="live-dot" aria-hidden="true"></span>@Chrome.CurrentBadge</span>
-                                }
-                            </div>
-                            <h3>@entry.Role</h3>
-                            <p class="tl-org">@entry.Organization</p>
-                            <p class="tl-desc">@entry.Description</p>
-                        </article>
-                    </li>
-                }
-            </ol>
-        </div>
+        <ol class="section-body cv-list" role="list">
+            @foreach (var entry in C.Career)
+            {
+                <li class="cv-entry">
+                    <p class="cv-period">@entry.Period</p>
+                    <div class="cv-body">
+                        <h3>@entry.Role</h3>
+                        <p class="cv-org">@entry.Organization</p>
+                        <p class="cv-desc">@entry.Description</p>
+                    </div>
+                </li>
+            }
+        </ol>
     </div>
 </section>
-
-@code {
-    private static string Year(string period) =>
-        System.Text.RegularExpressions.Regex.Match(period, @"\d{4}") is { Success: true } m ? m.Value : period;
-}

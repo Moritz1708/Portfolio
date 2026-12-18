@@ -1,29 +1,21 @@
 @inherits LocalizedComponentBase
 
 <section id="schwerpunkte" class="section focus">
-    <div class="container">
-        <SectionHeader Kicker="@Copy.FocusKicker" Title="@Copy.FocusTitle" Intro="@Copy.FocusIntro" />
+    <div class="container section-grid">
+        <SectionHeader Title="@Copy.FocusTitle" Intro="@Copy.FocusIntro" />
 
-        <div class="focus-grid">
-            @foreach (var (area, index) in C.Focus.Select((a, i) => (a, i)))
+        <div class="section-body focus-list">
+            @foreach (var area in C.Focus)
             {
-                <article class="focus-card glass spot" data-reveal="up" data-animate>
-                    <div class="focus-top">
-                        <span class="focus-num">@((index + 1).ToString("00"))</span>
-                        <span class="focus-line" aria-hidden="true"></span>
-                    </div>
-                    <div class="focus-icon" data-draw>
-                        <Icon Name="@area.Icon" Draw="true" />
-                    </div>
+                <article class="focus-item">
                     <h3>@area.Title</h3>
                     <p>@area.Text</p>
-                    <div class="focus-tags">
+                    <ul class="tag-list" role="list">
                         @foreach (var tag in area.Tags)
                         {
-                            <TechChip Name="@tag" />
+                            <li><TechChip Name="@tag" /></li>
                         }
-                    </div>
-                    <span class="focus-orb" aria-hidden="true"></span>
+                    </ul>
                 </article>
             }
         </div>

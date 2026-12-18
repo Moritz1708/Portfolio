@@ -1,5 +1,4 @@
 using System.Collections.Frozen;
-using System.Text.RegularExpressions;
 
 namespace Portfolio.Components.Shared;
 
@@ -10,7 +9,7 @@ public sealed record IconDef(string ViewBox, string Body, bool Filled = false);
 /// Zentrale Icon-Registry — ersetzt die früher über mehrere Komponenten verstreuten
 /// SVG-Strings (u.a. das mehrfach duplizierte GitHub-Logo). Gerendert über <see cref="Icon"/>.
 /// </summary>
-public static partial class Icons
+public static class Icons
 {
     private const string Stroke = "0 0 24 24";
     private const string Brand = "0 0 16 16";
@@ -64,10 +63,4 @@ public static partial class Icons
     }.ToFrozenDictionary();
 
     public static IconDef Get(string name) => Map.TryGetValue(name, out var def) ? def : Map["sparkles"];
-
-    /// <summary>Ergänzt pathLength="1" an allen Formen, damit CSS sie per stroke-dashoffset „zeichnen" kann.</summary>
-    public static string Drawable(string body) => ShapeTag().Replace(body, "<$1 pathLength=\"1\"");
-
-    [GeneratedRegex("<(path|circle|rect|ellipse|line|polyline)(?= )")]
-    private static partial Regex ShapeTag();
 }

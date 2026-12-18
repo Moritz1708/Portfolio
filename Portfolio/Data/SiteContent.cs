@@ -10,7 +10,7 @@ public static class SiteContent
 {
     public const string Name = "Moritz Waldau";
 
-    /// <summary>Pfad relativ zu wwwroot (z.B. "img/portrait.jpg"); Datei dort ablegen oder leer lassen, dann wird ein Initialen-Avatar gezeigt.</summary>
+    /// <summary>Pfad relativ zu wwwroot (z.B. "img/portrait.jpg"); leer lassen, dann zeigt der Hero kein Bild.</summary>
     public const string PortraitPath = "";
 
     public const string Email = "moritzwaldau99@gmail.com";
@@ -76,23 +76,21 @@ public sealed record Content(
 {
     public static readonly Content German = new(
         JobTitle: "IT-Consultant",
-        HeroBadge: "IT-Consultant @ Cluster Reply",
-        Tagline: "Systemarchitektur und Full-Stack-Entwicklung mit .NET und der Azure Cloud.",
+        HeroBadge: "IT-Consultant bei Cluster Reply",
+        Tagline: "Ich entwerfe und entwickle Anwendungen mit .NET und Azure, mit Schwerpunkt auf Architektur und der Modernisierung bestehender Systeme.",
         HeroWords: [".NET Lösungen", "Cloud-Anwendungen", "Microservices", "AI Agents"],
         AboutText:
-            "Ich bin IT-Consultant bei Cluster Reply in München — mit einem klaren Schwerpunkt: .NET und die Azure Cloud. " +
-            "Nach meinem dualen Studium der Wirtschaftsinformatik (B.Sc.) habe ich bei Swiss Life Deutschland Anwendungen " +
+            "Ich arbeite als IT-Consultant bei Cluster Reply in München, mit Schwerpunkt auf .NET und Azure. " +
+            "Vorher habe ich Wirtschaftsinformatik dual studiert (B.Sc.) und bei Swiss Life Deutschland zwei Anwendungen " +
             "mitbetreut, die täglich von über 13.000 Beratern genutzt werden. " +
-            "Heute verantworte ich die Pflege und Weiterentwicklung einer .NET-4.8-Legacy-Applikation, treffe " +
-            "Architekturentscheidungen und unterstütze den Kunden bei der Priorisierung der Epics im Migrationsprojekt " +
-            "hin zu einer modernen .NET-9-MAUI-Anwendung. Kunden schätzen mich als technischen Ansprechpartner, der " +
-            "komplexe Anforderungen schnell in tragfähige Lösungen übersetzt.",
+            "Im aktuellen Kundenprojekt pflege und erweitere ich eine .NET-4.8-Anwendung und arbeite an ihrer Ablösung " +
+            "durch eine neue .NET-9-MAUI-Anwendung mit. Dabei treffe ich Architekturentscheidungen und unterstütze den " +
+            "Kunden bei der Priorisierung der Epics.",
         AiText:
-            "KI-gestützte Entwicklung ist fester Teil meines Alltags: Ich arbeite täglich mit Claude Code und " +
-            "GitHub Copilot, baue AI Agents und eigene MCP-Server und verfolge die Entwicklungen im Agentic-Umfeld " +
-            "aus erster Hand.",
+            "Im Alltag entwickle ich mit Claude Code und GitHub Copilot. Außerdem baue ich AI Agents und eigene " +
+            "MCP-Server und beschäftige mich laufend mit neuen Werkzeugen in diesem Bereich.",
         AiFlowSteps: ["Idee", "Prompt", "Agent", "MCP-Server", "Code"],
-        HobbyText: "Abseits des Codes findet man mich in den Bergen — im Sommer beim Wandern, im Winter auf Skiern.",
+        HobbyText: "In meiner Freizeit bin ich gern in den Bergen, im Sommer zum Wandern und im Winter zum Skifahren.",
         AboutHighlights:
         [
             "Architektur & Migration",
@@ -111,17 +109,17 @@ public sealed record Content(
         Focus:
         [
             new("Architektur & Migration",
-                "Ich schneide gewachsene Systeme in klare Service-Grenzen, definiere Datenflüsse und Integrationspunkte — " +
-                "und begleite Migrationen wie aktuell von .NET 4.8 zu einer modernen .NET-9-MAUI-Anwendung.",
+                "Ich teile gewachsene Systeme in klare Service-Grenzen auf, lege Datenflüsse und Schnittstellen fest " +
+                "und begleite Migrationen, aktuell von .NET 4.8 zu .NET 9 MAUI.",
                 ["Systemarchitektur", ".NET MAUI", "DDD", "Migration"],
                 "architecture"),
             new("Cloud-native .NET & Azure",
-                "Von der ersten Zeile bis zum Deployment: Microservices mit .NET und .NET Aspire, containerisiert mit " +
-                "Docker, automatisiert über GitHub Actions und betrieben auf Azure Container Apps.",
+                "Microservices mit .NET und .NET Aspire, als Docker-Container verpackt, über GitHub Actions gebaut " +
+                "und auf Azure Container Apps betrieben.",
                 [".NET 10", ".NET Aspire", "Docker", "Azure Container Apps"],
                 "cloud"),
             new("AI Agents & MCP",
-                "Ich baue AI Agents und eigene MCP-Server mit Azure OpenAI und arbeite täglich KI-gestützt mit " +
+                "Ich baue AI Agents und eigene MCP-Server auf Basis von Azure OpenAI und entwickle täglich mit " +
                 "Claude Code und GitHub Copilot.",
                 ["Azure OpenAI", "MCP", "Claude Code", "GitHub Copilot"],
                 "ai"),
@@ -138,40 +136,40 @@ public sealed record Content(
         [
             new("OrderSphere",
                 "Open Source · Referenzarchitektur",
-                "OrderSphere ist meine Referenzarchitektur für moderne E-Commerce-Systeme: acht Microservices auf .NET 10, " +
-                "konsequent nach Clean Architecture und Domain-Driven Design geschnitten, mit CQRS über MediatR und " +
-                "durchgängigem Result<T>-Pattern statt Exceptions. Jeder Service bringt seine eigene PostgreSQL-Datenbank " +
-                "mit; kommuniziert wird asynchron über Azure Service Bus mit Outbox/Inbox-Pattern. Dazu kommen Redis " +
-                "HybridCache, ein YARP-Gateway mit BFF, Auth0-Login, OpenTelemetry und .NET Aspire für die lokale " +
-                "Orchestrierung — und obendrauf ein KI-Beratungsagent mit Azure OpenAI und eigenem MCP-Server.",
+                "OrderSphere ist eine Referenzarchitektur für ein E-Commerce-System: acht Microservices auf .NET 10, " +
+                "aufgebaut nach Clean Architecture und Domain-Driven Design, mit CQRS über MediatR und einem " +
+                "durchgängigen Result<T>-Pattern statt Exceptions. Jeder Service hat eine eigene PostgreSQL-Datenbank, " +
+                "die Kommunikation läuft asynchron über Azure Service Bus mit Outbox/Inbox-Pattern. Dazu kommen Redis " +
+                "HybridCache, ein YARP-Gateway mit BFF, Auth0, OpenTelemetry, .NET Aspire für die lokale Entwicklung " +
+                "sowie ein Beratungsagent mit Azure OpenAI und eigenem MCP-Server.",
                 [
                     "8 Microservices · Clean Architecture · DDD · CQRS",
                     "Outbox/Inbox über Azure Service Bus, PostgreSQL pro Service",
-                    "KI-Agent mit Azure OpenAI + eigenem MCP-Server",
-                    "CI mit 70 % Coverage-Gate, CodeQL, Gitleaks & Trivy",
+                    "KI-Agent mit Azure OpenAI und eigenem MCP-Server",
+                    "CI mit 70 % Coverage-Gate, CodeQL, Gitleaks und Trivy",
                     "azd/Bicep-Deployment auf Azure Container Apps",
                 ],
                 [".NET 10", "Blazor WASM", "MudBlazor", "PostgreSQL", "Azure Service Bus", "Redis", "YARP", "Auth0", ".NET Aspire", "OpenTelemetry", "Azure OpenAI"],
                 "https://github.com/MoritzWaldau/OrderSphere",
                 "orderSphere",
                 "ordersphere",
-                "OrderSphere ist ein Open-Source-Projekt aus eigenem Antrieb: eine Referenzarchitektur, an der ich zeige, " +
-                "wie ich ein verteiltes E-Commerce-System mit .NET konsequent nach Clean Architecture und Domain-Driven " +
-                "Design schneide — von der Service-Grenze bis zum Deployment auf Azure.",
+                "OrderSphere ist ein eigenes Open-Source-Projekt. Es zeigt, wie ich ein verteiltes E-Commerce-System " +
+                "mit .NET nach Clean Architecture und Domain-Driven Design aufbaue, von den Service-Grenzen bis zum " +
+                "Deployment auf Azure.",
                 [
                     new("Result<T> statt Exceptions",
                         "Fehler sind Teil des Vertrags: Handler liefern durchgängig ein Result<T> zurück, Exceptions bleiben echten Ausnahmefällen vorbehalten.",
                         "result"),
                     new("Eine Datenbank pro Service",
-                        "Jeder der acht Services bringt seine eigene PostgreSQL-Datenbank mit — keine geteilten Tabellen, klare Service-Grenzen.",
+                        "Jeder der acht Services hat eine eigene PostgreSQL-Datenbank. Es gibt keine geteilten Tabellen, die Grenzen zwischen den Services bleiben klar.",
                         "database"),
                     new("Outbox/Inbox über Azure Service Bus",
-                        "Services kommunizieren asynchron; das Outbox/Inbox-Pattern sorgt dafür, dass Nachrichten weder verloren gehen noch doppelt verarbeitet werden.",
+                        "Die Services kommunizieren asynchron. Das Outbox/Inbox-Pattern stellt sicher, dass Nachrichten weder verloren gehen noch doppelt verarbeitet werden.",
                         "zap"),
                     new("YARP-Gateway mit BFF",
-                        "Ein YARP-Gateway mit Backend-for-Frontend bündelt den Zugriff des Blazor-WASM-Frontends; die Anmeldung läuft über Auth0.",
+                        "Ein YARP-Gateway mit Backend-for-Frontend bündelt den Zugriff des Blazor-WASM-Frontends. Die Anmeldung läuft über Auth0.",
                         "gateway"),
-                    new("Qualität als Gate",
+                    new("Qualitätsprüfung in der CI",
                         "Die CI prüft ein Coverage-Gate von 70 % und scannt mit CodeQL, Gitleaks und Trivy Code, Secrets und Container.",
                         "shield"),
                     new("KI-Beratungsagent",
@@ -180,11 +178,9 @@ public sealed record Content(
                 ]),
             new("EmployeeManagementSystem",
                 "Open Source · Cloud-Native",
-                "Entstanden als Code-Challenge bei Cluster Reply — und ausgebaut zu einer vollwertigen, cloud-nativen " +
-                "Anwendung für die Mitarbeiterverwaltung. .NET 9 mit .NET Aspire als Orchestrierung, containerisiert mit " +
-                "Docker, automatisiert gebaut und ausgeliefert über GitHub Actions und produktiv deployt auf Azure " +
-                "Container Apps. Ein kompaktes Projekt, das zeigt, wie ich Software von der ersten Zeile bis zum " +
-                "Cloud-Deployment denke.",
+                "Entstanden als Code-Challenge bei Cluster Reply und danach zu einer vollständigen Anwendung für die " +
+                "Mitarbeiterverwaltung ausgebaut: .NET 9 mit .NET Aspire zur Orchestrierung, als Docker-Container " +
+                "verpackt, über GitHub Actions automatisch gebaut und auf Azure Container Apps deployt.",
                 [
                     ".NET Aspire Orchestrierung",
                     "CI/CD mit GitHub Actions",
@@ -194,15 +190,14 @@ public sealed record Content(
                 "https://github.com/MoritzWaldau/EmployeeManagementSystem",
                 "employeeManagement",
                 "employeemanagementsystem",
-                "Was als Code-Challenge bei Cluster Reply begann, habe ich zu einer vollwertigen, cloud-nativen Anwendung " +
-                "für die Mitarbeiterverwaltung ausgebaut — mit dem Ziel, den kompletten Weg von der ersten Zeile Code bis " +
-                "zum produktiven Cloud-Deployment abzubilden.",
+                "Das Projekt begann als Code-Challenge bei Cluster Reply. Anschließend habe ich es erweitert, um den " +
+                "gesamten Weg vom Code bis zum produktiven Deployment in der Cloud abzubilden.",
                 [
                     new(".NET Aspire als Orchestrierung",
                         "Services, Abhängigkeiten und Konfiguration werden zentral mit .NET Aspire orchestriert.",
                         "layers"),
-                    new("Container first",
-                        "Die Anwendung ist mit Docker containerisiert — die Grundlage für das Deployment in die Cloud.",
+                    new("Containerisierung",
+                        "Die Anwendung läuft in Docker-Containern. Das ist die Grundlage für das Deployment in Azure.",
                         "box"),
                     new("Automatisierte Auslieferung",
                         "GitHub Actions baut die Anwendung und liefert sie automatisiert auf Azure Container Apps aus.",
@@ -212,23 +207,23 @@ public sealed record Content(
         Projects:
         [
             new("Legacy-Modernisierung im Automotive-Umfeld",
-                "Verantwortung für die Systemarchitektur bei der Ablösung einer Legacy-.NET-4.8-Anwendung durch eine " +
-                "neue .NET-9-MAUI-Lösung — inklusive Service-Grenzen, Datenflussmustern und Integrationspunkten. Als " +
-                "technischer Mitansprechpartner der OEM-Kundenseite stimme ich Epic-Scopes und Akzeptanzkriterien ab.",
+                "Mitverantwortung für die Systemarchitektur bei der Ablösung einer .NET-4.8-Anwendung durch eine neue " +
+                ".NET-9-MAUI-Lösung, einschließlich Service-Grenzen, Datenflüssen und Integrationspunkten. Als einer der " +
+                "technischen Ansprechpartner des OEM-Kunden stimme ich den Umfang der Epics und die Akzeptanzkriterien ab.",
                 ["C#", ".NET 9", ".NET MAUI", "Systemarchitektur"],
                 Link: null,
                 Graphic: "legacy"),
             new("Beraterportale für 13.000+ Nutzer",
                 "Betreuung und Weiterentwicklung zweier großer Anwendungen der Swiss Life Deutschland: neue " +
-                "Backend-Lösungen in Java, Optimierung der Microservice-Architektur und Frontends mit JSF und VueJs — " +
-                "inklusive Mentoring eines dualen Studenten.",
+                "Backend-Lösungen in Java, Optimierung der Microservice-Architektur und Frontends mit JSF und VueJs. " +
+                "Dazu kam das Mentoring eines dualen Studenten.",
                 ["Java", "Microservices", "JSF", "VueJs"],
                 Link: null,
                 Graphic: "portals"),
-            new("Bachelorarbeit: Ausweisdaten-Extraktion mit OCR & ML",
+            new("Bachelorarbeit: Ausweisdaten-Extraktion mit OCR und ML",
                 "Microservice zur Extraktion und Aufbereitung von Personalausweisdaten: Texterkennung mit AWS Textract, " +
-                "ML-gestützte Strukturierung, Ablage in S3 und Bereitstellung über ein VueJs-Frontend — mit Fokus auf " +
-                "Genauigkeit, Performance und Skalierbarkeit.",
+                "ML-gestützte Strukturierung, Ablage in S3 und Bereitstellung über ein VueJs-Frontend. Im Mittelpunkt " +
+                "standen Genauigkeit, Performance und Skalierbarkeit.",
                 ["Java 17", "Java EE", "Payara", "AWS Textract", "AWS S3", "VueJs"],
                 Link: null,
                 Graphic: "ocr"),
@@ -238,8 +233,8 @@ public sealed record Content(
             new("04/2025 – heute",
                 "IT-Consultant",
                 "Cluster Reply, München",
-                "Mitverantwortung für Systemarchitektur (Legacy .NET 4.8 → .NET 9 MAUI)," +
-                "Ansprechpartner der OEM-Kundenseite, Unterstützung als Anlaufstelle für Architektur- und " +
+                "Mitverantwortung für die Systemarchitektur bei der Migration von .NET 4.8 zu .NET 9 MAUI. " +
+                "Technischer Ansprechpartner für den OEM-Kunden und Anlaufstelle für Architektur- und " +
                 "Implementierungsfragen.",
                 CvKind.Work),
             new("09/2024 – 03/2025",
@@ -259,8 +254,7 @@ public sealed record Content(
             new("08/2019 – 07/2020",
                 "IT-Praktikum",
                 "Swiss Life Deutschland Operations GmbH, Hannover",
-                "IT-Administration von Laptops und Mobilgeräten, Support und Problemlösung bei " +
-                "technischen Herausforderungen.",
+                "IT-Administration von Laptops und Mobilgeräten sowie Support bei technischen Problemen.",
                 CvKind.Work),
             new("2021",
                 "Fachhochschulreife Wirtschaft & Informatik",
@@ -270,23 +264,23 @@ public sealed record Content(
         ],
         SectionCopy: new(
             AboutKicker: "Wer ich bin",
-            AboutTitle: "Vom dualen Studium zur Systemarchitektur",
-            AboutAiTitle: "KI im Entwickleralltag",
+            AboutTitle: "Über mich",
+            AboutAiTitle: "KI-gestützte Entwicklung",
             AboutHobbyTitle: "Abseits des Codes",
             FocusKicker: "Schwerpunkte",
-            FocusTitle: "Worauf ich mich konzentriere",
-            FocusIntro: "Drei Themen, die sich durch meine Projekte ziehen — vom Kundenprojekt bis zum Open-Source-Repository.",
+            FocusTitle: "Schwerpunkte",
+            FocusIntro: "Themen, die meine Kundenprojekte und eigenen Projekte prägen.",
             SkillsKicker: "Werkzeugkasten",
             SkillsTitle: "Technologien",
             ProjectsKicker: "Ausgewählte Arbeiten",
             ProjectsTitle: "Projekte",
-            ProjectsIntro: "Zwei Open-Source-Projekte aus eigenem Antrieb — und drei Stationen aus dem Projektalltag.",
-            ProjectsSecondaryTitle: "Aus dem Projektalltag",
+            ProjectsIntro: "Zwei eigene Open-Source-Projekte sowie Beispiele aus Beruf und Studium.",
+            ProjectsSecondaryTitle: "Beruf und Studium",
             TimelineKicker: "Stationen",
-            TimelineTitle: "Mein Weg bis hierher",
+            TimelineTitle: "Werdegang",
             ContactKicker: "Kontakt",
-            ContactTitle: "Lassen Sie uns sprechen",
-            ContactIntro: "Sie haben ein Projekt, eine Frage oder Lust auf einen technischen Austausch? Schreiben Sie mir eine E-Mail — ich melde mich in der Regel innerhalb von 24 Stunden zurück."),
+            ContactTitle: "Kontakt",
+            ContactIntro: "Bei Fragen oder für einen fachlichen Austausch erreichen Sie mich am besten per E-Mail. In der Regel antworte ich innerhalb von 24 Stunden."),
         Chrome: new(
             NavAbout: "Über mich",
             NavFocus: "Schwerpunkte",
@@ -306,9 +300,9 @@ public sealed record Content(
             FooterCta: "Lust auf ein Gespräch?",
             ImpressumLabel: "Impressum",
             DatenschutzLabel: "Datenschutz",
-            FooterBuiltWith: "Gebaut mit Blazor WebAssembly, GSAP & ☕ — gehostet auf GitHub Pages",
-            NotFoundTitle: "Diese Seite ist im Deployment verloren gegangen.",
-            NotFoundLead: "Die gesuchte Seite existiert leider nicht — ein Service im Netz antwortet nicht.",
+            FooterBuiltWith: "Gebaut mit Blazor WebAssembly",
+            NotFoundTitle: "Seite nicht gefunden",
+            NotFoundLead: "Die angeforderte Seite existiert nicht oder wurde verschoben.",
             NotFoundHome: "Zur Startseite",
             NotFoundProjects: "Zu den Projekten",
             HeroLeadIn: "Ich gestalte",
@@ -329,12 +323,12 @@ public sealed record Content(
             ProjectDetailBack: "Zurück zu den Projekten",
             ProjectDetailHighlights: "Highlights",
             ProjectDetailTechStack: "Tech-Stack",
-            ProjectDetailMore: "Case Study",
+            ProjectDetailMore: "Projektdetails",
             CaseContext: "Kontext",
             CaseArchitecture: "Architektur",
             CaseDecisions: "Entscheidungen",
             CaseNext: "Nächstes Projekt",
-            DiagramCaption: "Live-Architektur — Datenpakete zeigen den Nachrichtenfluss",
+            DiagramCaption: "Architekturübersicht",
             CmdkPlaceholder: "Suchen oder Befehl eingeben…",
             CmdkNoResults: "Keine Treffer",
             CmdkSectionNav: "Navigation",
@@ -346,22 +340,20 @@ public sealed record Content(
 
     public static readonly Content English = new(
         JobTitle: "IT Consultant",
-        HeroBadge: "IT Consultant @ Cluster Reply",
-        Tagline: "System architecture and full-stack development with .NET and the Azure Cloud.",
+        HeroBadge: "IT Consultant at Cluster Reply",
+        Tagline: "I design and build applications with .NET and Azure, with a focus on architecture and modernizing existing systems.",
         HeroWords: [".NET Solutions", "Cloud Applications", "Microservices", "AI Agents"],
         AboutText:
-            "I'm an IT Consultant at Cluster Reply in Munich — with a clear focus: .NET and the Azure Cloud. " +
-            "After completing my dual studies in Business Informatics (B.Sc.), I helped maintain applications at " +
-            "Swiss Life Germany that are used daily by more than 13,000 advisors. " +
-            "Today I'm responsible for maintaining and evolving a legacy .NET 4.8 application, make architecture " +
-            "decisions, and support the client in prioritizing epics for the migration project toward a modern " +
-            ".NET 9 MAUI application. Clients value me as a technical point of contact who translates complex " +
-            "requirements into robust solutions quickly.",
+            "I work as an IT consultant at Cluster Reply in Munich, focusing on .NET and Azure. " +
+            "Before that, I completed a dual degree in Business Informatics (B.Sc.) and helped maintain two " +
+            "applications at Swiss Life Germany that are used daily by more than 13,000 advisors. " +
+            "In my current client project, I maintain and extend a .NET 4.8 application and help replace it with " +
+            "a new .NET 9 MAUI application. I make architecture decisions and support the client in prioritizing epics.",
         AiText:
-            "AI-assisted development is a core part of my daily work: I code with Claude Code and GitHub Copilot " +
-            "every day, build AI agents and custom MCP servers, and follow the agentic ecosystem first-hand.",
+            "I develop with Claude Code and GitHub Copilot every day. I also build AI agents and custom MCP " +
+            "servers and keep up with new tools in this area.",
         AiFlowSteps: ["Idea", "Prompt", "Agent", "MCP Server", "Code"],
-        HobbyText: "Away from the keyboard you'll find me in the mountains — hiking in summer, skiing in winter.",
+        HobbyText: "In my free time I like to be in the mountains, hiking in summer and skiing in winter.",
         AboutHighlights:
         [
             "Architecture & Migration",
@@ -380,18 +372,18 @@ public sealed record Content(
         Focus:
         [
             new("Architecture & Migration",
-                "I carve grown systems into clear service boundaries, define data flows and integration points — and " +
-                "guide migrations such as the current move from .NET 4.8 to a modern .NET 9 MAUI application.",
+                "I split grown systems into clear service boundaries, define data flows and interfaces, and support " +
+                "migrations, currently from .NET 4.8 to .NET 9 MAUI.",
                 ["System Architecture", ".NET MAUI", "DDD", "Migration"],
                 "architecture"),
             new("Cloud-Native .NET & Azure",
-                "From the first line of code to deployment: microservices with .NET and .NET Aspire, containerized " +
-                "with Docker, automated via GitHub Actions, and running on Azure Container Apps.",
+                "Microservices with .NET and .NET Aspire, packaged as Docker containers, built with GitHub Actions " +
+                "and run on Azure Container Apps.",
                 [".NET 10", ".NET Aspire", "Docker", "Azure Container Apps"],
                 "cloud"),
             new("AI Agents & MCP",
-                "I build AI agents and custom MCP servers with Azure OpenAI and work AI-assisted every day with " +
-                "Claude Code and GitHub Copilot.",
+                "I build AI agents and custom MCP servers based on Azure OpenAI and develop with Claude Code and " +
+                "GitHub Copilot every day.",
                 ["Azure OpenAI", "MCP", "Claude Code", "GitHub Copilot"],
                 "ai"),
         ],
@@ -407,40 +399,39 @@ public sealed record Content(
         [
             new("OrderSphere",
                 "Open Source · Reference Architecture",
-                "OrderSphere is my reference architecture for modern e-commerce systems: eight microservices on " +
-                ".NET 10, consistently structured around Clean Architecture and Domain-Driven Design, with CQRS via " +
-                "MediatR and a consistent Result<T> pattern instead of exceptions. Each service brings its own " +
-                "PostgreSQL database; communication happens asynchronously via Azure Service Bus with an outbox/inbox " +
-                "pattern. On top of that: Redis HybridCache, a YARP gateway with BFF, Auth0 login, OpenTelemetry, and " +
-                ".NET Aspire for local orchestration — plus an AI advisory agent powered by Azure OpenAI and its own MCP server.",
+                "OrderSphere is a reference architecture for an e-commerce system: eight microservices on .NET 10, " +
+                "built around Clean Architecture and Domain-Driven Design, with CQRS via MediatR and a consistent " +
+                "Result<T> pattern instead of exceptions. Each service has its own PostgreSQL database, and services " +
+                "communicate asynchronously via Azure Service Bus using the outbox/inbox pattern. It also includes Redis " +
+                "HybridCache, a YARP gateway with BFF, Auth0, OpenTelemetry, .NET Aspire for local development and an " +
+                "advisory agent built on Azure OpenAI with its own MCP server.",
                 [
                     "8 Microservices · Clean Architecture · DDD · CQRS",
                     "Outbox/Inbox via Azure Service Bus, PostgreSQL per Service",
-                    "AI Agent with Azure OpenAI + Custom MCP Server",
-                    "CI with 70% Coverage Gate, CodeQL, Gitleaks & Trivy",
+                    "AI Agent with Azure OpenAI and a Custom MCP Server",
+                    "CI with 70% Coverage Gate, CodeQL, Gitleaks and Trivy",
                     "azd/Bicep Deployment on Azure Container Apps",
                 ],
                 [".NET 10", "Blazor WASM", "MudBlazor", "PostgreSQL", "Azure Service Bus", "Redis", "YARP", "Auth0", ".NET Aspire", "OpenTelemetry", "Azure OpenAI"],
                 "https://github.com/MoritzWaldau/OrderSphere",
                 "orderSphere",
                 "ordersphere",
-                "OrderSphere is an open-source project built on my own initiative: a reference architecture that shows " +
-                "how I structure a distributed e-commerce system with .NET around Clean Architecture and Domain-Driven " +
-                "Design — from service boundaries all the way to deployment on Azure.",
+                "OrderSphere is an open-source project of my own. It shows how I build a distributed e-commerce system " +
+                "with .NET using Clean Architecture and Domain-Driven Design, from service boundaries to deployment on Azure.",
                 [
                     new("Result<T> Instead of Exceptions",
                         "Errors are part of the contract: handlers consistently return a Result<T>, while exceptions are reserved for truly exceptional cases.",
                         "result"),
                     new("One Database per Service",
-                        "Each of the eight services brings its own PostgreSQL database — no shared tables, clear service boundaries.",
+                        "Each of the eight services has its own PostgreSQL database. There are no shared tables, so the boundaries between services stay clear.",
                         "database"),
                     new("Outbox/Inbox via Azure Service Bus",
-                        "Services communicate asynchronously; the outbox/inbox pattern ensures messages are neither lost nor processed twice.",
+                        "The services communicate asynchronously. The outbox/inbox pattern ensures that messages are neither lost nor processed twice.",
                         "zap"),
                     new("YARP Gateway with BFF",
-                        "A YARP gateway with a backend-for-frontend bundles access for the Blazor WASM frontend; sign-in runs through Auth0.",
+                        "A YARP gateway with a backend-for-frontend bundles access for the Blazor WASM frontend. Sign-in runs through Auth0.",
                         "gateway"),
-                    new("Quality as a Gate",
+                    new("Quality Checks in CI",
                         "CI enforces a 70% coverage gate and scans code, secrets, and containers with CodeQL, Gitleaks, and Trivy.",
                         "shield"),
                     new("AI Advisory Agent",
@@ -449,10 +440,9 @@ public sealed record Content(
                 ]),
             new("EmployeeManagementSystem",
                 "Open Source · Cloud-Native",
-                "Started as a code challenge at Cluster Reply — and expanded into a full cloud-native application " +
-                "for employee management. .NET 9 with .NET Aspire for orchestration, containerized with Docker, " +
-                "built and shipped automatically via GitHub Actions, and deployed to production on Azure Container " +
-                "Apps. A compact project that shows how I think about software from the first line of code to cloud deployment.",
+                "Started as a code challenge at Cluster Reply and later expanded into a complete application for " +
+                "employee management: .NET 9 with .NET Aspire for orchestration, packaged as Docker containers, built " +
+                "automatically with GitHub Actions and deployed to Azure Container Apps.",
                 [
                     ".NET Aspire Orchestration",
                     "CI/CD with GitHub Actions",
@@ -462,15 +452,14 @@ public sealed record Content(
                 "https://github.com/MoritzWaldau/EmployeeManagementSystem",
                 "employeeManagement",
                 "employeemanagementsystem",
-                "What began as a code challenge at Cluster Reply grew into a full cloud-native application for employee " +
-                "management — with the goal of covering the complete path from the first line of code to a production " +
-                "cloud deployment.",
+                "The project began as a code challenge at Cluster Reply. I then extended it to cover the full path from " +
+                "code to a production deployment in the cloud.",
                 [
                     new(".NET Aspire for Orchestration",
                         "Services, dependencies, and configuration are orchestrated centrally with .NET Aspire.",
                         "layers"),
-                    new("Container First",
-                        "The application is containerized with Docker — the foundation for deploying to the cloud.",
+                    new("Containerization",
+                        "The application runs in Docker containers, which is the basis for deploying to Azure.",
                         "box"),
                     new("Automated Delivery",
                         "GitHub Actions builds the application and ships it automatically to Azure Container Apps.",
@@ -480,22 +469,22 @@ public sealed record Content(
         Projects:
         [
             new("Legacy Modernization in the Automotive Sector",
-                "Responsible for the system architecture behind replacing a legacy .NET 4.8 application with a new " +
-                ".NET 9 MAUI solution — including service boundaries, data flow patterns, and integration points. As " +
-                "a technical point of contact for the OEM customer side, I align epic scopes and acceptance criteria.",
+                "Co-responsible for the system architecture behind replacing a .NET 4.8 application with a new " +
+                ".NET 9 MAUI solution, including service boundaries, data flows and integration points. As one of the " +
+                "technical contacts for the OEM client, I align the scope of epics and their acceptance criteria.",
                 ["C#", ".NET 9", ".NET MAUI", "System Architecture"],
                 Link: null,
                 Graphic: "legacy"),
             new("Advisor Portals for 13,000+ Users",
                 "Maintained and evolved two large applications at Swiss Life Germany: new backend solutions in Java, " +
-                "optimization of the microservice architecture, and frontends with JSF and VueJs — including " +
-                "mentoring a work-study student.",
+                "optimization of the microservice architecture, and frontends with JSF and VueJs. I also mentored a " +
+                "work-study student.",
                 ["Java", "Microservices", "JSF", "VueJs"],
                 Link: null,
                 Graphic: "portals"),
-            new("Bachelor's Thesis: ID Data Extraction with OCR & ML",
+            new("Bachelor's Thesis: ID Data Extraction with OCR and ML",
                 "Microservice for extracting and processing ID card data: text recognition with AWS Textract, " +
-                "ML-assisted data structuring, storage in S3, and delivery via a VueJs frontend — with a focus on " +
+                "ML-assisted data structuring, storage in S3, and delivery via a VueJs frontend. The focus was on " +
                 "accuracy, performance, and scalability.",
                 ["Java 17", "Java EE", "Payara", "AWS Textract", "AWS S3", "VueJs"],
                 Link: null,
@@ -506,8 +495,8 @@ public sealed record Content(
             new("04/2025 – Present",
                 "IT Consultant",
                 "Cluster Reply, Munich",
-                "Co-responsible for system architecture (legacy .NET 4.8 → .NET 9 MAUI), point of contact for the " +
-                "OEM customer side, supporting as a go-to resource for architecture and implementation questions.",
+                "Co-responsible for the system architecture in the migration from .NET 4.8 to .NET 9 MAUI. Technical " +
+                "contact for the OEM client and go-to person for architecture and implementation questions.",
                 CvKind.Work),
             new("09/2024 – 03/2025",
                 "Full Stack Software Engineer (Java)",
@@ -535,23 +524,23 @@ public sealed record Content(
         ],
         SectionCopy: new(
             AboutKicker: "Who I Am",
-            AboutTitle: "From Dual Studies to System Architecture",
-            AboutAiTitle: "AI in My Daily Workflow",
+            AboutTitle: "About",
+            AboutAiTitle: "AI-Assisted Development",
             AboutHobbyTitle: "Beyond the Code",
             FocusKicker: "Focus Areas",
-            FocusTitle: "What I Focus On",
-            FocusIntro: "Three themes that run through my work — from client projects to open-source repositories.",
+            FocusTitle: "Focus Areas",
+            FocusIntro: "Topics that shape my client work and my own projects.",
             SkillsKicker: "Toolbox",
             SkillsTitle: "Technologies",
             ProjectsKicker: "Selected Work",
             ProjectsTitle: "Projects",
-            ProjectsIntro: "Two open-source projects built on my own initiative — and three highlights from day-to-day project work.",
-            ProjectsSecondaryTitle: "From Day-to-Day Project Work",
+            ProjectsIntro: "Two open-source projects of my own, plus examples from work and university.",
+            ProjectsSecondaryTitle: "Work and University",
             TimelineKicker: "Milestones",
-            TimelineTitle: "My Path So Far",
+            TimelineTitle: "Career",
             ContactKicker: "Contact",
-            ContactTitle: "Let's Talk",
-            ContactIntro: "Have a project, a question, or fancy a technical exchange? Send me an email — I usually get back to you within 24 hours."),
+            ContactTitle: "Contact",
+            ContactIntro: "The best way to reach me is by email, whether you have a question or want to discuss a technical topic. I usually reply within 24 hours."),
         Chrome: new(
             NavAbout: "About",
             NavFocus: "Focus",
@@ -571,9 +560,9 @@ public sealed record Content(
             FooterCta: "Up for a chat?",
             ImpressumLabel: "Imprint (German)",
             DatenschutzLabel: "Privacy Policy (German)",
-            FooterBuiltWith: "Built with Blazor WebAssembly, GSAP & ☕ — hosted on GitHub Pages",
-            NotFoundTitle: "This page got lost somewhere in the deployment.",
-            NotFoundLead: "Sorry, the page you're looking for doesn't exist — one service in the mesh isn't responding.",
+            FooterBuiltWith: "Built with Blazor WebAssembly",
+            NotFoundTitle: "Page not found",
+            NotFoundLead: "The requested page does not exist or has been moved.",
             NotFoundHome: "Back to Home",
             NotFoundProjects: "View Projects",
             HeroLeadIn: "I build",
@@ -594,12 +583,12 @@ public sealed record Content(
             ProjectDetailBack: "Back to Projects",
             ProjectDetailHighlights: "Highlights",
             ProjectDetailTechStack: "Tech Stack",
-            ProjectDetailMore: "Case Study",
+            ProjectDetailMore: "Project details",
             CaseContext: "Context",
             CaseArchitecture: "Architecture",
             CaseDecisions: "Key Decisions",
             CaseNext: "Next Project",
-            DiagramCaption: "Live architecture — data packets show the message flow",
+            DiagramCaption: "Architecture overview",
             CmdkPlaceholder: "Search or type a command…",
             CmdkNoResults: "No results",
             CmdkSectionNav: "Navigation",

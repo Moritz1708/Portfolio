@@ -1,53 +1,20 @@
 @inherits LocalizedComponentBase
 
 <footer class="site-footer">
-    <div class="footer-glow" aria-hidden="true"></div>
+    <div class="container footer-inner">
+        <p class="footer-copy">© @DateTime.Now.Year @SiteContent.Name</p>
 
-    <div class="container footer-top">
-        <div class="footer-cta">
-            <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>@Chrome.FooterCta</p>
-            <a class="footer-email" href="mailto:@SiteContent.Email" data-cursor-label="Mail">
-                <span>@SiteContent.Email</span>
-                <Icon Name="arrow-up-right" />
-            </a>
-        </div>
-
-        <nav class="footer-col" aria-label="@Chrome.FooterSitemapHeading">
-            <h2 class="footer-heading">@Chrome.FooterSitemapHeading</h2>
-            <ul role="list">
-                <li><a href="#ueber-mich">@Chrome.NavAbout</a></li>
-                <li><a href="#schwerpunkte">@Chrome.NavFocus</a></li>
-                <li><a href="#projekte">@Chrome.NavProjects</a></li>
-                <li><a href="#werdegang">@Chrome.NavCareer</a></li>
-                <li><a href="#skills">@Chrome.NavSkills</a></li>
-                <li><a href="#kontakt">@Chrome.NavContact</a></li>
-            </ul>
+        <nav class="footer-links" aria-label="@Chrome.FooterLegalHeading">
+            <a href="impressum">@Chrome.ImpressumLabel</a>
+            <a href="datenschutz">@Chrome.DatenschutzLabel</a>
+            @if (SiteContent.IsProvided(SiteContent.GitHubUrl))
+            {
+                <a href="@SiteContent.GitHubUrl" target="_blank" rel="noopener">GitHub</a>
+            }
+            @if (SiteContent.IsProvided(SiteContent.LinkedInUrl))
+            {
+                <a href="@SiteContent.LinkedInUrl" target="_blank" rel="noopener">LinkedIn</a>
+            }
         </nav>
-
-        <nav class="footer-col" aria-label="@Chrome.FooterLegalHeading">
-            <h2 class="footer-heading">@Chrome.FooterLegalHeading</h2>
-            <ul role="list">
-                <li><a href="impressum">@Chrome.ImpressumLabel</a></li>
-                <li><a href="datenschutz">@Chrome.DatenschutzLabel</a></li>
-            </ul>
-        </nav>
-
-        <div class="footer-col">
-            <h2 class="footer-heading">@Chrome.FooterSocialHeading</h2>
-            <SocialLinks />
-            <div class="footer-toggles">
-                <LanguageSwitch />
-                <ThemeToggle />
-            </div>
-        </div>
-    </div>
-
-    <div class="footer-wordmark" aria-hidden="true">
-        <span data-wordmark>@SiteContent.Name</span>
-    </div>
-
-    <div class="container footer-bottom">
-        <span>© @DateTime.Now.Year @SiteContent.Name</span>
-        <span>@Chrome.FooterBuiltWith</span>
     </div>
 </footer>
