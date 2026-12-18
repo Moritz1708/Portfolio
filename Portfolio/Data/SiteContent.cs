@@ -11,7 +11,7 @@ public static class SiteContent
     public const string Name = "Moritz Waldau";
 
     /// <summary>Kanonische Adresse der Seite (ohne abschließenden Slash), z.B. für Canonical-Links.</summary>
-    public const string SiteUrl = "https://moritzwaldau.de";
+    public const string SiteUrl = "https://mw-software-solutions.de";
 
     /// <summary>Pfad relativ zu wwwroot (z.B. "img/portrait.jpg"); leer lassen, dann zeigt der Hero kein Bild.</summary>
     public const string PortraitPath = "";
