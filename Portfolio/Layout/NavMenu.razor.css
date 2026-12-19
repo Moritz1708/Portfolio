@@ -7,7 +7,7 @@
 .nav-bar {
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: 1.25rem;
     height: var(--nav-h);
 }
 
@@ -21,9 +21,10 @@
 
 .nav-links {
     display: none;
-    gap: 1.75rem;
+    gap: 1rem;
     margin-left: auto;
     font-size: var(--fs-sm);
+    white-space: nowrap;
 }
 
 .nav-links a,
@@ -93,5 +94,15 @@ html.menu-open .mobile-menu {
     .mobile-menu,
     html.menu-open .mobile-menu {
         display: none;
+    }
+}
+
+@media (min-width: 1024px) {
+    .nav-bar {
+        gap: 2rem;
+    }
+
+    .nav-links {
+        gap: 1.75rem;
     }
 }
