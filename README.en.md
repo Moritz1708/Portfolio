@@ -19,7 +19,8 @@ entirely as static files from Azure Static Web Apps — no backend, no database.
   decisions and tech stack
 - **Bilingual at runtime** — German/English, switchable without a reload; the initial
   language is derived from `navigator.language`
-- **PWA** — service worker, web app manifest, installable and offline-capable
+- **Web app manifest** — name and icon for the home screen; deliberately without an offline
+  cache, so new versions are visible immediately
 - **SEO** — Open Graph, Twitter cards, JSON-LD (`schema.org/Person`), `sitemap.xml`
 - **Cookieless** — no tracking active (see [Analytics](#analytics))
 
@@ -31,7 +32,6 @@ entirely as static files from Azure Static Web Apps — no backend, no database.
 | Styling | Custom CSS design system (design tokens, `@layer`), scoped CSS (`*.razor.css`) |
 | Scripts | Vanilla JS as ES modules (`wwwroot/js/`), interop via `window.portfolio` |
 | Fonts | Barlow and Barlow Semi Condensed (OFL), self-hosted as WOFF2 |
-| PWA | `service-worker.js` / `service-worker.published.js` |
 | Hosting | Azure Static Web Apps (Bicep), deployed with GitHub Actions |
 
 ## Running locally
