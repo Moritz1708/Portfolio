@@ -3,29 +3,27 @@
 @*
     Delivery-Pipeline des EmployeeManagementSystem (statisch), in zwei Reihen:
     .NET 9 + Aspire → GitHub → GitHub Actions ↓ Docker-Image → Azure Container Apps.
+    Farben über .diagram (components.css).
 *@
-<svg class="diagram" viewBox="0 30 740 280" role="img" aria-label="@AriaLabel">
+<svg class="diagram" viewBox="0 0 640 270" role="img" aria-label="@AriaLabel">
     <defs>
-        <marker id="ems-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <marker id="ems-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0 0 L10 5 L0 10z" class="arrow-head" />
         </marker>
     </defs>
 
-    <g class="edges">
-        <path class="edge" marker-end="url(#ems-arrow)" d="M220 90 H264" />
-        <path class="edge" marker-end="url(#ems-arrow)" d="M470 90 H514" />
-        <path class="edge" marker-end="url(#ems-arrow)" d="M620 130 V204" />
-        <path class="edge" marker-end="url(#ems-arrow)" d="M520 250 H476" />
-    </g>
+    <path marker-end="url(#ems-arrow)" d="M190 52 H228" />
+    <path marker-end="url(#ems-arrow)" d="M410 52 H448" />
+    <path marker-end="url(#ems-arrow)" d="M540 94 V174" />
+    <path marker-end="url(#ems-arrow)" d="M450 218 H412" />
 
     @for (var i = 0; i < Stages.Length; i++)
     {
         var (title, sub, x, y) = Stages[i];
-        <g class="node @(i == 4 ? "node-accent" : null)">
-            <title>@title</title>
-            <rect x="@x" y="@y" width="200" height="80" rx="6" />
-            <text x="@(x + 20)" y="@(y + 34)" class="title">@title</text>
-            <text x="@(x + 20)" y="@(y + 56)" class="sub">@sub</text>
+        <g class="@(i == 4 ? "solid" : null)">
+            <rect x="@x" y="@y" width="180" height="84" />
+            <text x="@(x + 90)" y="@(y + 37)">@title</text>
+            <text x="@(x + 90)" y="@(y + 62)" class="sub">@sub</text>
         </g>
     }
 </svg>
@@ -33,11 +31,11 @@
 @code {
     private static readonly (string Title, string SubDe, string SubEn, int X, int Y)[] StageData =
     [
-        (".NET 9 · Aspire", "Orchestrierung", "Orchestration", 20, 50),
-        ("GitHub", "Repository", "Repository", 270, 50),
-        ("GitHub Actions", "Build · Test", "Build · Test", 520, 50),
-        ("Docker", "Container-Image", "Container image", 520, 210),
-        ("Container Apps", "Azure · Produktion", "Azure · Production", 270, 210),
+        (".NET 9 · Aspire", "Orchestrierung", "Orchestration", 10, 10),
+        ("GitHub", "Repository", "Repository", 230, 10),
+        ("GitHub Actions", "Build · Test", "Build · Test", 450, 10),
+        ("Docker", "Container-Image", "Container image", 450, 176),
+        ("Container Apps", "Azure · Produktion", "Azure · Production", 230, 176),
     ];
 
     private (string Title, string Sub, int X, int Y)[] Stages =>

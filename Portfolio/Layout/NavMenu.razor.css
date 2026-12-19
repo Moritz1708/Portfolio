@@ -2,8 +2,6 @@
     position: fixed;
     inset: 0 0 auto 0;
     z-index: var(--z-nav);
-    background: var(--bg);
-    border-bottom: 1px solid var(--border);
 }
 
 .nav-bar {
@@ -14,10 +12,10 @@
 }
 
 .brand {
+    font-size: 1.125rem;
     font-weight: 600;
     color: var(--heading);
     text-decoration: none;
-    letter-spacing: -0.01em;
     white-space: nowrap;
 }
 
@@ -30,14 +28,14 @@
 
 .nav-links a,
 .mobile-menu a {
-    color: var(--text-muted);
+    color: var(--text);
     text-decoration: none;
-    transition: color 0.15s ease;
 }
 
 .nav-links a:hover,
 .mobile-menu a:hover {
-    color: var(--heading);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
 }
 
 .nav-actions {

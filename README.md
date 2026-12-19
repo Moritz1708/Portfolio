@@ -30,7 +30,7 @@ statisch ausgeliefert über Azure Static Web Apps — kein Backend, keine Datenb
 | Framework | .NET 10, Blazor WebAssembly (standalone) |
 | Styling | Eigenes CSS-Designsystem (Design-Tokens, `@layer`), Scoped CSS (`*.razor.css`) |
 | Scripts | Vanilla-JS als ES-Module (`wwwroot/js/`), Interop über `window.portfolio` |
-| Fonts | Inter, selbst gehostet als WOFF2 |
+| Fonts | Barlow und Barlow Semi Condensed (OFL), selbst gehostet als WOFF2 |
 | PWA | `service-worker.js` / `service-worker.published.js` |
 | Hosting | Azure Static Web Apps (Bicep), Deployment per GitHub Actions |
 

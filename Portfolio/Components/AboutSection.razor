@@ -2,24 +2,26 @@
 
 <section id="ueber-mich" class="section about">
     <div class="container section-grid">
-        <SectionHeader Title="@Copy.AboutTitle" />
+        <div>
+            <SectionHeader Title="@Copy.AboutTitle" />
+            @if (HasPortrait)
+            {
+                <img class="about-portrait" src="@SiteContent.PortraitPath" alt="Porträt von @SiteContent.Name"
+                     width="320" height="400" />
+            }
+        </div>
 
-        <div class="section-body about-body">
-            <div class="about-text">
-                <p class="about-lead">@C.AboutText</p>
+        <div class="section-body about-text">
+            <p>@C.AboutText</p>
 
-                <h3>@Copy.AboutAiTitle</h3>
-                <p>@C.AiText</p>
+            <h3>@Copy.AboutAiTitle</h3>
+            <p>@C.AiText</p>
 
-                <p class="about-hobby">@C.HobbyText</p>
-            </div>
-
-            <ul class="about-facts" role="list">
-                @foreach (var highlight in C.AboutHighlights)
-                {
-                    <li>@highlight</li>
-                }
-            </ul>
+            <p class="about-hobby">@C.HobbyText</p>
         </div>
     </div>
 </section>
+
+@code {
+    private static bool HasPortrait => SiteContent.IsProvided(SiteContent.PortraitPath);
+}

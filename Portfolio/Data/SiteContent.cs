@@ -13,7 +13,7 @@ public static class SiteContent
     /// <summary>Kanonische Adresse der Seite (ohne abschließenden Slash), z.B. für Canonical-Links.</summary>
     public const string SiteUrl = "https://mw-software-solutions.de";
 
-    /// <summary>Pfad relativ zu wwwroot (z.B. "img/portrait.jpg"); leer lassen, dann zeigt der Hero kein Bild.</summary>
+    /// <summary>Pfad relativ zu wwwroot (z.B. "img/portrait.jpg"); leer lassen, dann zeigt „Über mich" kein Bild.</summary>
     public const string PortraitPath = "";
 
     public const string Email = "moritzwaldau99@gmail.com";
@@ -239,26 +239,30 @@ public sealed record Content(
                 "Mitverantwortung für die Systemarchitektur bei der Migration von .NET 4.8 zu .NET 9 MAUI. " +
                 "Technischer Ansprechpartner für den OEM-Kunden und Anlaufstelle für Architektur- und " +
                 "Implementierungsfragen.",
-                CvKind.Work),
+                CvKind.Work,
+                Start: new DateOnly(2025, 4, 1)),
             new("09/2024 – 03/2025",
                 "Full Stack Software Engineer (Java)",
                 "Swiss Life Deutschland Operations GmbH, Hannover",
                 "Betreuung zweier Anwendungen mit über 13.000 Nutzern, Backend-Entwicklung in Java, " +
                 "Optimierung der Microservice-Architektur, Frontends mit JSF und VueJs, Mentoring eines " +
                 "dualen Studenten und eines externen Kollegen.",
-                CvKind.Work),
+                CvKind.Work,
+                Start: new DateOnly(2024, 9, 1), End: new DateOnly(2025, 3, 31)),
             new("09/2021 – 08/2024",
                 "Duales Studium Wirtschaftsinformatik (B.Sc. 2024)",
                 "Swiss Life Deutschland / Leibniz-Fachhochschule, Hannover",
                 "Praxisphasen in der Anwendungsentwicklung (Java, Microservices, VueJs); Studium mit " +
                 "Schwerpunkten Software-Architektur, Datenbanken und KI-gestützte Entwicklungsprozesse. " +
                 "Abschluss: Bachelor of Science.",
-                CvKind.Education),
+                CvKind.Education,
+                Start: new DateOnly(2021, 9, 1), End: new DateOnly(2024, 8, 31)),
             new("08/2019 – 07/2020",
                 "IT-Praktikum",
                 "Swiss Life Deutschland Operations GmbH, Hannover",
                 "IT-Administration von Laptops und Mobilgeräten sowie Support bei technischen Problemen.",
-                CvKind.Work),
+                CvKind.Work,
+                Start: new DateOnly(2019, 8, 1), End: new DateOnly(2020, 7, 31)),
             new("2021",
                 "Fachhochschulreife Wirtschaft & Informatik",
                 "Dr. Buhmann Schule & Akademie, Hannover",
@@ -311,6 +315,7 @@ public sealed record Content(
             HeroLeadIn: "Ich gestalte",
             HeroCtaContact: "Kontakt aufnehmen",
             HeroCtaProjects: "Projekte ansehen",
+            HeroDiagramCaption: "Architektur meines Open-Source-Projekts OrderSphere.",
             ScrollHint: "Scrollen",
             StatsLabel: "Kennzahlen",
             EmailCta: "E-Mail schreiben",
@@ -500,25 +505,29 @@ public sealed record Content(
                 "Cluster Reply, Munich",
                 "Co-responsible for the system architecture in the migration from .NET 4.8 to .NET 9 MAUI. Technical " +
                 "contact for the OEM client and go-to person for architecture and implementation questions.",
-                CvKind.Work),
+                CvKind.Work,
+                Start: new DateOnly(2025, 4, 1)),
             new("09/2024 – 03/2025",
                 "Full Stack Software Engineer (Java)",
                 "Swiss Life Deutschland Operations GmbH, Hanover",
                 "Maintained two applications with over 13,000 users, backend development in Java, optimization of " +
                 "the microservice architecture, frontends with JSF and VueJs, mentored a work-study student and an " +
                 "external colleague.",
-                CvKind.Work),
+                CvKind.Work,
+                Start: new DateOnly(2024, 9, 1), End: new DateOnly(2025, 3, 31)),
             new("09/2021 – 08/2024",
                 "Dual Studies in Business Informatics (B.Sc. 2024)",
                 "Swiss Life Deutschland / Leibniz University of Applied Sciences, Hanover",
                 "Practical phases in application development (Java, microservices, VueJs); studies focused on " +
                 "software architecture, databases, and AI-assisted development processes. Degree: Bachelor of Science.",
-                CvKind.Education),
+                CvKind.Education,
+                Start: new DateOnly(2021, 9, 1), End: new DateOnly(2024, 8, 31)),
             new("08/2019 – 07/2020",
                 "IT Internship",
                 "Swiss Life Deutschland Operations GmbH, Hanover",
                 "IT administration of laptops and mobile devices, support and troubleshooting for technical issues.",
-                CvKind.Work),
+                CvKind.Work,
+                Start: new DateOnly(2019, 8, 1), End: new DateOnly(2020, 7, 31)),
             new("2021",
                 "University Entrance Qualification, Business & IT",
                 "Dr. Buhmann Schule & Akademie, Hanover",
@@ -571,6 +580,7 @@ public sealed record Content(
             HeroLeadIn: "I build",
             HeroCtaContact: "Get in Touch",
             HeroCtaProjects: "View Projects",
+            HeroDiagramCaption: "Architecture of my open-source project OrderSphere.",
             ScrollHint: "Scroll",
             StatsLabel: "Key figures",
             EmailCta: "Send an Email",
@@ -632,7 +642,18 @@ public enum CvKind
     Education,
 }
 
-public sealed record CvEntry(string Period, string Role, string Organization, string Description, CvKind Kind);
+/// <summary>
+/// Station im Werdegang. <paramref name="Start"/>/<paramref name="End"/> steuern den Zeitbalken:
+/// ohne Start kein Balken, ohne Ende läuft er bis heute.
+/// </summary>
+public sealed record CvEntry(
+    string Period,
+    string Role,
+    string Organization,
+    string Description,
+    CvKind Kind,
+    DateOnly? Start = null,
+    DateOnly? End = null);
 
 /// <summary>Kennzahl für die animierten Stat-Kacheln (Zähler zählt bis <paramref name="Value"/> hoch).</summary>
 public sealed record Stat(int Value, string Suffix, string Label, string Icon);
@@ -686,6 +707,7 @@ public sealed record ChromeCopyContent(
     string HeroLeadIn,
     string HeroCtaContact,
     string HeroCtaProjects,
+    string HeroDiagramCaption,
     string ScrollHint,
     string StatsLabel,
     string EmailCta,

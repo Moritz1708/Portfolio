@@ -1,43 +1,21 @@
-.about-body {
-    display: grid;
-    gap: 2.5rem;
-}
-
-@media (min-width: 1100px) {
-    .about-body {
-        grid-template-columns: minmax(0, 1fr) 15rem;
-        gap: 3.5rem;
-    }
-}
-
 .about-text {
     max-width: var(--measure);
 }
 
 .about-text h3 {
-    margin-top: 2rem;
-    margin-bottom: 0.5rem;
-}
-
-.about-lead {
-    font-size: var(--fs-lg);
-    line-height: 1.6;
-    color: var(--heading);
+    margin-top: 1.75rem;
+    margin-bottom: 0.4rem;
 }
 
 .about-hobby {
+    margin-top: 1.25rem;
+}
+
+.about-portrait {
+    width: 100%;
+    max-width: 18rem;
+    height: auto;
     margin-top: 1.5rem;
-    color: var(--text-muted);
-}
-
-.about-facts {
-    align-self: start;
-    border-top: 1px solid var(--border);
-    font-size: var(--fs-sm);
-}
-
-.about-facts li {
-    padding-block: 0.7rem;
-    border-bottom: 1px solid var(--border);
-    color: var(--heading);
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
 }

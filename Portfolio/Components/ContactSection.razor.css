@@ -1,18 +1,25 @@
+.contact {
+    padding-bottom: 2.5rem;
+}
+
+.contact-body {
+    margin-top: 0.9rem;
+}
+
 .contact-intro {
-    max-width: var(--measure);
-    font-size: var(--fs-lg);
-    color: var(--heading);
+    max-width: 37rem;
 }
 
 .contact-mail {
-    margin-top: 1rem;
-    font-size: var(--fs-lg);
+    margin-top: 1.5rem;
+    font-size: clamp(1.3125rem, 0.9rem + 2vw, 2.125rem);
+    overflow-wrap: anywhere;
 }
 
 .contact-actions {
     margin-top: 1.75rem;
 }
 
-.section-body ::deep .contact-socials {
+.contact-body ::deep .contact-socials {
     margin-top: 1.25rem;
 }

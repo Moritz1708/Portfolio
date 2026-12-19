@@ -6,13 +6,27 @@
     color-scheme: light;
     --bg: #fff;
     --surface: #fff;
+    --tint: #fff;
     --surface-2: #f4f4f4;
     --text: #222;
     --text-muted: #444;
     --heading: #000;
     --border: #ccc;
     --border-strong: #999;
-    --accent: #1f5c8a;
+    --accent: #14406e;
+}
+
+/* Blaue Flächen ohne Füllung drucken */
+.on-blue {
+    --text: #222;
+    --text-muted: #444;
+    --heading: #000;
+    --border: #ccc;
+    --border-strong: #999;
+    --accent: #14406e;
+    --accent-contrast: #fff;
+    background: none;
+    color: #222;
 }
 
 html, body {
@@ -29,7 +43,11 @@ html, body {
 .lang-switch,
 .social-links,
 .site-footer,
+.hero-diagram,
 .feature-diagram,
+.case-diagram,
+.cv-track,
+.cv-years,
 .feature-links,
 .case-back,
 .case-next {
@@ -43,10 +61,6 @@ html, body {
 .section {
     padding-block: 1.25rem !important;
     break-inside: avoid-page;
-}
-
-.section-head {
-    position: static !important;
 }
 
 a[href^="http"]::after {
