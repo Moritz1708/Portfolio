@@ -269,11 +269,6 @@
         text-anchor: middle;
     }
 
-    .diagram .sub {
-        font-size: 17px;
-        font-weight: 400;
-    }
-
     .diagram rect,
     .diagram ellipse,
     .diagram path {
@@ -282,8 +277,7 @@
         stroke-width: 1.5;
     }
 
-    .diagram .solid rect,
-    .diagram .arrow-head {
+    .diagram .solid rect {
         fill: var(--accent);
     }
 

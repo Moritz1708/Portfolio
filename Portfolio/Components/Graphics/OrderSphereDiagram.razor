@@ -1,12 +1,12 @@
 @inherits LocalizedComponentBase
 
 @*
-    OrderSphere-Architektur (statisch): Client → YARP/BFF → 8 Services (je eigene PostgreSQL)
+    OrderSphere-Architektur (statisch): Client → YARP/BFF → 10 Services (je eigene PostgreSQL)
     → Azure Service Bus → Infrastruktur. Tooltips über <title>, Farben über .diagram (components.css).
 *@
 <svg class="diagram" viewBox="0 0 640 440" role="img" aria-label="@AriaLabel">
     @* Verbindungen *@
-    <path d="M170 34 H235 M405 34 H470 M320 58 V92 M80 92 H560" />
+    <path d="M170 34 H235 M405 34 H470 M320 58 V92 M68 92 H572" />
     <path d="M105 362 V386 M320 362 V386 M535 362 V386" />
 
     @* Client, Gateway, Anmeldung *@
@@ -26,18 +26,18 @@
         <text x="550" y="40">Auth0</text>
     </g>
 
-    @* 8 Services in zwei Reihen, jeweils mit eigener Datenbank *@
+    @* 10 Services in zwei Reihen, jeweils mit eigener Datenbank; die untere Reihe hängt am Service Bus *@
     @for (var i = 0; i < Services.Length; i++)
     {
-        var x = 10 + i % 4 * 160;
-        var y = 116 + i / 4 * 96;
+        var x = 10 + i % 5 * 126;
+        var y = 116 + i / 5 * 96;
         <g>
             <title>@Services[i] Service · PostgreSQL</title>
             <path d="@ServiceEdges(x, y)" />
-            <rect x="@x" y="@y" width="140" height="64" />
-            <text x="@(x + 70)" y="@(y + 46)">@Services[i]</text>
-            <ellipse cx="@(x + 122)" cy="@(y + 12)" rx="8" ry="3" />
-            <path d="M@(x + 114) @(y + 12) v9 a8 3 0 0 0 16 0 v-9" />
+            <rect x="@x" y="@y" width="116" height="64" />
+            <text x="@(x + 58)" y="@(y + 46)">@Services[i]</text>
+            <ellipse cx="@(x + 100)" cy="@(y + 12)" rx="8" ry="3" />
+            <path d="M@(x + 92) @(y + 12) v9 a8 3 0 0 0 16 0 v-9" />
         </g>
     }
 
@@ -67,16 +67,16 @@
 
 @code {
     private static readonly string[] Services =
-        ["Catalog", "Basket", "Ordering", "Payment", "UserProfile", "Notification", "Webhooks", "Advisory"];
+        ["Catalog", "Basket", "UserProfile", "Partners", "Advisory", "Ordering", "Payment", "Invoicing", "Webhooks", "Notification"];
 
     private string AriaLabel => SiteContent.IsEnglish
-        ? "OrderSphere architecture: Blazor client, YARP gateway with BFF, eight microservices each with its own PostgreSQL database, Azure Service Bus, Redis, OpenTelemetry and Azure OpenAI."
-        : "OrderSphere-Architektur: Blazor-Client, YARP-Gateway mit BFF, acht Microservices mit je eigener PostgreSQL-Datenbank, Azure Service Bus, Redis, OpenTelemetry und Azure OpenAI.";
+        ? "OrderSphere architecture: Blazor client, YARP gateway with BFF, ten microservices each with its own PostgreSQL database, Azure Service Bus, Redis, OpenTelemetry and Azure OpenAI."
+        : "OrderSphere-Architektur: Blazor-Client, YARP-Gateway mit BFF, zehn Microservices mit je eigener PostgreSQL-Datenbank, Azure Service Bus, Redis, OpenTelemetry und Azure OpenAI.";
 
     // Obere Reihe: vom Gateway herab; beide Reihen: nach unten weiter bis zum Service Bus.
     private static string ServiceEdges(int x, int y)
     {
-        var center = x + 70;
+        var center = x + 58;
         return y == 116
             ? $"M{center} 92 V116 M{center} 180 V212"
             : $"M{center} 276 V322";

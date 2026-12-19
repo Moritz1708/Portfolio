@@ -49,8 +49,7 @@ html, body {
 .cv-track,
 .cv-years,
 .feature-links,
-.case-back,
-.case-next {
+.case-back {
     display: none !important;
 }
 

@@ -210,5 +210,5 @@ Die Seite setzt keine Cookies und bindet keine Analyse- oder Tracking-Dienste ei
 ## Kontakt
 
 - E-Mail: moritzwaldau99@gmail.com
-- GitHub: [@MoritzWaldau](https://github.com/MoritzWaldau)
+- GitHub: [@Moritz1708](https://github.com/Moritz1708)
 - LinkedIn: [moritz-waldau](https://www.linkedin.com/in/moritz-waldau-0a5778238/)
