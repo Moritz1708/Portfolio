@@ -209,6 +209,6 @@ Die Seite setzt keine Cookies und bindet keine Analyse- oder Tracking-Dienste ei
 
 ## Kontakt
 
-- E-Mail: moritzwaldau99@gmail.com
+- E-Mail: kontakt@mw-software-solutions.de
 - GitHub: [@MoritzWaldau](https://github.com/MoritzWaldau)
 - LinkedIn: [moritz-waldau](https://www.linkedin.com/in/moritz-waldau-0a5778238/)

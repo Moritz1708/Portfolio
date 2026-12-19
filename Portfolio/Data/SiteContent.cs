@@ -16,7 +16,7 @@ public static class SiteContent
     /// <summary>Pfad relativ zu wwwroot (z.B. "img/portrait.jpg"); leer lassen, dann zeigt der Hero kein Bild.</summary>
     public const string PortraitPath = "";
 
-    public const string Email = "moritzwaldau99@gmail.com";
+    public const string Email = "kontakt@mw-software-solutions.de";
     public const string GitHubUrl = "https://github.com/MoritzWaldau";
     public const string LinkedInUrl = "https://www.linkedin.com/in/moritz-waldau-0a5778238/";
 
