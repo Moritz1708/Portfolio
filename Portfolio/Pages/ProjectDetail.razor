@@ -89,15 +89,6 @@ else
                 </ul>
             </div>
         </section>
-
-        <nav class="section case-next" aria-label="@Chrome.CaseNext">
-            <div class="container">
-                <p class="case-next-label">@Chrome.CaseNext</p>
-                <a class="case-next-link" href="@("projekte/" + Next(project).Slug)">
-                    @TextBreaks.CamelCase(Next(project).Title) <Icon Name="arrow-right" />
-                </a>
-            </div>
-        </nav>
     </article>
 }
 
@@ -105,11 +96,4 @@ else
     [Parameter] public string Slug { get; set; } = "";
 
     private FeaturedProject? Project => C.FeaturedProjects.FirstOrDefault(p => p.Slug == Slug);
-
-    private static FeaturedProject Next(FeaturedProject project)
-    {
-        var all = SiteContent.Current.FeaturedProjects;
-        var index = all.ToList().FindIndex(p => p.Slug == project.Slug);
-        return all[(index + 1) % all.Count];
-    }
 }

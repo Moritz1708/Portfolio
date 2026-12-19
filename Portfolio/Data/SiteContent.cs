@@ -17,7 +17,7 @@ public static class SiteContent
     public const string PortraitPath = "";
 
     public const string Email = "moritzwaldau99@gmail.com";
-    public const string GitHubUrl = "https://github.com/MoritzWaldau";
+    public const string GitHubUrl = "https://github.com/Moritz1708";
     public const string LinkedInUrl = "https://www.linkedin.com/in/moritz-waldau-0a5778238/";
 
     /// <summary>Aktuell aktive Sprachversion. Default Deutsch.</summary>
@@ -87,7 +87,7 @@ public sealed record Content(
             "Vorher habe ich Wirtschaftsinformatik dual studiert (B.Sc.) und bei Swiss Life Deutschland zwei Anwendungen " +
             "mitbetreut, die täglich von über 13.000 Beratern genutzt werden. " +
             "Im aktuellen Kundenprojekt pflege und erweitere ich eine .NET-4.8-Anwendung und arbeite an ihrer Ablösung " +
-            "durch eine neue .NET-9-MAUI-Anwendung mit. Dabei treffe ich Architekturentscheidungen und unterstütze den " +
+            "durch eine neue .NET-10-MAUI-Anwendung mit. Dabei treffe ich Architekturentscheidungen und unterstütze den " +
             "Kunden bei der Priorisierung der Epics.",
         AiText:
             "Im Alltag entwickle ich mit Claude Code und GitHub Copilot. Außerdem baue ich AI Agents und eigene " +
@@ -113,7 +113,7 @@ public sealed record Content(
         [
             new("Architektur & Migration",
                 "Ich teile gewachsene Systeme in klare Service-Grenzen auf, lege Datenflüsse und Schnittstellen fest " +
-                "und begleite Migrationen, aktuell von .NET 4.8 zu .NET 9 MAUI.",
+                "und begleite Migrationen, aktuell von .NET 4.8 zu .NET 10 MAUI.",
                 ["Systemarchitektur", ".NET MAUI", "DDD", "Migration"],
                 "architecture"),
             new("Cloud-native .NET & Azure",
@@ -139,21 +139,21 @@ public sealed record Content(
         [
             new("OrderSphere",
                 "Open Source · Referenzarchitektur",
-                "OrderSphere ist eine Referenzarchitektur für ein E-Commerce-System: acht Microservices auf .NET 10, " +
+                "OrderSphere ist eine Referenzarchitektur für ein E-Commerce-System: zehn Microservices auf .NET 10, " +
                 "aufgebaut nach Clean Architecture und Domain-Driven Design, mit CQRS über MediatR und einem " +
                 "durchgängigen Result<T>-Pattern statt Exceptions. Jeder Service hat eine eigene PostgreSQL-Datenbank, " +
-                "die Kommunikation läuft asynchron über Azure Service Bus mit Outbox/Inbox-Pattern. Dazu kommen Redis " +
+                "Ereignisse laufen asynchron über Azure Service Bus mit Outbox/Inbox-Pattern. Dazu kommen Redis " +
                 "HybridCache, ein YARP-Gateway mit BFF, Auth0, OpenTelemetry, .NET Aspire für die lokale Entwicklung " +
                 "sowie ein Beratungsagent mit Azure OpenAI und eigenem MCP-Server.",
                 [
-                    "8 Microservices · Clean Architecture · DDD · CQRS",
+                    "10 Microservices · Clean Architecture · DDD · CQRS",
                     "Outbox/Inbox über Azure Service Bus, PostgreSQL pro Service",
                     "KI-Agent mit Azure OpenAI und eigenem MCP-Server",
-                    "CI mit 70 % Coverage-Gate, CodeQL, Gitleaks und Trivy",
+                    "CI mit automatisierten Tests, CodeQL, Gitleaks und Trivy",
                     "azd/Bicep-Deployment auf Azure Container Apps",
                 ],
                 [".NET 10", "Blazor WASM", "MudBlazor", "PostgreSQL", "Azure Service Bus", "Redis", "YARP", "Auth0", ".NET Aspire", "OpenTelemetry", "Azure OpenAI"],
-                "https://github.com/MoritzWaldau/OrderSphere",
+                "https://github.com/Moritz1708/OrderSphere",
                 "orderSphere",
                 "ordersphere",
                 "OrderSphere ist ein eigenes Open-Source-Projekt. Es zeigt, wie ich ein verteiltes E-Commerce-System " +
@@ -164,56 +164,29 @@ public sealed record Content(
                         "Fehler sind Teil des Vertrags: Handler liefern durchgängig ein Result<T> zurück, Exceptions bleiben echten Ausnahmefällen vorbehalten.",
                         "result"),
                     new("Eine Datenbank pro Service",
-                        "Jeder der acht Services hat eine eigene PostgreSQL-Datenbank. Es gibt keine geteilten Tabellen, die Grenzen zwischen den Services bleiben klar.",
+                        "Jeder der zehn Services hat eine eigene PostgreSQL-Datenbank. Es gibt keine geteilten Tabellen, die Grenzen zwischen den Services bleiben klar.",
                         "database"),
                     new("Outbox/Inbox über Azure Service Bus",
-                        "Die Services kommunizieren asynchron. Das Outbox/Inbox-Pattern stellt sicher, dass Nachrichten weder verloren gehen noch doppelt verarbeitet werden.",
+                        "Bestellungen, Zahlungen, Rechnungen und Benachrichtigungen laufen über asynchrone Ereignisse. Das Outbox/Inbox-Pattern stellt sicher, dass Nachrichten weder verloren gehen noch doppelt verarbeitet werden.",
                         "zap"),
                     new("YARP-Gateway mit BFF",
                         "Ein YARP-Gateway mit Backend-for-Frontend bündelt den Zugriff des Blazor-WASM-Frontends. Die Anmeldung läuft über Auth0.",
                         "gateway"),
                     new("Qualitätsprüfung in der CI",
-                        "Die CI prüft ein Coverage-Gate von 70 % und scannt mit CodeQL, Gitleaks und Trivy Code, Secrets und Container.",
+                        "Jeder Pull Request durchläuft automatisierte Tests mit Bericht zur Testabdeckung. CodeQL, Gitleaks und Trivy suchen nach Schwachstellen, Secrets und Fehlkonfigurationen.",
                         "shield"),
                     new("KI-Beratungsagent",
                         "Ein Beratungsagent auf Basis von Azure OpenAI, angebunden über einen eigenen MCP-Server.",
                         "bot"),
-                ]),
-            new("EmployeeManagementSystem",
-                "Open Source · Cloud-Native",
-                "Entstanden als Code-Challenge bei Cluster Reply und danach zu einer vollständigen Anwendung für die " +
-                "Mitarbeiterverwaltung ausgebaut: .NET 9 mit .NET Aspire zur Orchestrierung, als Docker-Container " +
-                "verpackt, über GitHub Actions automatisch gebaut und auf Azure Container Apps deployt.",
-                [
-                    ".NET Aspire Orchestrierung",
-                    "CI/CD mit GitHub Actions",
-                    "Docker → Azure Container Apps",
-                ],
-                [".NET 9", ".NET Aspire", "Docker", "GitHub Actions", "Azure Container Apps"],
-                "https://github.com/MoritzWaldau/EmployeeManagementSystem",
-                "employeeManagement",
-                "employeemanagementsystem",
-                "Das Projekt begann als Code-Challenge bei Cluster Reply. Anschließend habe ich es erweitert, um den " +
-                "gesamten Weg vom Code bis zum produktiven Deployment in der Cloud abzubilden.",
-                [
-                    new(".NET Aspire als Orchestrierung",
-                        "Services, Abhängigkeiten und Konfiguration werden zentral mit .NET Aspire orchestriert.",
-                        "layers"),
-                    new("Containerisierung",
-                        "Die Anwendung läuft in Docker-Containern. Das ist die Grundlage für das Deployment in Azure.",
-                        "box"),
-                    new("Automatisierte Auslieferung",
-                        "GitHub Actions baut die Anwendung und liefert sie automatisiert auf Azure Container Apps aus.",
-                        "git-branch"),
                 ]),
         ],
         Projects:
         [
             new("Legacy-Modernisierung im Automotive-Umfeld",
                 "Mitverantwortung für die Systemarchitektur bei der Ablösung einer .NET-4.8-Anwendung durch eine neue " +
-                ".NET-9-MAUI-Lösung, einschließlich Service-Grenzen, Datenflüssen und Integrationspunkten. Als einer der " +
+                ".NET-10-MAUI-Lösung, einschließlich Service-Grenzen, Datenflüssen und Integrationspunkten. Als einer der " +
                 "technischen Ansprechpartner des OEM-Kunden stimme ich den Umfang der Epics und die Akzeptanzkriterien ab.",
-                ["C#", ".NET 9", ".NET MAUI", "Systemarchitektur"],
+                ["C#", ".NET 10", ".NET MAUI", "Systemarchitektur"],
                 Link: null,
                 Graphic: "legacy"),
             new("Beraterportale für 13.000+ Nutzer",
@@ -236,7 +209,7 @@ public sealed record Content(
             new("04/2025 – heute",
                 "IT-Consultant",
                 "Cluster Reply, München",
-                "Mitverantwortung für die Systemarchitektur bei der Migration von .NET 4.8 zu .NET 9 MAUI. " +
+                "Mitverantwortung für die Systemarchitektur bei der Migration von .NET 4.8 zu .NET 10 MAUI. " +
                 "Technischer Ansprechpartner für den OEM-Kunden und Anlaufstelle für Architektur- und " +
                 "Implementierungsfragen.",
                 CvKind.Work,
@@ -281,7 +254,7 @@ public sealed record Content(
             SkillsTitle: "Technologien",
             ProjectsKicker: "Ausgewählte Arbeiten",
             ProjectsTitle: "Projekte",
-            ProjectsIntro: "Zwei eigene Open-Source-Projekte sowie Beispiele aus Beruf und Studium.",
+            ProjectsIntro: "Mein Open-Source-Projekt OrderSphere sowie Beispiele aus Beruf und Studium.",
             ProjectsSecondaryTitle: "Beruf und Studium",
             TimelineKicker: "Stationen",
             TimelineTitle: "Werdegang",
@@ -335,7 +308,6 @@ public sealed record Content(
             CaseContext: "Kontext",
             CaseArchitecture: "Architektur",
             CaseDecisions: "Entscheidungen",
-            CaseNext: "Nächstes Projekt",
             DiagramCaption: "Architekturübersicht",
             CmdkPlaceholder: "Suchen oder Befehl eingeben…",
             CmdkNoResults: "Keine Treffer",
@@ -356,7 +328,7 @@ public sealed record Content(
             "Before that, I completed a dual degree in Business Informatics (B.Sc.) and helped maintain two " +
             "applications at Swiss Life Germany that are used daily by more than 13,000 advisors. " +
             "In my current client project, I maintain and extend a .NET 4.8 application and help replace it with " +
-            "a new .NET 9 MAUI application. I make architecture decisions and support the client in prioritizing epics.",
+            "a new .NET 10 MAUI application. I make architecture decisions and support the client in prioritizing epics.",
         AiText:
             "I develop with Claude Code and GitHub Copilot every day. I also build AI agents and custom MCP " +
             "servers and keep up with new tools in this area.",
@@ -381,7 +353,7 @@ public sealed record Content(
         [
             new("Architecture & Migration",
                 "I split grown systems into clear service boundaries, define data flows and interfaces, and support " +
-                "migrations, currently from .NET 4.8 to .NET 9 MAUI.",
+                "migrations, currently from .NET 4.8 to .NET 10 MAUI.",
                 ["System Architecture", ".NET MAUI", "DDD", "Migration"],
                 "architecture"),
             new("Cloud-Native .NET & Azure",
@@ -407,21 +379,21 @@ public sealed record Content(
         [
             new("OrderSphere",
                 "Open Source · Reference Architecture",
-                "OrderSphere is a reference architecture for an e-commerce system: eight microservices on .NET 10, " +
+                "OrderSphere is a reference architecture for an e-commerce system: ten microservices on .NET 10, " +
                 "built around Clean Architecture and Domain-Driven Design, with CQRS via MediatR and a consistent " +
-                "Result<T> pattern instead of exceptions. Each service has its own PostgreSQL database, and services " +
-                "communicate asynchronously via Azure Service Bus using the outbox/inbox pattern. It also includes Redis " +
+                "Result<T> pattern instead of exceptions. Each service has its own PostgreSQL database, and events " +
+                "run asynchronously over Azure Service Bus using the outbox/inbox pattern. It also includes Redis " +
                 "HybridCache, a YARP gateway with BFF, Auth0, OpenTelemetry, .NET Aspire for local development and an " +
                 "advisory agent built on Azure OpenAI with its own MCP server.",
                 [
-                    "8 Microservices · Clean Architecture · DDD · CQRS",
+                    "10 Microservices · Clean Architecture · DDD · CQRS",
                     "Outbox/Inbox via Azure Service Bus, PostgreSQL per Service",
                     "AI Agent with Azure OpenAI and a Custom MCP Server",
-                    "CI with 70% Coverage Gate, CodeQL, Gitleaks and Trivy",
+                    "CI with Automated Tests, CodeQL, Gitleaks and Trivy",
                     "azd/Bicep Deployment on Azure Container Apps",
                 ],
                 [".NET 10", "Blazor WASM", "MudBlazor", "PostgreSQL", "Azure Service Bus", "Redis", "YARP", "Auth0", ".NET Aspire", "OpenTelemetry", "Azure OpenAI"],
-                "https://github.com/MoritzWaldau/OrderSphere",
+                "https://github.com/Moritz1708/OrderSphere",
                 "orderSphere",
                 "ordersphere",
                 "OrderSphere is an open-source project of my own. It shows how I build a distributed e-commerce system " +
@@ -431,56 +403,29 @@ public sealed record Content(
                         "Errors are part of the contract: handlers consistently return a Result<T>, while exceptions are reserved for truly exceptional cases.",
                         "result"),
                     new("One Database per Service",
-                        "Each of the eight services has its own PostgreSQL database. There are no shared tables, so the boundaries between services stay clear.",
+                        "Each of the ten services has its own PostgreSQL database. There are no shared tables, so the boundaries between services stay clear.",
                         "database"),
                     new("Outbox/Inbox via Azure Service Bus",
-                        "The services communicate asynchronously. The outbox/inbox pattern ensures that messages are neither lost nor processed twice.",
+                        "Orders, payments, invoices, and notifications run on asynchronous events. The outbox/inbox pattern ensures that messages are neither lost nor processed twice.",
                         "zap"),
                     new("YARP Gateway with BFF",
                         "A YARP gateway with a backend-for-frontend bundles access for the Blazor WASM frontend. Sign-in runs through Auth0.",
                         "gateway"),
                     new("Quality Checks in CI",
-                        "CI enforces a 70% coverage gate and scans code, secrets, and containers with CodeQL, Gitleaks, and Trivy.",
+                        "Every pull request runs automated tests with a coverage report. CodeQL, Gitleaks, and Trivy check for vulnerabilities, secrets, and misconfigurations.",
                         "shield"),
                     new("AI Advisory Agent",
                         "An advisory agent powered by Azure OpenAI, connected through a custom MCP server.",
                         "bot"),
-                ]),
-            new("EmployeeManagementSystem",
-                "Open Source · Cloud-Native",
-                "Started as a code challenge at Cluster Reply and later expanded into a complete application for " +
-                "employee management: .NET 9 with .NET Aspire for orchestration, packaged as Docker containers, built " +
-                "automatically with GitHub Actions and deployed to Azure Container Apps.",
-                [
-                    ".NET Aspire Orchestration",
-                    "CI/CD with GitHub Actions",
-                    "Docker → Azure Container Apps",
-                ],
-                [".NET 9", ".NET Aspire", "Docker", "GitHub Actions", "Azure Container Apps"],
-                "https://github.com/MoritzWaldau/EmployeeManagementSystem",
-                "employeeManagement",
-                "employeemanagementsystem",
-                "The project began as a code challenge at Cluster Reply. I then extended it to cover the full path from " +
-                "code to a production deployment in the cloud.",
-                [
-                    new(".NET Aspire for Orchestration",
-                        "Services, dependencies, and configuration are orchestrated centrally with .NET Aspire.",
-                        "layers"),
-                    new("Containerization",
-                        "The application runs in Docker containers, which is the basis for deploying to Azure.",
-                        "box"),
-                    new("Automated Delivery",
-                        "GitHub Actions builds the application and ships it automatically to Azure Container Apps.",
-                        "git-branch"),
                 ]),
         ],
         Projects:
         [
             new("Legacy Modernization in the Automotive Sector",
                 "Co-responsible for the system architecture behind replacing a .NET 4.8 application with a new " +
-                ".NET 9 MAUI solution, including service boundaries, data flows and integration points. As one of the " +
+                ".NET 10 MAUI solution, including service boundaries, data flows and integration points. As one of the " +
                 "technical contacts for the OEM client, I align the scope of epics and their acceptance criteria.",
-                ["C#", ".NET 9", ".NET MAUI", "System Architecture"],
+                ["C#", ".NET 10", ".NET MAUI", "System Architecture"],
                 Link: null,
                 Graphic: "legacy"),
             new("Advisor Portals for 13,000+ Users",
@@ -503,7 +448,7 @@ public sealed record Content(
             new("04/2025 – Present",
                 "IT Consultant",
                 "Cluster Reply, Munich",
-                "Co-responsible for the system architecture in the migration from .NET 4.8 to .NET 9 MAUI. Technical " +
+                "Co-responsible for the system architecture in the migration from .NET 4.8 to .NET 10 MAUI. Technical " +
                 "contact for the OEM client and go-to person for architecture and implementation questions.",
                 CvKind.Work,
                 Start: new DateOnly(2025, 4, 1)),
@@ -546,7 +491,7 @@ public sealed record Content(
             SkillsTitle: "Technologies",
             ProjectsKicker: "Selected Work",
             ProjectsTitle: "Projects",
-            ProjectsIntro: "Two open-source projects of my own, plus examples from work and university.",
+            ProjectsIntro: "My open-source project OrderSphere, plus examples from work and university.",
             ProjectsSecondaryTitle: "Work and University",
             TimelineKicker: "Milestones",
             TimelineTitle: "Career",
@@ -600,7 +545,6 @@ public sealed record Content(
             CaseContext: "Context",
             CaseArchitecture: "Architecture",
             CaseDecisions: "Key Decisions",
-            CaseNext: "Next Project",
             DiagramCaption: "Architecture overview",
             CmdkPlaceholder: "Search or type a command…",
             CmdkNoResults: "No results",
@@ -727,7 +671,6 @@ public sealed record ChromeCopyContent(
     string CaseContext,
     string CaseArchitecture,
     string CaseDecisions,
-    string CaseNext,
     string DiagramCaption,
     string CmdkPlaceholder,
     string CmdkNoResults,

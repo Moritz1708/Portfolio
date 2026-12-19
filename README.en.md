@@ -209,5 +209,5 @@ The site sets no cookies and includes no analytics or tracking services.
 ## Contact
 
 - Email: moritzwaldau99@gmail.com
-- GitHub: [@MoritzWaldau](https://github.com/MoritzWaldau)
+- GitHub: [@Moritz1708](https://github.com/Moritz1708)
 - LinkedIn: [moritz-waldau](https://www.linkedin.com/in/moritz-waldau-0a5778238/)

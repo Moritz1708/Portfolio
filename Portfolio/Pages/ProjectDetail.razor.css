@@ -66,25 +66,3 @@
 .decision p {
     margin-top: 0.4rem;
 }
-
-.case-next-label {
-    color: var(--text-muted);
-}
-
-.case-next-link {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.6rem;
-    color: var(--accent);
-    font-family: var(--font-head);
-    font-size: var(--fs-h2);
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.case-next-link:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.15em;
-}
