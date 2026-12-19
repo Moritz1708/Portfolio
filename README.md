@@ -19,7 +19,8 @@ statisch ausgeliefert über Azure Static Web Apps — kein Backend, keine Datenb
   Entscheidungen und Tech-Stack
 - **Zweisprachig zur Laufzeit** — Deutsch/Englisch, umschaltbar ohne Reload; die
   Startsprache wird aus `navigator.language` abgeleitet
-- **PWA** — Service Worker, Web-App-Manifest, installierbar und offline-fähig
+- **Web-App-Manifest** — Name und Icon für den Startbildschirm; bewusst ohne Offline-Cache,
+  damit neue Versionen sofort sichtbar sind
 - **SEO** — Open Graph, Twitter Cards, JSON-LD (`schema.org/Person`), `sitemap.xml`
 - **Cookielos** — kein Tracking aktiv (siehe [Analytics](#analytics))
 
@@ -31,7 +32,6 @@ statisch ausgeliefert über Azure Static Web Apps — kein Backend, keine Datenb
 | Styling | Eigenes CSS-Designsystem (Design-Tokens, `@layer`), Scoped CSS (`*.razor.css`) |
 | Scripts | Vanilla-JS als ES-Module (`wwwroot/js/`), Interop über `window.portfolio` |
 | Fonts | Barlow und Barlow Semi Condensed (OFL), selbst gehostet als WOFF2 |
-| PWA | `service-worker.js` / `service-worker.published.js` |
 | Hosting | Azure Static Web Apps (Bicep), Deployment per GitHub Actions |
 
 ## Lokal starten

@@ -35,7 +35,7 @@
       }
     },
     {
-      "route": "/service-worker*.js",
+      "route": "/service-worker.js",
       "headers": {
         "Cache-Control": "no-cache"
       }
