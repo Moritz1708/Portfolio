@@ -1,5 +1,5 @@
 .hero {
-    padding-bottom: var(--section-space);
+    padding-bottom: clamp(2.5rem, 1.6rem + 3.5vw, 4.5rem);
 }
 
 .hero-inner {
@@ -9,44 +9,29 @@
 }
 
 @media (min-width: 900px) {
-    .hero-inner.has-portrait {
-        grid-template-columns: minmax(0, 1fr) 18rem;
-        gap: 4rem;
+    .hero-inner {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        gap: clamp(2.5rem, 5vw, 4rem);
     }
 }
 
-.hero-copy {
-    max-width: 44rem;
-}
-
 .hero-role {
-    margin-bottom: 1rem;
+    margin-top: 0.6rem;
     color: var(--text-muted);
-    font-size: var(--fs-sm);
-    font-weight: 500;
+    font-size: var(--fs-lg);
 }
 
 .hero-lead {
-    margin-top: 1.25rem;
-    max-width: 38ch;
-    font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
+    margin-top: 1.35rem;
+    max-width: 34rem;
+    font-size: var(--fs-lg);
     line-height: 1.5;
-    color: var(--text);
 }
 
 .hero-actions {
-    margin-top: 2rem;
+    margin-top: 1.9rem;
 }
 
 .hero-copy ::deep .hero-socials {
-    margin-top: 1.5rem;
-}
-
-.hero-portrait {
-    width: 100%;
-    max-width: 18rem;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
+    margin-top: 1.25rem;
 }

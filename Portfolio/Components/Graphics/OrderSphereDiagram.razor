@@ -2,78 +2,66 @@
 
 @*
     OrderSphere-Architektur (statisch): Client → YARP/BFF → 8 Services (je eigene PostgreSQL)
-    → Azure Service Bus → Infrastruktur. Tooltips über <title>.
+    → Azure Service Bus → Infrastruktur. Tooltips über <title>, Farben über .diagram (components.css).
 *@
-<svg class="diagram" viewBox="0 8 740 400" role="img" aria-label="@AriaLabel">
-    @* Kanten *@
-    <g class="edges">
-        <path class="edge" d="M230 47 H275" />
-        <path class="edge edge-dashed" d="M445 47 H490" />
-        @for (var i = 0; i < Services.Length; i++)
-        {
-            <path class="edge" d="@GatewayEdge(i)" />
-            <path class="edge" d="@BusEdge(i)" />
-        }
-        <path class="edge" d="M114 286 V346" />
-        <path class="edge" d="M360 286 V346" />
-        <path class="edge" d="M606 286 V346" />
-        <path class="edge edge-dashed" d="M706 170 C 736 200, 736 330, 706 369" />
-    </g>
+<svg class="diagram" viewBox="0 0 640 440" role="img" aria-label="@AriaLabel">
+    @* Verbindungen *@
+    <path d="M170 34 H235 M405 34 H470 M320 58 V92 M80 92 H560" />
+    <path d="M105 362 V386 M320 362 V386 M535 362 V386" />
 
-    @* Knoten: Client, Gateway, Auth0 *@
-    <g class="node">
+    @* Client, Gateway, Anmeldung *@
+    <g>
         <title>Blazor WebAssembly · MudBlazor</title>
-        <rect x="60" y="24" width="170" height="46" rx="6" />
-        <text x="145" y="47">Blazor WASM</text>
+        <rect x="10" y="10" width="160" height="48" />
+        <text x="90" y="40">Blazor WASM</text>
     </g>
-    <g class="node node-accent">
+    <g class="solid">
         <title>YARP Reverse Proxy · Backend-for-Frontend</title>
-        <rect x="275" y="24" width="170" height="46" rx="6" />
-        <text x="360" y="47">YARP · BFF</text>
+        <rect x="235" y="10" width="170" height="48" />
+        <text x="320" y="40">YARP · BFF</text>
     </g>
-    <g class="node">
+    <g>
         <title>Auth0 Login</title>
-        <rect x="490" y="24" width="170" height="46" rx="6" />
-        <text x="575" y="47">Auth0</text>
+        <rect x="470" y="10" width="160" height="48" />
+        <text x="550" y="40">Auth0</text>
     </g>
 
-    @* 8 Services, jeweils mit eigener Datenbank *@
+    @* 8 Services in zwei Reihen, jeweils mit eigener Datenbank *@
     @for (var i = 0; i < Services.Length; i++)
     {
-        var x = 14 + i * 88;
-        <g class="node node-service">
+        var x = 10 + i % 4 * 160;
+        var y = 116 + i / 4 * 96;
+        <g>
             <title>@Services[i] Service · PostgreSQL</title>
-            <rect x="@x" y="140" width="76" height="60" rx="6" />
-            <text x="@(x + 38)" y="160">@Services[i]</text>
-            <g class="db">
-                <ellipse cx="@(x + 38)" cy="176" rx="9" ry="3" />
-                <path d="M@(x + 29) 176 v9 a9 3 0 0 0 18 0 v-9" />
-            </g>
+            <path d="@ServiceEdges(x, y)" />
+            <rect x="@x" y="@y" width="140" height="64" />
+            <text x="@(x + 70)" y="@(y + 46)">@Services[i]</text>
+            <ellipse cx="@(x + 122)" cy="@(y + 12)" rx="8" ry="3" />
+            <path d="M@(x + 114) @(y + 12) v9 a8 3 0 0 0 16 0 v-9" />
         </g>
     }
 
-    @* Service Bus *@
-    <g class="bus">
+    <g class="solid">
         <title>Azure Service Bus · Outbox/Inbox-Pattern</title>
-        <rect x="14" y="248" width="692" height="38" rx="6" />
-        <text x="360" y="267">Azure Service Bus · Outbox / Inbox</text>
+        <rect x="10" y="322" width="620" height="40" />
+        <text x="320" y="348">Azure Service Bus · Outbox / Inbox</text>
     </g>
 
     @* Infrastruktur *@
-    <g class="node">
+    <g>
         <title>Redis HybridCache</title>
-        <rect x="14" y="346" width="200" height="46" rx="6" />
-        <text x="114" y="369">Redis HybridCache</text>
+        <rect x="10" y="386" width="190" height="44" />
+        <text x="105" y="414">Redis</text>
     </g>
-    <g class="node">
+    <g>
         <title>OpenTelemetry · .NET Aspire</title>
-        <rect x="260" y="346" width="200" height="46" rx="6" />
-        <text x="360" y="369">OpenTelemetry · Aspire</text>
+        <rect x="225" y="386" width="190" height="44" />
+        <text x="320" y="414">OpenTelemetry</text>
     </g>
-    <g class="node">
+    <g>
         <title>Azure OpenAI · MCP-Server</title>
-        <rect x="506" y="346" width="200" height="46" rx="6" />
-        <text x="606" y="369">Azure OpenAI · MCP</text>
+        <rect x="440" y="386" width="190" height="44" />
+        <text x="535" y="414">Azure OpenAI · MCP</text>
     </g>
 </svg>
 
@@ -85,9 +73,12 @@
         ? "OrderSphere architecture: Blazor client, YARP gateway with BFF, eight microservices each with its own PostgreSQL database, Azure Service Bus, Redis, OpenTelemetry and Azure OpenAI."
         : "OrderSphere-Architektur: Blazor-Client, YARP-Gateway mit BFF, acht Microservices mit je eigener PostgreSQL-Datenbank, Azure Service Bus, Redis, OpenTelemetry und Azure OpenAI.";
 
-    private static int Center(int i) => 52 + i * 88;
-
-    private static string GatewayEdge(int i) => $"M360 70 C360 105, {Center(i)} 105, {Center(i)} 140";
-
-    private static string BusEdge(int i) => $"M{Center(i)} 200 V248";
+    // Obere Reihe: vom Gateway herab; beide Reihen: nach unten weiter bis zum Service Bus.
+    private static string ServiceEdges(int x, int y)
+    {
+        var center = x + 70;
+        return y == 116
+            ? $"M{center} 92 V116 M{center} 180 V212"
+            : $"M{center} 276 V322";
+    }
 }

@@ -7,7 +7,29 @@
     /* ---------- Sektionen ---------- */
     .section {
         padding-block: var(--section-space);
-        border-top: 1px solid var(--border);
+    }
+
+    .section.tint {
+        background: var(--tint);
+    }
+
+    /* Blaue Fläche (Kopfzeile, Seitenköpfe, Kontakt, Fußzeile). Setzt die Farb-Tokens für alles
+       darin um, damit Buttons, Links, Icons, Fokusrahmen und Diagramme ohne Sonderregeln passen. */
+    .on-blue {
+        --bg: var(--blue);
+        --surface: transparent;
+        --surface-2: rgb(255 255 255 / 0.14);
+        --border: rgb(255 255 255 / 0.28);
+        --border-strong: #ffffff;
+        --text: #ffffff;
+        --text-muted: #c6d9ec;
+        --heading: #ffffff;
+        --accent: #ffffff;
+        --accent-hover: #d8e6f3;
+        --accent-soft: rgb(255 255 255 / 0.3);
+        --accent-contrast: var(--on-blue-ink);
+        background: var(--bg);
+        color: var(--text);
     }
 
     /* Überschrift links, Inhalt rechts (ab Tablet-Breite) */
@@ -18,8 +40,8 @@
 
     @media (min-width: 900px) {
         .section-grid {
-            grid-template-columns: 15rem minmax(0, 1fr);
-            gap: 3rem;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+            gap: 2.5rem;
         }
     }
 
@@ -28,38 +50,24 @@
         hyphens: auto;
     }
 
-    @media (min-width: 900px) {
-        .section-head h2 {
-            font-size: 1.375rem;
-        }
-    }
-
     .section-head p {
-        margin-top: 0.75rem;
-        max-width: 32ch;
+        margin-top: 0.6rem;
+        max-width: var(--measure);
         color: var(--text-muted);
-        font-size: var(--fs-sm);
-        line-height: 1.6;
     }
 
-    @media (min-width: 900px) {
-        .section-head {
-            position: sticky;
-            top: calc(var(--nav-h) + 2rem);
-            align-self: start;
-        }
+    /* Kopf über dem Inhalt statt daneben */
+    .section-head + .section-wide {
+        margin-top: 2.25rem;
     }
 
+    .section-wide,
     .section-body {
         min-width: 0;
     }
 
-    .section.page-top {
-        border-top: 0;
-    }
-
     .page-top {
-        padding-top: calc(var(--nav-h) + clamp(2.5rem, 2rem + 3vw, 4.5rem));
+        padding-top: calc(var(--nav-h) + clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem));
     }
 
     /* ---------- Icons ---------- */
@@ -88,10 +96,9 @@
         justify-content: center;
         gap: 0.5rem;
         min-height: 2.75rem;
-        padding: 0.6rem 1.15rem;
-        border: 1px solid transparent;
-        border-radius: var(--radius);
-        font-size: var(--fs-sm);
+        padding: 0.7rem 1.25rem;
+        border: 1.5px solid transparent;
+        font-size: var(--fs-base);
         font-weight: 600;
         line-height: 1.2;
         text-decoration: none;
@@ -111,11 +118,11 @@
     .btn-secondary {
         background: var(--surface);
         border-color: var(--border-strong);
-        color: var(--heading);
+        color: var(--accent);
     }
 
     .btn-secondary:hover {
-        border-color: var(--heading);
+        background: var(--surface-2);
     }
 
     .btn-row {
@@ -127,7 +134,7 @@
     /* ---------- Textlinks ---------- */
     .link {
         color: var(--accent);
-        font-weight: 500;
+        font-weight: 600;
         text-decoration: underline;
         text-decoration-thickness: 1px;
         text-underline-offset: 0.2em;
@@ -156,21 +163,18 @@
     .tag-list {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.4rem;
+        gap: 0 0.25rem;
         padding: 0;
         list-style: none;
+        color: var(--text-muted);
+        font-size: var(--fs-sm);
+    }
+
+    .tag-list li:not(:last-child)::after {
+        content: ",";
     }
 
     .tag {
-        display: inline-block;
-        padding: 0.15rem 0.55rem;
-        border: 1px solid var(--border);
-        border-radius: var(--radius-sm);
-        background: var(--surface);
-        color: var(--text-muted);
-        font-size: var(--fs-xs);
-        font-weight: 500;
-        line-height: 1.6;
         white-space: nowrap;
     }
 
@@ -180,7 +184,6 @@
         place-items: center;
         width: 2.5rem;
         height: 2.5rem;
-        border-radius: var(--radius);
         color: var(--text-muted);
         transition: color 0.15s ease, background-color 0.15s ease;
     }
@@ -212,7 +215,6 @@
         gap: 0.35rem;
         height: 2.5rem;
         padding-inline: 0.5rem;
-        border-radius: var(--radius);
         font-size: var(--fs-xs);
         font-weight: 600;
         letter-spacing: 0.04em;
@@ -241,24 +243,52 @@
     /* ---------- Architektur-Diagramme ---------- */
     .diagram-figure {
         margin: 0;
-        padding: clamp(1rem, 0.5rem + 2vw, 1.75rem);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        background: var(--surface);
-        overflow-x: auto;
     }
 
-    /* Auf schmalen Bildschirmen lesbar halten: lieber horizontal scrollen als Mini-Schrift */
-    .diagram-figure svg.diagram {
-        min-width: 560px;
+    .diagram-figure.boxed {
+        padding: clamp(1rem, 0.5rem + 2vw, 1.75rem);
+        background: var(--tint);
     }
 
     .diagram-figure figcaption {
-        margin-top: 1rem;
-        padding-top: 0.75rem;
-        border-top: 1px solid var(--border);
+        margin-top: 0.9rem;
         color: var(--text-muted);
         font-size: var(--fs-xs);
+    }
+
+    .diagram {
+        width: 100%;
+        height: auto;
+        font-family: var(--font-sans);
+    }
+
+    .diagram text {
+        fill: var(--accent);
+        font-size: 19px;
+        font-weight: 500;
+        text-anchor: middle;
+    }
+
+    .diagram .sub {
+        font-size: 17px;
+        font-weight: 400;
+    }
+
+    .diagram rect,
+    .diagram ellipse,
+    .diagram path {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 1.5;
+    }
+
+    .diagram .solid rect,
+    .diagram .arrow-head {
+        fill: var(--accent);
+    }
+
+    .diagram .solid text {
+        fill: var(--accent-contrast);
     }
 
     /* ---------- Textseiten (Impressum, Datenschutz) ---------- */
@@ -269,7 +299,7 @@
     .prose h2 {
         margin-top: 2.25rem;
         margin-bottom: 0.5rem;
-        font-size: var(--fs-lg);
+        font-size: var(--fs-h3);
     }
 
     .prose h2:first-child {
@@ -286,11 +316,13 @@
         text-underline-offset: 0.2em;
     }
 
+    /* ---------- Blauer Kopf der Unterseiten ---------- */
     .page-head {
-        margin-bottom: 2.5rem;
+        padding-bottom: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
     }
 
     .page-head h1 {
-        font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+        font-size: clamp(2.125rem, 1.6rem + 2.2vw, 3.25rem);
+        hyphens: auto;
     }
 }

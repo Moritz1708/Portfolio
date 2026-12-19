@@ -1,23 +1,14 @@
 .focus-list {
     display: grid;
-    gap: 2.25rem;
+    gap: 2.25rem 2.75rem;
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 900px) {
     .focus-list {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 2.5rem;
     }
 }
 
-.focus-item {
-    padding-top: 1.25rem;
-    border-top: 2px solid var(--heading);
-}
-
 .focus-item p {
-    margin-top: 0.6rem;
-    margin-bottom: 1rem;
-    font-size: var(--fs-sm);
-    line-height: 1.65;
+    margin-block: 0.5rem 0.75rem;
 }

@@ -1,11 +1,11 @@
 .not-found {
-    min-height: 70vh;
+    min-height: 100vh;
 }
 
 .nf-code {
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
     color: var(--text-muted);
-    font-size: var(--fs-sm);
+    font-size: var(--fs-lg);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
 }

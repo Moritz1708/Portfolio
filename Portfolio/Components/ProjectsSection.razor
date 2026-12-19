@@ -1,45 +1,47 @@
 @inherits LocalizedComponentBase
 
 <section id="projekte" class="section projects">
-    <div class="container section-grid">
+    <div class="container">
         <SectionHeader Title="@Copy.ProjectsTitle" Intro="@Copy.ProjectsIntro" />
 
-        <div class="section-body">
+        <div class="section-wide">
             @foreach (var project in C.FeaturedProjects)
             {
                 <article class="feature">
-                    <p class="feature-kicker">@project.Kicker</p>
-                    <h3 class="feature-title">
-                        <a href="@("projekte/" + project.Slug)">@TextBreaks.CamelCase(project.Title)</a>
-                    </h3>
-                    <p class="feature-text">@project.Description</p>
+                    <div>
+                        <h3 class="feature-title">
+                            <a href="@("projekte/" + project.Slug)">@TextBreaks.CamelCase(project.Title)</a>
+                        </h3>
+                        <p class="feature-kicker">@project.Kicker</p>
+                        <p class="feature-text">@project.Description</p>
 
-                    <ul class="feature-list">
-                        @foreach (var highlight in project.Highlights)
-                        {
-                            <li>@highlight</li>
-                        }
-                    </ul>
+                        <ul class="feature-list">
+                            @foreach (var highlight in project.Highlights)
+                            {
+                                <li>@highlight</li>
+                            }
+                        </ul>
 
-                    <figure class="diagram-figure feature-diagram">
+                        <ul class="tag-list" role="list">
+                            @foreach (var tech in project.Technologies)
+                            {
+                                <li><TechChip Name="@tech" /></li>
+                            }
+                        </ul>
+
+                        <p class="feature-links">
+                            <a class="link link-arrow" href="@("projekte/" + project.Slug)">
+                                @Chrome.ProjectDetailMore <Icon Name="arrow-right" />
+                            </a>
+                            <a class="link link-arrow" href="@project.RepoUrl" target="_blank" rel="noopener">
+                                @Chrome.ViewOnGitHub <Icon Name="arrow-up-right" />
+                            </a>
+                        </p>
+                    </div>
+
+                    <figure class="diagram-figure boxed feature-diagram">
                         <ProjectDiagram Graphic="@project.Graphic" />
                     </figure>
-
-                    <ul class="tag-list feature-tech" role="list">
-                        @foreach (var tech in project.Technologies)
-                        {
-                            <li><TechChip Name="@tech" /></li>
-                        }
-                    </ul>
-
-                    <p class="feature-links">
-                        <a class="link link-arrow" href="@("projekte/" + project.Slug)">
-                            @Chrome.ProjectDetailMore <Icon Name="arrow-right" />
-                        </a>
-                        <a class="link link-arrow" href="@project.RepoUrl" target="_blank" rel="noopener">
-                            @Chrome.ViewOnGitHub <Icon Name="arrow-up-right" />
-                        </a>
-                    </p>
                 </article>
             }
 

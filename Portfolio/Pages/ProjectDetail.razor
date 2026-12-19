@@ -5,7 +5,7 @@
 {
     <PageTitle>@Chrome.NotFoundTitle – @SiteContent.Name</PageTitle>
     <PageMeta NoIndex="true" />
-    <section class="section page-top">
+    <section class="page-head page-top on-blue not-found">
         <div class="container">
             <h1>@Chrome.NotFoundTitle</h1>
             <p class="case-lead">@Chrome.NotFoundLead</p>
@@ -19,28 +19,30 @@ else
     <PageMeta Path="@($"/projekte/{project.Slug}")" />
 
     <article class="case">
-        <header class="case-head page-top">
+        <header class="page-head page-top on-blue">
             <div class="container">
                 <a class="link link-arrow case-back" href="#projekte">
                     <Icon Name="arrow-left" /> @Chrome.ProjectDetailBack
                 </a>
-                <p class="case-kicker">@project.Kicker</p>
-                <h1>@TextBreaks.CamelCase(project.Title)</h1>
-                <p class="case-lead">@project.Description</p>
-                <p class="case-actions">
-                    <a class="btn btn-secondary" href="@project.RepoUrl" target="_blank" rel="noopener">
-                        <Icon Name="github" /> @Chrome.ViewOnGitHub
-                    </a>
-                </p>
+                <div class="case-intro">
+                    <div>
+                        <h1>@TextBreaks.CamelCase(project.Title)</h1>
+                        <p class="case-kicker">@project.Kicker</p>
+                        <p class="case-lead">@project.Description</p>
+                        <p class="case-actions">
+                            <a class="btn btn-primary" href="@project.RepoUrl" target="_blank" rel="noopener">
+                                <Icon Name="github" /> @Chrome.ViewOnGitHub
+                            </a>
+                        </p>
+                    </div>
+
+                    <figure class="diagram-figure case-diagram" @key="project.Slug">
+                        <ProjectDiagram Graphic="@project.Graphic" />
+                        <figcaption>@Chrome.CaseArchitecture</figcaption>
+                    </figure>
+                </div>
             </div>
         </header>
-
-        <div class="container">
-            <figure class="diagram-figure case-diagram" @key="project.Slug">
-                <ProjectDiagram Graphic="@project.Graphic" />
-                <figcaption>@Chrome.CaseArchitecture</figcaption>
-            </figure>
-        </div>
 
         <section class="section">
             <div class="container section-grid">
@@ -49,7 +51,7 @@ else
             </div>
         </section>
 
-        <section class="section">
+        <section class="section tint">
             <div class="container section-grid">
                 <header class="section-head"><h2>@Chrome.ProjectDetailHighlights</h2></header>
                 <ul class="section-body case-list">
@@ -76,7 +78,7 @@ else
             </div>
         </section>
 
-        <section class="section">
+        <section class="section tint">
             <div class="container section-grid">
                 <header class="section-head"><h2>@Chrome.ProjectDetailTechStack</h2></header>
                 <ul class="section-body tag-list" role="list">
@@ -90,7 +92,7 @@ else
 
         <nav class="section case-next" aria-label="@Chrome.CaseNext">
             <div class="container">
-                <p class="case-kicker">@Chrome.CaseNext</p>
+                <p class="case-next-label">@Chrome.CaseNext</p>
                 <a class="case-next-link" href="@("projekte/" + Next(project).Slug)">
                     @TextBreaks.CamelCase(Next(project).Title) <Icon Name="arrow-right" />
                 </a>

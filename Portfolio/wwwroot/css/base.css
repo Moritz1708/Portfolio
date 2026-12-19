@@ -2,11 +2,35 @@
    Basis: Font, Reset, Typografie, Layout-Primitives
    ========================================================================== */
 
-/* Self-hosted Variable Font (DSGVO-freundlich, kein Google-CDN) */
+/* Selbst gehostet (DSGVO-freundlich, kein Google-CDN); Lizenz: fonts/OFL.txt */
 @font-face {
-    font-family: 'Inter';
-    src: url('../fonts/inter-latin-wght-normal.woff2') format('woff2-variations');
-    font-weight: 100 900;
+    font-family: 'Barlow';
+    src: url('../fonts/barlow-latin-400.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Barlow';
+    src: url('../fonts/barlow-latin-500.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Barlow';
+    src: url('../fonts/barlow-latin-600.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Barlow Semi Condensed';
+    src: url('../fonts/barlow-semi-condensed-latin-600.woff2') format('woff2');
+    font-weight: 600;
     font-style: normal;
     font-display: swap;
 }
@@ -58,7 +82,7 @@
 @layer base {
     html {
         background-color: var(--bg);
-        scroll-padding-top: calc(var(--nav-h) + 1.5rem);
+        scroll-padding-top: var(--nav-h);
         -webkit-text-size-adjust: 100%;
     }
 
@@ -72,10 +96,9 @@
         min-height: 100vh;
         font-family: var(--font-sans);
         font-size: var(--fs-base);
-        line-height: 1.65;
+        line-height: 1.6;
         color: var(--text);
         background-color: var(--bg);
-        font-feature-settings: "cv11", "ss01";
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
         text-rendering: optimizeLegibility;
@@ -83,16 +106,15 @@
 
     h1, h2, h3, h4 {
         color: var(--heading);
+        font-family: var(--font-head);
         font-weight: 600;
-        line-height: 1.2;
-        letter-spacing: -0.015em;
+        line-height: 1.15;
         text-wrap: balance;
     }
 
     h1 {
         font-size: var(--fs-h1);
-        line-height: 1.08;
-        letter-spacing: -0.025em;
+        line-height: 1.05;
     }
 
     h2 {
@@ -101,7 +123,6 @@
 
     h3 {
         font-size: var(--fs-h3);
-        letter-spacing: -0.01em;
     }
 
     p {
@@ -119,9 +140,8 @@
     }
 
     :focus-visible {
-        outline: 2px solid var(--accent);
+        outline: 3px solid var(--accent);
         outline-offset: 3px;
-        border-radius: 2px;
     }
 
     main:focus {
@@ -166,7 +186,6 @@
         background: var(--surface);
         color: var(--heading);
         border: 1px solid var(--border-strong);
-        border-radius: var(--radius);
         transform: translateY(-200%);
     }
 
@@ -177,11 +196,11 @@
 
 /* Platzhalter, solange WebAssembly lädt (wird von Blazor ersetzt) */
 .boot-placeholder {
-    max-width: calc(var(--container) + 2 * var(--gutter));
-    margin: 0 auto;
-    padding: 1.25rem var(--gutter);
+    margin: 0;
+    padding: 1.2rem max(var(--gutter), calc((100% - var(--container)) / 2));
+    background: var(--blue);
+    color: #fff;
     font-weight: 600;
-    color: var(--heading);
 }
 
 #blazor-error-ui {

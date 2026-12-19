@@ -1,6 +1,7 @@
 /* ==========================================================================
    Design-Tokens
-   Zurückhaltend: neutrale Grautöne, eine Akzentfarbe, feine Linien, keine Effekte.
+   Blau und Weiß wie auf einer technischen Zeichnung: ein Blau für Flächen und Akzente,
+   rechte Winkel, Barlow als Schrift, keine Effekte.
    Reihenfolge der Kaskaden-Layer für alle globalen Stylesheets. Scoped CSS der
    Komponenten (Portfolio.styles.css) ist ungelayert und gewinnt damit bewusst.
    ========================================================================== */
@@ -8,24 +9,22 @@
 
 @layer tokens {
     :root {
-        --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        --font-sans: 'Barlow', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        --font-head: 'Barlow Semi Condensed', 'Barlow', 'Segoe UI', system-ui, sans-serif;
 
-        --radius-sm: 4px;
-        --radius: 6px;
-
-        --container: 70rem;
-        --gutter: clamp(1.25rem, 5vw, 3rem);
-        --section-space: clamp(4rem, 3rem + 4vw, 6.5rem);
+        --container: 73.75rem;
+        --gutter: clamp(1.25rem, 4vw, 3rem);
+        --section-space: clamp(3.25rem, 2.4rem + 3.4vw, 5rem);
         --nav-h: 4rem;
-        --measure: 68ch;
+        --measure: 66ch;
 
-        --fs-xs: 0.8125rem;
-        --fs-sm: 0.875rem;
+        --fs-xs: 0.9375rem;
+        --fs-sm: 1rem;
         --fs-base: 1.0625rem;
-        --fs-lg: 1.1875rem;
-        --fs-h3: 1.125rem;
-        --fs-h2: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
-        --fs-h1: clamp(2.375rem, 1.6rem + 3vw, 3.75rem);
+        --fs-lg: 1.25rem;
+        --fs-h3: 1.375rem;
+        --fs-h2: clamp(1.875rem, 1.6rem + 1.1vw, 2.375rem);
+        --fs-h1: clamp(2.625rem, 1.9rem + 3vw, 4.25rem);
 
         --z-nav: 100;
     }
@@ -35,19 +34,23 @@
     :root[data-theme="light"] {
         color-scheme: light;
 
-        --bg: #fafaf9;
+        --blue: #14406e;
+        --on-blue-ink: #14406e;
+
+        --bg: #ffffff;
+        --tint: #edf1f6;
         --surface: #ffffff;
-        --surface-2: #f2f2f0;
-        --border: #e2e1dd;
-        --border-strong: #c9c7c1;
+        --surface-2: #edf1f6;
+        --border: #d3dce6;
+        --border-strong: #14406e;
 
-        --text: #34373c;
-        --text-muted: #5e6268;
-        --heading: #16181b;
+        --text: #1b2733;
+        --text-muted: #536273;
+        --heading: #14202c;
 
-        --accent: #1f5c8a;
-        --accent-hover: #164669;
-        --accent-soft: #e7eff5;
+        --accent: #14406e;
+        --accent-hover: #0c2c4e;
+        --accent-soft: #d5e2ef;
         --accent-contrast: #ffffff;
     }
 
@@ -55,19 +58,23 @@
     :root[data-theme="dark"] {
         color-scheme: dark;
 
-        --bg: #141517;
-        --surface: #1a1b1e;
-        --surface-2: #212226;
-        --border: #2c2e32;
-        --border-strong: #41444a;
+        --blue: #102f50;
+        --on-blue-ink: #102f50;
 
-        --text: #c8cbd0;
-        --text-muted: #9a9ea6;
-        --heading: #f1f2f3;
+        --bg: #0d1b2a;
+        --tint: #13263a;
+        --surface: #0d1b2a;
+        --surface-2: #1b334c;
+        --border: #2a435c;
+        --border-strong: #a9c6e4;
 
-        --accent: #82b2d9;
-        --accent-hover: #a6c9e6;
-        --accent-soft: #1d2a35;
-        --accent-contrast: #0e1a24;
+        --text: #d5dee8;
+        --text-muted: #9fb0c2;
+        --heading: #f0f5fa;
+
+        --accent: #a9c6e4;
+        --accent-hover: #cfe0f1;
+        --accent-soft: #24486b;
+        --accent-contrast: #0d1b2a;
     }
 }
