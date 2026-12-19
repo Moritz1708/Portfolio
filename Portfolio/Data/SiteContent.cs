@@ -80,20 +80,21 @@ public sealed record Content(
     public static readonly Content German = new(
         JobTitle: "IT-Consultant",
         HeroBadge: "IT-Consultant bei Cluster Reply",
-        Tagline: "Ich entwerfe und entwickle Anwendungen mit .NET und Azure, mit Schwerpunkt auf Architektur und der Modernisierung bestehender Systeme.",
+        Tagline: "Ich berate und entwickle im .NET- und Azure-Umfeld. Mein Schwerpunkt liegt auf Softwarearchitektur und der Modernisierung bestehender Systeme.",
         HeroWords: [".NET Lösungen", "Cloud-Anwendungen", "Microservices", "AI Agents"],
         AboutText:
-            "Ich arbeite als IT-Consultant bei Cluster Reply in München, mit Schwerpunkt auf .NET und Azure. " +
-            "Vorher habe ich Wirtschaftsinformatik dual studiert (B.Sc.) und bei Swiss Life Deutschland zwei Anwendungen " +
-            "mitbetreut, die täglich von über 13.000 Beratern genutzt werden. " +
-            "Im aktuellen Kundenprojekt pflege und erweitere ich eine .NET-4.8-Anwendung und arbeite an ihrer Ablösung " +
-            "durch eine neue .NET-10-MAUI-Anwendung mit. Dabei treffe ich Architekturentscheidungen und unterstütze den " +
-            "Kunden bei der Priorisierung der Epics.",
+            "Als IT-Consultant bei Cluster Reply in München berate ich Kunden zu Softwarearchitektur und entwickle " +
+            "Anwendungen mit .NET und Azure. In meinem aktuellen Projekt im Automotive-Umfeld verantworte ich die " +
+            "Systemarchitektur mit: Eine .NET-4.8-Anwendung wird gepflegt, erweitert und durch eine neue Lösung auf " +
+            "Basis von .NET 10 MAUI abgelöst. Dabei treffe ich Architekturentscheidungen und unterstütze den Kunden " +
+            "bei der Priorisierung der Epics. Zuvor habe ich als Full Stack Software Engineer bei Swiss Life " +
+            "Deutschland zwei Anwendungen weiterentwickelt, die täglich von über 13.000 Beratern genutzt werden.",
         AiText:
-            "Im Alltag entwickle ich mit Claude Code und GitHub Copilot. Außerdem baue ich AI Agents und eigene " +
-            "MCP-Server und beschäftige mich laufend mit neuen Werkzeugen in diesem Bereich.",
+            "KI-gestützte Werkzeuge wie Claude Code und GitHub Copilot sind fester Bestandteil meiner täglichen " +
+            "Arbeit. Darüber hinaus entwickle ich AI Agents und MCP-Server, über die Sprachmodelle auf Daten und " +
+            "Funktionen von Anwendungen zugreifen.",
         AiFlowSteps: ["Idee", "Prompt", "Agent", "MCP-Server", "Code"],
-        HobbyText: "In meiner Freizeit bin ich gern in den Bergen, im Sommer zum Wandern und im Winter zum Skifahren.",
+        HobbyText: "Privat bin ich in den Bergen unterwegs, im Sommer beim Wandern und im Winter beim Skifahren.",
         AboutHighlights:
         [
             "Architektur & Migration",
@@ -112,18 +113,17 @@ public sealed record Content(
         Focus:
         [
             new("Architektur & Migration",
-                "Ich teile gewachsene Systeme in klare Service-Grenzen auf, lege Datenflüsse und Schnittstellen fest " +
-                "und begleite Migrationen, aktuell von .NET 4.8 zu .NET 10 MAUI.",
+                "Ich gliedere gewachsene Systeme in klar abgegrenzte Services, definiere Datenflüsse und Schnittstellen und " +
+                "begleite die Migration auf aktuelle Plattformen, derzeit von .NET 4.8 auf .NET 10 MAUI.",
                 ["Systemarchitektur", ".NET MAUI", "DDD", "Migration"],
                 "architecture"),
             new("Cloud-native .NET & Azure",
-                "Microservices mit .NET und .NET Aspire, als Docker-Container verpackt, über GitHub Actions gebaut " +
-                "und auf Azure Container Apps betrieben.",
+                "Ich entwickle Microservices mit .NET und .NET Aspire, die als Docker-Container über GitHub Actions gebaut und " +
+                "auf Azure Container Apps betrieben werden.",
                 [".NET 10", ".NET Aspire", "Docker", "Azure Container Apps"],
                 "cloud"),
             new("AI Agents & MCP",
-                "Ich baue AI Agents und eigene MCP-Server auf Basis von Azure OpenAI und entwickle täglich mit " +
-                "Claude Code und GitHub Copilot.",
+                "Ich entwickle AI Agents und MCP-Server auf Basis von Azure OpenAI und binde sie in .NET-Anwendungen ein.",
                 ["Azure OpenAI", "MCP", "Claude Code", "GitHub Copilot"],
                 "ai"),
         ],
@@ -131,7 +131,7 @@ public sealed record Content(
         [
             new("Backend & Sprachen", ["C#", ".NET 4.8 – 10", ".NET MAUI", "Java 17", "Java EE", "SQL", "REST APIs"], "backend"),
             new("KI & Agentic Development", ["MCP (Model Context Protocol)", "AI Agents", "Claude Code", "GitHub Copilot", "Azure OpenAI"], "ai"),
-            new("Frontend & Web", ["Blazor", "VueJs", "JSF", "HTML/CSS"], "frontend"),
+            new("Frontend & Web", ["Blazor", "Vue.js", "JSF", "HTML/CSS"], "frontend"),
             new("Cloud & Methoden", ["AWS", "Azure", "Microservice-Architektur", "Scrum", "Git"], "cloud"),
             new("Sprachen", ["Deutsch (Muttersprache)", "Englisch (gute Kenntnisse)"], "languages"),
         ],
@@ -139,108 +139,78 @@ public sealed record Content(
         [
             new("OrderSphere",
                 "Open Source · Referenzarchitektur",
-                "OrderSphere ist eine Referenzarchitektur für ein E-Commerce-System: zehn Microservices auf .NET 10, " +
-                "aufgebaut nach Clean Architecture und Domain-Driven Design, mit CQRS über MediatR und einem " +
-                "durchgängigen Result<T>-Pattern statt Exceptions. Jeder Service hat eine eigene PostgreSQL-Datenbank, " +
-                "Ereignisse laufen asynchron über Azure Service Bus mit Outbox/Inbox-Pattern. Dazu kommen Redis " +
-                "HybridCache, ein YARP-Gateway mit BFF, Auth0, OpenTelemetry, .NET Aspire für die lokale Entwicklung " +
-                "sowie ein Beratungsagent mit Azure OpenAI und eigenem MCP-Server.",
+                "OrderSphere ist eine Referenzarchitektur für E-Commerce-Systeme mit zehn Microservices auf .NET 10. Die Services " +
+                "folgen Clean Architecture und Domain-Driven Design, setzen CQRS über MediatR um und verfügen jeweils über eine " +
+                "eigene PostgreSQL-Datenbank. Ereignisse werden über Azure Service Bus nach dem Outbox/Inbox-Pattern verarbeitet. " +
+                "Ein YARP-Gateway mit Backend-for-Frontend bündelt die Zugriffe des Frontends, ein Beratungsagent auf Basis von " +
+                "Azure OpenAI ist über einen eigenen MCP-Server angebunden.",
                 [
-                    "10 Microservices · Clean Architecture · DDD · CQRS",
-                    "Outbox/Inbox über Azure Service Bus, PostgreSQL pro Service",
-                    "KI-Agent mit Azure OpenAI und eigenem MCP-Server",
+                    "Zehn Microservices nach Clean Architecture, DDD und CQRS",
+                    "Outbox/Inbox über Azure Service Bus, eine Datenbank pro Service",
+                    "KI-Beratungsagent mit Azure OpenAI und eigenem MCP-Server",
                     "CI mit automatisierten Tests, CodeQL, Gitleaks und Trivy",
-                    "azd/Bicep-Deployment auf Azure Container Apps",
+                    "Deployment auf Azure Container Apps mit azd und Bicep",
                 ],
                 [".NET 10", "Blazor WASM", "MudBlazor", "PostgreSQL", "Azure Service Bus", "Redis", "YARP", "Auth0", ".NET Aspire", "OpenTelemetry", "Azure OpenAI"],
                 "https://github.com/Moritz1708/OrderSphere",
                 "orderSphere",
                 "ordersphere",
-                "OrderSphere ist ein eigenes Open-Source-Projekt. Es zeigt, wie ich ein verteiltes E-Commerce-System " +
-                "mit .NET nach Clean Architecture und Domain-Driven Design aufbaue, von den Service-Grenzen bis zum " +
-                "Deployment auf Azure.",
+                "OrderSphere ist ein eigenes Open-Source-Projekt. Es zeigt beispielhaft, wie sich ein verteiltes " +
+                "E-Commerce-System mit .NET strukturieren und betreiben lässt, von der Abgrenzung der Services bis zum Deployment " +
+                "auf Azure.",
                 [
                     new("Result<T> statt Exceptions",
-                        "Fehler sind Teil des Vertrags: Handler liefern durchgängig ein Result<T> zurück, Exceptions bleiben echten Ausnahmefällen vorbehalten.",
+                        "Fehler sind Teil des Vertrags: Handler geben durchgängig ein Result<T> zurück. Exceptions bleiben echten Ausnahmefällen vorbehalten.",
                         "result"),
                     new("Eine Datenbank pro Service",
-                        "Jeder der zehn Services hat eine eigene PostgreSQL-Datenbank. Es gibt keine geteilten Tabellen, die Grenzen zwischen den Services bleiben klar.",
+                        "Jeder der zehn Services verfügt über eine eigene PostgreSQL-Datenbank. Geteilte Tabellen gibt es nicht, die Grenzen zwischen den Services bleiben damit eindeutig.",
                         "database"),
                     new("Outbox/Inbox über Azure Service Bus",
-                        "Bestellungen, Zahlungen, Rechnungen und Benachrichtigungen laufen über asynchrone Ereignisse. Das Outbox/Inbox-Pattern stellt sicher, dass Nachrichten weder verloren gehen noch doppelt verarbeitet werden.",
+                        "Bestellungen, Zahlungen, Rechnungen und Benachrichtigungen werden über asynchrone Ereignisse verarbeitet. Das Outbox/Inbox-Pattern stellt sicher, dass Nachrichten weder verloren gehen noch doppelt verarbeitet werden.",
                         "zap"),
                     new("YARP-Gateway mit BFF",
-                        "Ein YARP-Gateway mit Backend-for-Frontend bündelt den Zugriff des Blazor-WASM-Frontends. Die Anmeldung läuft über Auth0.",
+                        "Ein YARP-Gateway mit Backend-for-Frontend bündelt die Zugriffe des Blazor-WASM-Frontends. Die Authentifizierung erfolgt über Auth0.",
                         "gateway"),
                     new("Qualitätsprüfung in der CI",
-                        "Jeder Pull Request durchläuft automatisierte Tests mit Bericht zur Testabdeckung. CodeQL, Gitleaks und Trivy suchen nach Schwachstellen, Secrets und Fehlkonfigurationen.",
+                        "Jeder Pull Request durchläuft automatisierte Tests mit Bericht zur Testabdeckung. CodeQL, Gitleaks und Trivy prüfen auf Schwachstellen, Secrets und Fehlkonfigurationen.",
                         "shield"),
                     new("KI-Beratungsagent",
-                        "Ein Beratungsagent auf Basis von Azure OpenAI, angebunden über einen eigenen MCP-Server.",
+                        "Ein Agent auf Basis von Azure OpenAI sucht Produkte und liest Warenkorb und Bestellungen aus. Der Zugriff erfolgt über einen eigenen MCP-Server, der die Services über das API-Gateway anspricht.",
                         "bot"),
                 ]),
         ],
         Projects:
         [
             new("Legacy-Modernisierung im Automotive-Umfeld",
-                "Mitverantwortung für die Systemarchitektur bei der Ablösung einer .NET-4.8-Anwendung durch eine neue " +
-                ".NET-10-MAUI-Lösung, einschließlich Service-Grenzen, Datenflüssen und Integrationspunkten. Als einer der " +
-                "technischen Ansprechpartner des OEM-Kunden stimme ich den Umfang der Epics und die Akzeptanzkriterien ab.",
+                "Ablösung einer .NET-4.8-Anwendung durch eine neue Lösung auf Basis von .NET 10 MAUI. Ich verantworte die " +
+                "Systemarchitektur mit, einschließlich Service-Grenzen, Datenflüssen und Integrationspunkten. Als einer der " +
+                "technischen Ansprechpartner des OEM-Kunden stimme ich Umfang und Akzeptanzkriterien der Epics ab.",
                 ["C#", ".NET 10", ".NET MAUI", "Systemarchitektur"],
                 Link: null,
                 Graphic: "legacy"),
-            new("Beraterportale für 13.000+ Nutzer",
-                "Betreuung und Weiterentwicklung zweier großer Anwendungen der Swiss Life Deutschland: neue " +
-                "Backend-Lösungen in Java, Optimierung der Microservice-Architektur und Frontends mit JSF und VueJs. " +
-                "Dazu kam das Mentoring eines dualen Studenten.",
-                ["Java", "Microservices", "JSF", "VueJs"],
+            new("Beraterportale für über 13.000 Nutzer",
+                "Betreuung und Weiterentwicklung zweier großer Anwendungen der Swiss Life Deutschland. Schwerpunkte waren neue " +
+                "Backend-Lösungen in Java, die Optimierung der Microservice-Architektur und Frontends mit JSF und Vue.js.",
+                ["Java", "Microservices", "JSF", "Vue.js"],
                 Link: null,
                 Graphic: "portals"),
-            new("Bachelorarbeit: Ausweisdaten-Extraktion mit OCR und ML",
-                "Microservice zur Extraktion und Aufbereitung von Personalausweisdaten: Texterkennung mit AWS Textract, " +
-                "ML-gestützte Strukturierung, Ablage in S3 und Bereitstellung über ein VueJs-Frontend. Im Mittelpunkt " +
-                "standen Genauigkeit, Performance und Skalierbarkeit.",
-                ["Java 17", "Java EE", "Payara", "AWS Textract", "AWS S3", "VueJs"],
-                Link: null,
-                Graphic: "ocr"),
         ],
         Career:
         [
             new("04/2025 – heute",
                 "IT-Consultant",
                 "Cluster Reply, München",
-                "Mitverantwortung für die Systemarchitektur bei der Migration von .NET 4.8 zu .NET 10 MAUI. " +
-                "Technischer Ansprechpartner für den OEM-Kunden und Anlaufstelle für Architektur- und " +
-                "Implementierungsfragen.",
+                "Mitverantwortung für die Systemarchitektur bei der Migration einer Kundenanwendung von .NET 4.8 auf .NET 10 " +
+                "MAUI. Technischer Ansprechpartner des OEM-Kunden für Architektur- und Implementierungsfragen.",
                 CvKind.Work,
                 Start: new DateOnly(2025, 4, 1)),
             new("09/2024 – 03/2025",
                 "Full Stack Software Engineer (Java)",
                 "Swiss Life Deutschland Operations GmbH, Hannover",
-                "Betreuung zweier Anwendungen mit über 13.000 Nutzern, Backend-Entwicklung in Java, " +
-                "Optimierung der Microservice-Architektur, Frontends mit JSF und VueJs, Mentoring eines " +
-                "dualen Studenten und eines externen Kollegen.",
+                "Betreuung und Weiterentwicklung zweier Anwendungen mit über 13.000 Nutzern. Backend-Entwicklung in Java, " +
+                "Optimierung der Microservice-Architektur und Frontends mit JSF und Vue.js. Mentoring eines externen Kollegen.",
                 CvKind.Work,
                 Start: new DateOnly(2024, 9, 1), End: new DateOnly(2025, 3, 31)),
-            new("09/2021 – 08/2024",
-                "Duales Studium Wirtschaftsinformatik (B.Sc. 2024)",
-                "Swiss Life Deutschland / Leibniz-Fachhochschule, Hannover",
-                "Praxisphasen in der Anwendungsentwicklung (Java, Microservices, VueJs); Studium mit " +
-                "Schwerpunkten Software-Architektur, Datenbanken und KI-gestützte Entwicklungsprozesse. " +
-                "Abschluss: Bachelor of Science.",
-                CvKind.Education,
-                Start: new DateOnly(2021, 9, 1), End: new DateOnly(2024, 8, 31)),
-            new("08/2019 – 07/2020",
-                "IT-Praktikum",
-                "Swiss Life Deutschland Operations GmbH, Hannover",
-                "IT-Administration von Laptops und Mobilgeräten sowie Support bei technischen Problemen.",
-                CvKind.Work,
-                Start: new DateOnly(2019, 8, 1), End: new DateOnly(2020, 7, 31)),
-            new("2021",
-                "Fachhochschulreife Wirtschaft & Informatik",
-                "Dr. Buhmann Schule & Akademie, Hannover",
-                "Schwerpunkte Informatik, Wirtschaft und Projektmanagement.",
-                CvKind.Education),
         ],
         SectionCopy: new(
             AboutKicker: "Wer ich bin",
@@ -249,22 +219,22 @@ public sealed record Content(
             AboutHobbyTitle: "Abseits des Codes",
             FocusKicker: "Schwerpunkte",
             FocusTitle: "Schwerpunkte",
-            FocusIntro: "Themen, die meine Kundenprojekte und eigenen Projekte prägen.",
+            FocusIntro: "Themen aus meinen Kundenprojekten und eigenen Projekten.",
             SkillsKicker: "Werkzeugkasten",
             SkillsTitle: "Technologien",
             ProjectsKicker: "Ausgewählte Arbeiten",
             ProjectsTitle: "Projekte",
-            ProjectsIntro: "Mein Open-Source-Projekt OrderSphere sowie Beispiele aus Beruf und Studium.",
-            ProjectsSecondaryTitle: "Beruf und Studium",
+            ProjectsIntro: "Das eigene Open-Source-Projekt OrderSphere und ausgewählte berufliche Projekte.",
+            ProjectsSecondaryTitle: "Berufliche Projekte",
             TimelineKicker: "Stationen",
             TimelineTitle: "Werdegang",
             ContactKicker: "Kontakt",
             ContactTitle: "Kontakt",
-            ContactIntro: "Bei Fragen oder für einen fachlichen Austausch erreichen Sie mich am besten per E-Mail. In der Regel antworte ich innerhalb von 24 Stunden."),
+            ContactIntro: "Für Anfragen und den fachlichen Austausch erreichen Sie mich am besten per E-Mail. Ich antworte in der Regel innerhalb von 24 Stunden."),
         Chrome: new(
             NavAbout: "Über mich",
             NavFocus: "Schwerpunkte",
-            NavSkills: "Skills",
+            NavSkills: "Technologien",
             NavProjects: "Projekte",
             NavCareer: "Werdegang",
             NavContact: "Kontakt",
@@ -302,8 +272,8 @@ public sealed record Content(
             GitHubUpdatedYesterday: "gestern aktualisiert",
             GitHubUpdatedDaysAgo: "vor {0} Tagen aktualisiert",
             ProjectDetailBack: "Zurück zu den Projekten",
-            ProjectDetailHighlights: "Highlights",
-            ProjectDetailTechStack: "Tech-Stack",
+            ProjectDetailHighlights: "Merkmale",
+            ProjectDetailTechStack: "Technologien",
             ProjectDetailMore: "Projektdetails",
             CaseContext: "Kontext",
             CaseArchitecture: "Architektur",
@@ -321,19 +291,20 @@ public sealed record Content(
     public static readonly Content English = new(
         JobTitle: "IT Consultant",
         HeroBadge: "IT Consultant at Cluster Reply",
-        Tagline: "I design and build applications with .NET and Azure, with a focus on architecture and modernizing existing systems.",
+        Tagline: "I provide consulting and development for .NET and Azure, with a focus on software architecture and the modernization of existing systems.",
         HeroWords: [".NET Solutions", "Cloud Applications", "Microservices", "AI Agents"],
         AboutText:
-            "I work as an IT consultant at Cluster Reply in Munich, focusing on .NET and Azure. " +
-            "Before that, I completed a dual degree in Business Informatics (B.Sc.) and helped maintain two " +
-            "applications at Swiss Life Germany that are used daily by more than 13,000 advisors. " +
-            "In my current client project, I maintain and extend a .NET 4.8 application and help replace it with " +
-            "a new .NET 10 MAUI application. I make architecture decisions and support the client in prioritizing epics.",
+            "As an IT consultant at Cluster Reply in Munich, I advise clients on software architecture and develop " +
+            "applications with .NET and Azure. In my current project in the automotive sector, I share responsibility " +
+            "for the system architecture: an existing .NET 4.8 application is maintained, extended and replaced by a " +
+            "new solution based on .NET 10 MAUI. I make architecture decisions and support the client in prioritizing " +
+            "epics. Previously, as a full stack software engineer at Swiss Life Germany, I worked on two applications " +
+            "that more than 13,000 advisors use every day.",
         AiText:
-            "I develop with Claude Code and GitHub Copilot every day. I also build AI agents and custom MCP " +
-            "servers and keep up with new tools in this area.",
+            "AI-assisted tools such as Claude Code and GitHub Copilot are an integral part of my daily work. I also " +
+            "develop AI agents and MCP servers that give language models access to application data and functions.",
         AiFlowSteps: ["Idea", "Prompt", "Agent", "MCP Server", "Code"],
-        HobbyText: "In my free time I like to be in the mountains, hiking in summer and skiing in winter.",
+        HobbyText: "Outside of work, I spend my time in the mountains, hiking in summer and skiing in winter.",
         AboutHighlights:
         [
             "Architecture & Migration",
@@ -352,18 +323,17 @@ public sealed record Content(
         Focus:
         [
             new("Architecture & Migration",
-                "I split grown systems into clear service boundaries, define data flows and interfaces, and support " +
-                "migrations, currently from .NET 4.8 to .NET 10 MAUI.",
+                "I structure systems that have grown over time into clearly separated services, define data flows and interfaces, " +
+                "and support the migration to current platforms, at present from .NET 4.8 to .NET 10 MAUI.",
                 ["System Architecture", ".NET MAUI", "DDD", "Migration"],
                 "architecture"),
             new("Cloud-Native .NET & Azure",
-                "Microservices with .NET and .NET Aspire, packaged as Docker containers, built with GitHub Actions " +
-                "and run on Azure Container Apps.",
+                "I develop microservices with .NET and .NET Aspire that are built as Docker containers with GitHub Actions and " +
+                "run on Azure Container Apps.",
                 [".NET 10", ".NET Aspire", "Docker", "Azure Container Apps"],
                 "cloud"),
             new("AI Agents & MCP",
-                "I build AI agents and custom MCP servers based on Azure OpenAI and develop with Claude Code and " +
-                "GitHub Copilot every day.",
+                "I develop AI agents and MCP servers based on Azure OpenAI and integrate them into .NET applications.",
                 ["Azure OpenAI", "MCP", "Claude Code", "GitHub Copilot"],
                 "ai"),
         ],
@@ -371,7 +341,7 @@ public sealed record Content(
         [
             new("Backend & Languages", ["C#", ".NET 4.8 – 10", ".NET MAUI", "Java 17", "Java EE", "SQL", "REST APIs"], "backend"),
             new("AI & Agentic Development", ["MCP (Model Context Protocol)", "AI Agents", "Claude Code", "GitHub Copilot", "Azure OpenAI"], "ai"),
-            new("Frontend & Web", ["Blazor", "VueJs", "JSF", "HTML/CSS"], "frontend"),
+            new("Frontend & Web", ["Blazor", "Vue.js", "JSF", "HTML/CSS"], "frontend"),
             new("Cloud & Methods", ["AWS", "Azure", "Microservice Architecture", "Scrum", "Git"], "cloud"),
             new("Languages", ["German (Native)", "English (Proficient)"], "languages"),
         ],
@@ -379,105 +349,78 @@ public sealed record Content(
         [
             new("OrderSphere",
                 "Open Source · Reference Architecture",
-                "OrderSphere is a reference architecture for an e-commerce system: ten microservices on .NET 10, " +
-                "built around Clean Architecture and Domain-Driven Design, with CQRS via MediatR and a consistent " +
-                "Result<T> pattern instead of exceptions. Each service has its own PostgreSQL database, and events " +
-                "run asynchronously over Azure Service Bus using the outbox/inbox pattern. It also includes Redis " +
-                "HybridCache, a YARP gateway with BFF, Auth0, OpenTelemetry, .NET Aspire for local development and an " +
-                "advisory agent built on Azure OpenAI with its own MCP server.",
+                "OrderSphere is a reference architecture for e-commerce systems with ten microservices on .NET 10. The services " +
+                "follow Clean Architecture and Domain-Driven Design, implement CQRS with MediatR, and each have their own " +
+                "PostgreSQL database. Events are processed over Azure Service Bus using the outbox/inbox pattern. A YARP gateway " +
+                "with a backend-for-frontend handles all requests from the frontend, and an advisory agent based on Azure OpenAI " +
+                "is connected through a custom MCP server.",
                 [
-                    "10 Microservices · Clean Architecture · DDD · CQRS",
-                    "Outbox/Inbox via Azure Service Bus, PostgreSQL per Service",
-                    "AI Agent with Azure OpenAI and a Custom MCP Server",
-                    "CI with Automated Tests, CodeQL, Gitleaks and Trivy",
-                    "azd/Bicep Deployment on Azure Container Apps",
+                    "Ten microservices based on Clean Architecture, DDD and CQRS",
+                    "Outbox/inbox over Azure Service Bus, one database per service",
+                    "AI advisory agent with Azure OpenAI and a custom MCP server",
+                    "CI with automated tests, CodeQL, Gitleaks and Trivy",
+                    "Deployment to Azure Container Apps with azd and Bicep",
                 ],
                 [".NET 10", "Blazor WASM", "MudBlazor", "PostgreSQL", "Azure Service Bus", "Redis", "YARP", "Auth0", ".NET Aspire", "OpenTelemetry", "Azure OpenAI"],
                 "https://github.com/Moritz1708/OrderSphere",
                 "orderSphere",
                 "ordersphere",
-                "OrderSphere is an open-source project of my own. It shows how I build a distributed e-commerce system " +
-                "with .NET using Clean Architecture and Domain-Driven Design, from service boundaries to deployment on Azure.",
+                "OrderSphere is an open-source project of my own. It demonstrates how a distributed e-commerce system can be " +
+                "structured and operated with .NET, from defining service boundaries to deployment on Azure.",
                 [
                     new("Result<T> Instead of Exceptions",
-                        "Errors are part of the contract: handlers consistently return a Result<T>, while exceptions are reserved for truly exceptional cases.",
+                        "Errors are part of the contract: handlers consistently return a Result<T>. Exceptions are reserved for truly exceptional cases.",
                         "result"),
                     new("One Database per Service",
-                        "Each of the ten services has its own PostgreSQL database. There are no shared tables, so the boundaries between services stay clear.",
+                        "Each of the ten services has its own PostgreSQL database. There are no shared tables, which keeps the boundaries between services clear.",
                         "database"),
                     new("Outbox/Inbox via Azure Service Bus",
-                        "Orders, payments, invoices, and notifications run on asynchronous events. The outbox/inbox pattern ensures that messages are neither lost nor processed twice.",
+                        "Orders, payments, invoices and notifications are processed through asynchronous events. The outbox/inbox pattern ensures that messages are neither lost nor processed twice.",
                         "zap"),
                     new("YARP Gateway with BFF",
-                        "A YARP gateway with a backend-for-frontend bundles access for the Blazor WASM frontend. Sign-in runs through Auth0.",
+                        "A YARP gateway with a backend-for-frontend handles all requests from the Blazor WASM frontend. Authentication runs through Auth0.",
                         "gateway"),
                     new("Quality Checks in CI",
-                        "Every pull request runs automated tests with a coverage report. CodeQL, Gitleaks, and Trivy check for vulnerabilities, secrets, and misconfigurations.",
+                        "Every pull request runs automated tests with a coverage report. CodeQL, Gitleaks and Trivy check for vulnerabilities, secrets and misconfigurations.",
                         "shield"),
                     new("AI Advisory Agent",
-                        "An advisory agent powered by Azure OpenAI, connected through a custom MCP server.",
+                        "An agent based on Azure OpenAI searches products and reads the cart and orders. It uses a custom MCP server that calls the services through the API gateway.",
                         "bot"),
                 ]),
         ],
         Projects:
         [
             new("Legacy Modernization in the Automotive Sector",
-                "Co-responsible for the system architecture behind replacing a .NET 4.8 application with a new " +
-                ".NET 10 MAUI solution, including service boundaries, data flows and integration points. As one of the " +
-                "technical contacts for the OEM client, I align the scope of epics and their acceptance criteria.",
+                "Replacement of a .NET 4.8 application with a new solution based on .NET 10 MAUI. I share responsibility for the " +
+                "system architecture, including service boundaries, data flows and integration points. As one of the technical " +
+                "contacts for the OEM client, I align the scope and acceptance criteria of the epics.",
                 ["C#", ".NET 10", ".NET MAUI", "System Architecture"],
                 Link: null,
                 Graphic: "legacy"),
-            new("Advisor Portals for 13,000+ Users",
-                "Maintained and evolved two large applications at Swiss Life Germany: new backend solutions in Java, " +
-                "optimization of the microservice architecture, and frontends with JSF and VueJs. I also mentored a " +
-                "work-study student.",
-                ["Java", "Microservices", "JSF", "VueJs"],
+            new("Advisor Portals for More Than 13,000 Users",
+                "Maintenance and further development of two large applications at Swiss Life Germany. The work focused on new " +
+                "backend solutions in Java, the optimization of the microservice architecture, and frontends with JSF and Vue.js.",
+                ["Java", "Microservices", "JSF", "Vue.js"],
                 Link: null,
                 Graphic: "portals"),
-            new("Bachelor's Thesis: ID Data Extraction with OCR and ML",
-                "Microservice for extracting and processing ID card data: text recognition with AWS Textract, " +
-                "ML-assisted data structuring, storage in S3, and delivery via a VueJs frontend. The focus was on " +
-                "accuracy, performance, and scalability.",
-                ["Java 17", "Java EE", "Payara", "AWS Textract", "AWS S3", "VueJs"],
-                Link: null,
-                Graphic: "ocr"),
         ],
         Career:
         [
             new("04/2025 – Present",
                 "IT Consultant",
                 "Cluster Reply, Munich",
-                "Co-responsible for the system architecture in the migration from .NET 4.8 to .NET 10 MAUI. Technical " +
-                "contact for the OEM client and go-to person for architecture and implementation questions.",
+                "Shared responsibility for the system architecture in the migration of a client application from .NET 4.8 to .NET " +
+                "10 MAUI. Technical contact for the OEM client on architecture and implementation.",
                 CvKind.Work,
                 Start: new DateOnly(2025, 4, 1)),
             new("09/2024 – 03/2025",
                 "Full Stack Software Engineer (Java)",
                 "Swiss Life Deutschland Operations GmbH, Hanover",
-                "Maintained two applications with over 13,000 users, backend development in Java, optimization of " +
-                "the microservice architecture, frontends with JSF and VueJs, mentored a work-study student and an " +
-                "external colleague.",
+                "Maintenance and further development of two applications with more than 13,000 users. Backend development in " +
+                "Java, optimization of the microservice architecture, and frontends with JSF and Vue.js. Mentoring of an external " +
+                "colleague.",
                 CvKind.Work,
                 Start: new DateOnly(2024, 9, 1), End: new DateOnly(2025, 3, 31)),
-            new("09/2021 – 08/2024",
-                "Dual Studies in Business Informatics (B.Sc. 2024)",
-                "Swiss Life Deutschland / Leibniz University of Applied Sciences, Hanover",
-                "Practical phases in application development (Java, microservices, VueJs); studies focused on " +
-                "software architecture, databases, and AI-assisted development processes. Degree: Bachelor of Science.",
-                CvKind.Education,
-                Start: new DateOnly(2021, 9, 1), End: new DateOnly(2024, 8, 31)),
-            new("08/2019 – 07/2020",
-                "IT Internship",
-                "Swiss Life Deutschland Operations GmbH, Hanover",
-                "IT administration of laptops and mobile devices, support and troubleshooting for technical issues.",
-                CvKind.Work,
-                Start: new DateOnly(2019, 8, 1), End: new DateOnly(2020, 7, 31)),
-            new("2021",
-                "University Entrance Qualification, Business & IT",
-                "Dr. Buhmann Schule & Akademie, Hanover",
-                "Focus areas: computer science, business, and project management.",
-                CvKind.Education),
         ],
         SectionCopy: new(
             AboutKicker: "Who I Am",
@@ -486,22 +429,22 @@ public sealed record Content(
             AboutHobbyTitle: "Beyond the Code",
             FocusKicker: "Focus Areas",
             FocusTitle: "Focus Areas",
-            FocusIntro: "Topics that shape my client work and my own projects.",
+            FocusIntro: "Topics from my client work and my own projects.",
             SkillsKicker: "Toolbox",
             SkillsTitle: "Technologies",
             ProjectsKicker: "Selected Work",
             ProjectsTitle: "Projects",
-            ProjectsIntro: "My open-source project OrderSphere, plus examples from work and university.",
-            ProjectsSecondaryTitle: "Work and University",
+            ProjectsIntro: "My open-source project OrderSphere and selected professional projects.",
+            ProjectsSecondaryTitle: "Professional Projects",
             TimelineKicker: "Milestones",
             TimelineTitle: "Career",
             ContactKicker: "Contact",
             ContactTitle: "Contact",
-            ContactIntro: "The best way to reach me is by email, whether you have a question or want to discuss a technical topic. I usually reply within 24 hours."),
+            ContactIntro: "For inquiries and technical discussions, email is the best way to reach me. I usually reply within 24 hours."),
         Chrome: new(
             NavAbout: "About",
-            NavFocus: "Focus",
-            NavSkills: "Skills",
+            NavFocus: "Focus Areas",
+            NavSkills: "Technologies",
             NavProjects: "Projects",
             NavCareer: "Career",
             NavContact: "Contact",
@@ -539,8 +482,8 @@ public sealed record Content(
             GitHubUpdatedYesterday: "updated yesterday",
             GitHubUpdatedDaysAgo: "updated {0} days ago",
             ProjectDetailBack: "Back to Projects",
-            ProjectDetailHighlights: "Highlights",
-            ProjectDetailTechStack: "Tech Stack",
+            ProjectDetailHighlights: "Key Features",
+            ProjectDetailTechStack: "Technologies",
             ProjectDetailMore: "Project details",
             CaseContext: "Context",
             CaseArchitecture: "Architecture",
