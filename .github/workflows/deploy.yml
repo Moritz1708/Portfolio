@@ -36,8 +36,14 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
-      - name: Publish
+      - name: Test API
+        run: dotnet test --project Portfolio.Api.Tests
+
+      - name: Publish site
         run: dotnet publish Portfolio/Portfolio.csproj -c Release -o publish
+
+      - name: Publish API
+        run: dotnet publish Portfolio.Api/Portfolio.Api.csproj -c Release -o publish-api
 
       - name: Write staticwebapp.config.json (CSP hashes)
         run: python3 build/write-swa-config.py Portfolio/staticwebapp.config.json publish/wwwroot
@@ -49,6 +55,7 @@ jobs:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           action: upload
           app_location: publish/wwwroot
+          api_location: publish-api
           output_location: ''
           skip_app_build: true
           skip_api_build: true

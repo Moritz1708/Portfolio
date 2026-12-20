@@ -4,7 +4,8 @@
 
 Persönliche Portfolio-Website von Moritz Waldau (IT-Consultant, Schwerpunkt .NET und
 Azure Cloud). Single-Page-Anwendung auf Basis von **Blazor WebAssembly**, komplett
-statisch ausgeliefert über Azure Static Web Apps — kein Backend, keine Datenbank.
+statisch ausgeliefert über Azure Static Web Apps. Nur das Kontaktformular nutzt eine
+kleine Azure Function; eine Datenbank gibt es nicht.
 
 **Live:** https://mw-software-solutions.de
 
@@ -22,6 +23,8 @@ statisch ausgeliefert über Azure Static Web Apps — kein Backend, keine Datenb
 - **Web-App-Manifest** — Name und Icon für den Startbildschirm; bewusst ohne Offline-Cache,
   damit neue Versionen sofort sichtbar sind
 - **SEO** — Open Graph, Twitter Cards, JSON-LD (`schema.org/Person`), `sitemap.xml`
+- **Kontaktformular mit Spamschutz** — ohne CAPTCHA-Dienst und ohne öffentliche
+  Empfängeradresse (siehe [Kontaktformular](#kontaktformular))
 - **Cookielos** — kein Tracking aktiv (siehe [Analytics](#analytics))
 
 ## Tech-Stack
@@ -32,6 +35,7 @@ statisch ausgeliefert über Azure Static Web Apps — kein Backend, keine Datenb
 | Styling | Eigenes CSS-Designsystem (Design-Tokens, `@layer`), Scoped CSS (`*.razor.css`) |
 | Scripts | Vanilla-JS als ES-Module (`wwwroot/js/`), Interop über `window.portfolio` |
 | Fonts | Barlow und Barlow Semi Condensed (OFL), selbst gehostet als WOFF2 |
+| API | Azure Functions (.NET 10, isolated), MailKit |
 | Hosting | Azure Static Web Apps (Bicep), Deployment per GitHub Actions |
 
 ## Lokal starten
@@ -75,6 +79,8 @@ Portfolio/
     ├── css/                    tokens · base · components · print
     ├── js/                     main (Einstieg, Interop-API) · theme · nav
     └── index.html, Fonts, Icons, Service Worker
+Portfolio.Api/                  Azure Function für das Kontaktformular
+Portfolio.Api.Tests/            Tests dazu (xUnit)
 .github/workflows/              Deployment
 ```
 
@@ -94,7 +100,7 @@ Fast alle Texte liegen zentral in **[`Portfolio/Data/SiteContent.cs`](Portfolio/
 Komponenten enthalten kein hartkodiertes Copy.
 
 - **Sprachunabhängige Fakten** stehen als Konstanten direkt in `SiteContent`
-  (`Name`, `Email`, `GitHubUrl`, `LinkedInUrl`, `PortraitPath`, `Impressum`).
+  (`Name`, `GitHubUrl`, `LinkedInUrl`, `PortraitPath`, `Impressum`).
 - **Übersetzbare Inhalte** liegen im Record `Content` — je einmal als
   `Content.German` und `Content.English`. Dort stehen Jobtitel, Tagline,
   Über-mich-Text, Stats, Schwerpunkte, Skill-Gruppen, Projekte (inkl. Case-Study-Texten
@@ -121,6 +127,50 @@ Ein Porträtfoto ergänzt man, indem man die Datei unter `Portfolio/wwwroot/img/
 ablegt und `SiteContent.PortraitPath` auf den Pfad relativ zu `wwwroot` setzt
 (z. B. `"img/portrait.jpg"`). Bleibt der Wert leer, zeigt die Seite einen
 Initialen-Avatar.
+
+## Kontaktformular
+
+Das Formular ([`ContactForm.razor`](Portfolio/Components/ContactForm.razor)) schickt die
+Nachricht an `POST /api/contact`. Die Function in [`Portfolio.Api`](Portfolio.Api) prüft
+sie und leitet sie per SMTP an das eigene Postfach weiter. Gespeichert wird nichts.
+
+Spamschutz, vollständig auf dem Server geprüft:
+
+- **Rechenaufgabe** — der Browser löst im Hintergrund eine signierte Aufgabe (Proof of
+  Work), die nur einmal und eine Stunde lang gilt
+- **Mindestzeit** — Absenden unter drei Sekunden wird abgelehnt
+- **Köderfeld** — ein unsichtbares Feld, das nur Bots ausfüllen
+- **Anfragelimit** — 3 Nachrichten pro Absender und 20 insgesamt je Stunde. Gezählt wird
+  im Arbeitsspeicher, also je Function-Instanz und bis zu deren Neustart
+- **Inhalt** — Längengrenzen, höchstens zwei Links, nur reiner Text; Empfänger und
+  Absender sind fest, die Besucheradresse steht nur in `Reply-To`
+
+### Einrichtung
+
+1. Beim Mailanbieter ein Postfach anlegen (eine reine Weiterleitung kann nicht senden).
+2. Im Azure-Portal unter Static Web App → **Environment variables** eintragen:
+
+   | Name | Wert |
+   |---|---|
+   | `CONTACT_SMTP_USER` | Adresse des Postfachs |
+   | `CONTACT_SMTP_PASSWORD` | Passwort des Postfachs |
+   | `CONTACT_TO` | optional: abweichender Empfänger |
+   | `CONTACT_SMTP_HOST`, `CONTACT_SMTP_PORT` | optional, Standard `smtp.ionos.de` und `587` |
+
+3. Einen zufälligen Signaturschlüssel setzen:
+
+   ```powershell
+   $b = New-Object byte[] 48; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); az staticwebapp appsettings set --name stapp-portfolio --resource-group rg-portfolio --setting-names "CONTACT_SIGNING_KEY=$([Convert]::ToBase64String($b))" --output none
+   ```
+
+Fehlt eine Einstellung, meldet das Formular, dass es nicht verfügbar ist, und verweist
+auf das Impressum.
+
+Tests: `dotnet test --project Portfolio.Api.Tests`. Für einen lokalen Durchlauf mit den
+[Azure Functions Core Tools](https://learn.microsoft.com/azure/azure-functions/functions-run-local)
+`local.settings.sample.json` nach `local.settings.json` kopieren (wird nicht eingecheckt).
+`dotnet run --project Portfolio` allein startet keine API; das Formular zeigt dann die
+Fehlermeldung.
 
 ## Deployment
 
@@ -177,7 +227,7 @@ DNS-Änderungen können bis zu 48 Stunden brauchen. Erst wenn
 [`deploy.yml`](.github/workflows/deploy.yml) läuft bei jedem Push auf `master` und
 bei Pull Requests:
 
-1. baut mit `dotnet publish -c Release`,
+1. testet die API und baut Seite und API mit `dotnet publish -c Release`,
 2. erzeugt mit [`build/write-swa-config.py`](build/write-swa-config.py) die
    `staticwebapp.config.json` im veröffentlichten `wwwroot`. Das Skript trägt die
    SHA-256-Hashes der Inline-Skripte aus `index.html` in die Content-Security-Policy
@@ -209,6 +259,6 @@ Die Seite setzt keine Cookies und bindet keine Analyse- oder Tracking-Dienste ei
 
 ## Kontakt
 
-- E-Mail: moritzwaldau99@gmail.com
+- [Kontaktformular](https://mw-software-solutions.de/#kontakt)
 - GitHub: [@Moritz1708](https://github.com/Moritz1708)
 - LinkedIn: [moritz-waldau](https://www.linkedin.com/in/moritz-waldau-0a5778238/)

@@ -392,3 +392,7 @@ graphify-out/
 Thumbs.db
 ehthumbs.db
 Desktop.ini
+
+# Azure Functions: local settings contain credentials
+local.settings.json
+publish-api/

@@ -1,3 +1,5 @@
 <Solution>
   <Project Path="Portfolio/Portfolio.csproj" />
+  <Project Path="Portfolio.Api/Portfolio.Api.csproj" />
+  <Project Path="Portfolio.Api.Tests/Portfolio.Api.Tests.csproj" />
 </Solution>

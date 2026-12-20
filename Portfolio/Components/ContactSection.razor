@@ -1,5 +1,4 @@
 @inherits LocalizedComponentBase
-@inject IJSRuntime JS
 
 <section id="kontakt" class="section contact on-blue">
     <div class="container">
@@ -8,39 +7,9 @@
         <div class="contact-body">
             <p class="contact-intro">@Copy.ContactIntro</p>
 
-            <p class="contact-mail">
-                <a class="link" href="mailto:@SiteContent.Email">@SiteContent.Email</a>
-            </p>
-
-            <div class="btn-row contact-actions">
-                <a class="btn btn-primary" href="mailto:@SiteContent.Email">@Chrome.EmailCta</a>
-                <button type="button" class="btn btn-secondary" @onclick="CopyEmail">
-                    <Icon Name="@(_copied ? "check" : "copy")" />
-                    @(_copied ? Chrome.CopiedToast : Chrome.CopyEmailLabel)
-                </button>
-            </div>
+            <ContactForm />
 
             <SocialLinks Class="contact-socials" />
         </div>
     </div>
 </section>
-
-@code {
-    private bool _copied;
-
-    private async Task CopyEmail()
-    {
-        try
-        {
-            await JS.InvokeVoidAsync("navigator.clipboard.writeText", SiteContent.Email);
-            _copied = true;
-            StateHasChanged();
-            await Task.Delay(2500);
-            _copied = false;
-        }
-        catch (JSException)
-        {
-            // Zwischenablage nicht verfügbar (z.B. kein HTTPS) — der mailto-Link bleibt die Alternative.
-        }
-    }
-}
