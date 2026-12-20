@@ -1,0 +1,242 @@
+@using System.Text.Json
+@using System.Text.RegularExpressions
+@inherits LocalizedComponentBase
+@inject HttpClient Http
+@inject IJSRuntime JS
+
+@* Kontaktformular. Der Spamschutz (Köderfeld, Rechenaufgabe, Anfragelimit) wird in Portfolio.Api geprüft. *@
+@if (_state == FormState.Sent)
+{
+    <div class="contact-success" role="status" tabindex="-1" @ref="_success">
+        <p class="success-title"><Icon Name="check" /> @Form.SuccessTitle</p>
+        <p>@Form.SuccessText</p>
+    </div>
+}
+else
+{
+    <form class="contact-form" novalidate @onsubmit="SubmitAsync" @onfocusin="Prepare">
+        <div class="field">
+            <label for="contact-name">@Form.NameLabel</label>
+            <input id="contact-name" type="text" autocomplete="name" maxlength="@MaxName" required
+                   aria-invalid="@Aria(NameInvalid)" aria-describedby="@(NameInvalid ? "contact-name-error" : null)"
+                   @bind="_name" @bind:event="oninput" @ref="_nameInput" />
+            @if (NameInvalid)
+            {
+                <p class="field-error" id="contact-name-error">@Form.NameError</p>
+            }
+        </div>
+
+        <div class="field">
+            <label for="contact-email">@Form.EmailLabel</label>
+            <input id="contact-email" type="email" autocomplete="email" maxlength="@MaxEmail" required
+                   aria-invalid="@Aria(EmailInvalid)" aria-describedby="@(EmailInvalid ? "contact-email-error" : null)"
+                   @bind="_email" @bind:event="oninput" @ref="_emailInput" />
+            @if (EmailInvalid)
+            {
+                <p class="field-error" id="contact-email-error">@Form.EmailError</p>
+            }
+        </div>
+
+        <div class="field field-wide">
+            <label for="contact-message">@Form.MessageLabel</label>
+            <textarea id="contact-message" rows="7" maxlength="@MaxMessage" required
+                      aria-invalid="@Aria(MessageInvalid)" aria-describedby="@(MessageInvalid ? "contact-message-error" : null)"
+                      @bind="_message" @bind:event="oninput" @ref="_messageInput"></textarea>
+            @if (MessageInvalid)
+            {
+                <p class="field-error" id="contact-message-error">@Form.MessageError</p>
+            }
+        </div>
+
+        @* Köderfeld: für Menschen und Screenreader unsichtbar, einfache Bots füllen es aus. *@
+        <div class="field-extra" aria-hidden="true">
+            <label for="contact-homepage">Homepage</label>
+            <input id="contact-homepage" type="text" name="homepage" tabindex="-1" autocomplete="off" @bind="_homepage" />
+        </div>
+
+        <p class="form-note field-wide">
+            @Form.PrivacyNote <a class="link" href="datenschutz">@Chrome.DatenschutzLabel</a>
+        </p>
+
+        <div class="form-submit field-wide">
+            <button type="submit" class="btn btn-primary" disabled="@(_state == FormState.Sending)">
+                @(_state == FormState.Sending ? Form.Sending : Form.Submit)
+            </button>
+        </div>
+
+        <div class="field-wide" role="alert">
+            @if (_error is { } error)
+            {
+                <p class="form-error">
+                    @ErrorText(error)
+                    @if (error != SendError.TooManyLinks)
+                    {
+                        <text>&#32;@Form.ErrorFallback <a class="link" href="impressum">@Chrome.ImpressumLabel</a>.</text>
+                    }
+                </p>
+            }
+        </div>
+    </form>
+}
+
+@code {
+    // Dieselben Grenzen prüft der Server (Portfolio.Api/Contact/ContactRequest.cs).
+    private const int MaxName = 100;
+    private const int MaxEmail = 254;
+    private const int MinMessage = 10;
+    private const int MaxMessage = 5000;
+
+    /// <summary>Der Server lehnt Aufgaben unter 3 Sekunden ab; die Reserve gleicht Rundung aus.</summary>
+    private static readonly TimeSpan MinChallengeAge = TimeSpan.FromSeconds(3.25);
+
+    /// <summary>Etwas kürzer als die Gültigkeit auf dem Server (1 Stunde).</summary>
+    private static readonly TimeSpan MaxChallengeAge = TimeSpan.FromMinutes(55);
+
+    private static readonly Regex EmailPattern = new(@"^[^\s@<>(),;:""\\]+@[^\s@<>(),;:""\\]+\.[^\s@<>(),;:""\\.]{2,}$");
+
+    private static ContactFormContent Form => SiteContent.Current.ContactForm;
+
+    private string? _name;
+    private string? _email;
+    private string? _message;
+    private string? _homepage;
+
+    private ElementReference _nameInput;
+    private ElementReference _emailInput;
+    private ElementReference _messageInput;
+    private ElementReference _success;
+
+    private FormState _state;
+    private SendError? _error;
+    private bool _validated;
+    private bool _focusSuccess;
+    private Task<PreparedChallenge?>? _preparation;
+
+    // Fehler erst nach dem ersten Absendeversuch zeigen, dann bei jeder Eingabe aktualisieren.
+    private bool NameInvalid => _validated && string.IsNullOrWhiteSpace(_name);
+    private bool EmailInvalid => _validated && !EmailPattern.IsMatch(_email?.Trim() ?? "");
+    private bool MessageInvalid => _validated && (_message?.Trim().Length ?? 0) < MinMessage;
+
+    private static string? Aria(bool invalid) => invalid ? "true" : null;
+
+    /// <summary>Holt und löst die Rechenaufgabe, sobald jemand das Formular benutzt — nicht schon beim Seitenaufruf.</summary>
+    private void Prepare()
+    {
+        if (_preparation is { IsCompleted: true } done && done.Result?.IsUsable != true)
+        {
+            _preparation = null;
+        }
+
+        _preparation ??= PrepareAsync();
+    }
+
+    private async Task<PreparedChallenge?> PrepareAsync()
+    {
+        try
+        {
+            var challenge = await Http.GetFromJsonAsync<Challenge>("api/contact/challenge");
+            var receivedAt = DateTimeOffset.UtcNow;
+            var number = await JS.InvokeAsync<int>(
+                "portfolio.solveChallenge", challenge!.Salt, challenge.Hash, challenge.MaxNumber);
+            return new PreparedChallenge(
+                new Solution(challenge.Salt, challenge.IssuedAt, challenge.Hash, challenge.Signature, number), receivedAt);
+        }
+        catch (Exception ex) when (ex is HttpRequestException or JsonException or JSException or OperationCanceledException)
+        {
+            return null;
+        }
+    }
+
+    private async Task SubmitAsync()
+    {
+        if (_state == FormState.Sending)
+        {
+            return;
+        }
+
+        _validated = true;
+        _error = null;
+        if (NameInvalid || EmailInvalid || MessageInvalid)
+        {
+            await (NameInvalid ? _nameInput : EmailInvalid ? _emailInput : _messageInput).FocusAsync();
+            return;
+        }
+
+        _state = FormState.Sending;
+        _error = await SendAsync();
+        _state = _error is null ? FormState.Sent : FormState.Editing;
+        _focusSuccess = _error is null;
+    }
+
+    private async Task<SendError?> SendAsync()
+    {
+        Prepare();
+        if (await _preparation! is not { } prepared)
+        {
+            return SendError.Unavailable;
+        }
+
+        // Wer sehr schnell ist (z.B. durch Autofill), wartet den Rest hier ab, statt abgelehnt zu werden.
+        if (MinChallengeAge - prepared.Age is { Ticks: > 0 } wait)
+        {
+            await Task.Delay(wait);
+        }
+
+        string? result;
+        try
+        {
+            using var response = await Http.PostAsJsonAsync(
+                "api/contact", new { name = _name, email = _email, message = _message, homepage = _homepage, challenge = prepared.Solution });
+            result = (await response.Content.ReadFromJsonAsync<Response>())?.Result;
+        }
+        catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)
+        {
+            result = null;
+        }
+
+        // Jede Aufgabe gilt nur einmal; für einen neuen Versuch gibt es eine frische.
+        _preparation = null;
+        return result switch
+        {
+            "sent" => null,
+            "too_many_links" => SendError.TooManyLinks,
+            "rate_limited" => SendError.RateLimited,
+            "rejected" or "invalid" => SendError.Rejected,
+            _ => SendError.Unavailable,
+        };
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_focusSuccess)
+        {
+            _focusSuccess = false;
+            await _success.FocusAsync();
+        }
+    }
+
+    private static string ErrorText(SendError error) => error switch
+    {
+        SendError.TooManyLinks => Form.ErrorLinks,
+        SendError.RateLimited => Form.ErrorRateLimited,
+        SendError.Rejected => Form.ErrorRejected,
+        _ => Form.ErrorUnavailable,
+    };
+
+    private enum FormState { Editing, Sending, Sent }
+
+    private enum SendError { Unavailable, Rejected, RateLimited, TooManyLinks }
+
+    private sealed record Challenge(string Salt, long IssuedAt, string Hash, int MaxNumber, string Signature);
+
+    private sealed record Solution(string Salt, long IssuedAt, string Hash, string Signature, int Number);
+
+    private sealed record Response(string? Result);
+
+    private sealed record PreparedChallenge(Solution Solution, DateTimeOffset ReceivedAt)
+    {
+        public TimeSpan Age => DateTimeOffset.UtcNow - ReceivedAt;
+
+        public bool IsUsable => Age < MaxChallengeAge;
+    }
+}

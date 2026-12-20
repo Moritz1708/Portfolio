@@ -16,7 +16,6 @@ public static class SiteContent
     /// <summary>Pfad relativ zu wwwroot (z.B. "img/portrait.jpg"); leer lassen, dann zeigt „Über mich" kein Bild.</summary>
     public const string PortraitPath = "";
 
-    public const string Email = "moritzwaldau99@gmail.com";
     public const string GitHubUrl = "https://github.com/Moritz1708";
     public const string LinkedInUrl = "https://www.linkedin.com/in/moritz-waldau-0a5778238/";
 
@@ -54,6 +53,9 @@ public static class SiteContent
         public const string FullName = Name;
         public const string Street = "Schwarmstedter Str. 2";
         public const string City = "29690 Essel";
+
+        /// <summary>Pflichtangabe nach § 5 DDG; steht nur in Impressum und Datenschutzerklärung.</summary>
+        public const string Email = "moritz.waldau@mw-software-solutions.de";
     }
 }
 
@@ -75,6 +77,7 @@ public sealed record Content(
     IReadOnlyList<Project> Projects,
     IReadOnlyList<CvEntry> Career,
     SectionCopyContent SectionCopy,
+    ContactFormContent ContactForm,
     ChromeCopyContent Chrome)
 {
     public static readonly Content German = new(
@@ -230,7 +233,24 @@ public sealed record Content(
             TimelineTitle: "Werdegang",
             ContactKicker: "Kontakt",
             ContactTitle: "Kontakt",
-            ContactIntro: "Für Anfragen und den fachlichen Austausch erreichen Sie mich am besten per E-Mail. Ich antworte in der Regel innerhalb von 24 Stunden."),
+            ContactIntro: "Für Anfragen und den fachlichen Austausch erreichen Sie mich am besten über dieses Formular. Ich antworte in der Regel innerhalb von 24 Stunden."),
+        ContactForm: new(
+            NameLabel: "Name",
+            EmailLabel: "E-Mail-Adresse",
+            MessageLabel: "Nachricht",
+            NameError: "Bitte geben Sie Ihren Namen ein.",
+            EmailError: "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+            MessageError: "Bitte schreiben Sie mindestens 10 Zeichen.",
+            PrivacyNote: "Ihre Angaben verwende ich nur, um Ihre Anfrage zu beantworten.",
+            Submit: "Nachricht senden",
+            Sending: "Wird gesendet…",
+            SuccessTitle: "Nachricht gesendet",
+            SuccessText: "Vielen Dank. Ich melde mich in der Regel innerhalb von 24 Stunden per E-Mail bei Ihnen.",
+            ErrorUnavailable: "Die Nachricht konnte gerade nicht gesendet werden. Bitte versuchen Sie es später noch einmal.",
+            ErrorRejected: "Die Nachricht wurde vom Spamschutz abgelehnt. Bitte senden Sie sie noch einmal ab.",
+            ErrorRateLimited: "Es wurden gerade zu viele Nachrichten gesendet. Bitte versuchen Sie es in einer Stunde noch einmal.",
+            ErrorLinks: "Bitte verwenden Sie höchstens zwei Links in der Nachricht und keinen im Namen.",
+            ErrorFallback: "Meine E-Mail-Adresse finden Sie im"),
         Chrome: new(
             NavAbout: "Über mich",
             NavFocus: "Schwerpunkte",
@@ -260,9 +280,6 @@ public sealed record Content(
             HeroCtaProjects: "Projekte ansehen",
             ScrollHint: "Scrollen",
             StatsLabel: "Kennzahlen",
-            EmailCta: "E-Mail schreiben",
-            CopyEmailLabel: "E-Mail-Adresse kopieren",
-            CopiedToast: "E-Mail-Adresse kopiert",
             ViewOnGitHub: "Auf GitHub ansehen",
             ViewProject: "Zum Projekt",
             CursorView: "Ansehen",
@@ -439,7 +456,24 @@ public sealed record Content(
             TimelineTitle: "Career",
             ContactKicker: "Contact",
             ContactTitle: "Contact",
-            ContactIntro: "For inquiries and technical discussions, email is the best way to reach me. I usually reply within 24 hours."),
+            ContactIntro: "For inquiries and technical discussions, this form is the best way to reach me. I usually reply within 24 hours."),
+        ContactForm: new(
+            NameLabel: "Name",
+            EmailLabel: "Email address",
+            MessageLabel: "Message",
+            NameError: "Please enter your name.",
+            EmailError: "Please enter a valid email address.",
+            MessageError: "Please write at least 10 characters.",
+            PrivacyNote: "I use your details only to answer your inquiry.",
+            Submit: "Send message",
+            Sending: "Sending…",
+            SuccessTitle: "Message sent",
+            SuccessText: "Thank you. I usually reply by email within 24 hours.",
+            ErrorUnavailable: "Your message could not be sent right now. Please try again later.",
+            ErrorRejected: "Your message was rejected by the spam filter. Please send it again.",
+            ErrorRateLimited: "Too many messages have been sent just now. Please try again in an hour.",
+            ErrorLinks: "Please use at most two links in the message and none in the name.",
+            ErrorFallback: "You can find my email address in the"),
         Chrome: new(
             NavAbout: "About",
             NavFocus: "Focus Areas",
@@ -469,9 +503,6 @@ public sealed record Content(
             HeroCtaProjects: "View Projects",
             ScrollHint: "Scroll",
             StatsLabel: "Key figures",
-            EmailCta: "Send an Email",
-            CopyEmailLabel: "Copy email address",
-            CopiedToast: "Email address copied",
             ViewOnGitHub: "View on GitHub",
             ViewProject: "View Project",
             CursorView: "View",
@@ -564,6 +595,25 @@ public sealed record SectionCopyContent(
     string ContactTitle,
     string ContactIntro);
 
+/// <summary>Beschriftungen und Meldungen des Kontaktformulars; auf ErrorFallback folgt der Link zum Impressum.</summary>
+public sealed record ContactFormContent(
+    string NameLabel,
+    string EmailLabel,
+    string MessageLabel,
+    string NameError,
+    string EmailError,
+    string MessageError,
+    string PrivacyNote,
+    string Submit,
+    string Sending,
+    string SuccessTitle,
+    string SuccessText,
+    string ErrorUnavailable,
+    string ErrorRejected,
+    string ErrorRateLimited,
+    string ErrorLinks,
+    string ErrorFallback);
+
 /// <summary>Nav-/Footer-/Rahmen-Texte, die außerhalb der Sektionen liegen.</summary>
 public sealed record ChromeCopyContent(
     string NavAbout,
@@ -594,9 +644,6 @@ public sealed record ChromeCopyContent(
     string HeroCtaProjects,
     string ScrollHint,
     string StatsLabel,
-    string EmailCta,
-    string CopyEmailLabel,
-    string CopiedToast,
     string ViewOnGitHub,
     string ViewProject,
     string CursorView,

@@ -1,0 +1,13 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "AzureWebJobsStorage": "",
+    "CONTACT_SMTP_HOST": "smtp.ionos.de",
+    "CONTACT_SMTP_PORT": "587",
+    "CONTACT_SMTP_USER": "",
+    "CONTACT_SMTP_PASSWORD": "",
+    "CONTACT_TO": "",
+    "CONTACT_SIGNING_KEY": ""
+  }
+}

@@ -3,6 +3,7 @@
 // erst danach (autostart="false" in index.html), damit die API garantiert existiert.
 import { initTheme, toggleTheme } from './theme.js';
 import { initNav, closeMenu } from './nav.js';
+import { solveChallenge } from './pow.js';
 
 initTheme();
 initNav();
@@ -33,6 +34,7 @@ window.portfolio = {
     setLanguage,
     getBrowserLanguage: () => navigator.language || 'de',
     scrollToFragment,
+    solveChallenge,
 };
 
 if (window.Blazor?.start && !window.__blazorStarted) {
