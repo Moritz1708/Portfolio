@@ -1,0 +1,137 @@
+@using System.Globalization
+@using System.Text
+@inherits LocalizedComponentBase
+
+@*
+    Der Weg einer Bestellung durch OrderSphere: Jeder Service ist eine Linie, die Zeit läuft nach
+    rechts (breit) oder nach unten (Vertical, für schmale Bildschirme). Beschriftet sind die echten
+    Queue-Namen aus dem Repository. Farben und Zeichnen beim Scrollen: ProjectsSection.razor.css.
+*@
+<svg class="trace @(Vertical ? "trace-down" : "trace-across")" viewBox="@ViewBox" role="img" aria-label="@Label">
+    @for (var lane = 0; lane < Services.Length; lane++)
+    {
+        var active = lane < ActiveLanes;
+        <g class="@(active ? "lane" : "lane idle")">
+            <path d="@Lane(lane)" />
+            @if (Vertical)
+            {
+                var (x, y) = At(-0.35, lane);
+                <g transform="@($"translate({F(x + 4.5)} {F(y)}) rotate(-90)")"><text>@Services[lane]</text></g>
+            }
+            else
+            {
+                <g><text x="0" y="@F(At(0, lane).Y + 6)">@Services[lane]</text></g>
+            }
+        </g>
+    }
+
+    <path class="call" d="@Route((0.9, Ordering), (0.9, Basket))" />
+    <path class="call" d="@Route((1.7, Ordering), (1.7, Catalog))" />
+    <path class="call" d="@Route((9.7, Ordering), (9.7, Catalog))" />
+
+    <path class="message first" pathLength="1"
+          d="@Route((0.3, Ordering), (4.4, Ordering), (4.4, Payment), (7.3, Payment), (7.3, Ordering), (11.1, Ordering), (11.1, Webhooks), (17, Webhooks))" />
+    <path class="message then" pathLength="1" d="@Route((11, Ordering), (11.8, Ordering), (11.8, Notification), (14.5, Notification))" />
+    <path class="message then" pathLength="1"
+          d="@Route((11, Ordering), (12.5, Ordering), (12.5, Invoicing), (15.1, Invoicing), (15.1, Notification), (17, Notification))" />
+
+    @foreach (var (time, lane) in Calls)
+    {
+        <circle class="stop-call" cx="@F(At(time, lane).X)" cy="@F(At(time, lane).Y)" r="5" />
+    }
+    @foreach (var (time, lane) in Stops)
+    {
+        <circle class="stop" cx="@F(At(time, lane).X)" cy="@F(At(time, lane).Y)" r="7.5" />
+    }
+
+    @if (Vertical)
+    {
+        @for (var i = 0; i < Phases.Length; i++)
+        {
+            <g class="phase"><text x="0" y="@F(At(Phases[i], 0).Y + 5)">@(i + 1)</text></g>
+        }
+    }
+    else
+    {
+        @foreach (var (time, lane, queue) in Queues)
+        {
+            <g class="queue"><text x="@F(At(time, lane).X)" y="@F(At(time, lane).Y - 12)">@queue</text></g>
+        }
+    }
+</svg>
+
+@code {
+    [Parameter] public bool Vertical { get; set; }
+
+    private const int Basket = 0, Catalog = 1, Ordering = 2, Payment = 3, Invoicing = 4, Notification = 5, Webhooks = 6;
+    private const int ActiveLanes = 7;
+    private const double Duration = 17.2;
+
+    private static readonly string[] Services =
+        ["Basket", "Catalog", "Ordering", "Payment", "Invoicing", "Notification", "Webhooks", "Advisory", "Partners", "UserProfile"];
+
+    /// <summary>Beginn der vier Schritte; die Spalten der Schrittliste (.trace-steps) haben dieselben Verhältnisse.</summary>
+    private static readonly double[] Phases = [0.3, 4.4, 7.6, 11.1];
+
+    private static readonly (double Time, int Lane)[] Calls = [(0.9, Basket), (1.7, Catalog), (9.7, Catalog)];
+
+    private static readonly (double Time, int Lane)[] Stops =
+    [
+        (0.3, Ordering), (3.6, Ordering), (6.7, Payment), (10.4, Ordering),
+        (14.5, Notification), (15.1, Invoicing), (17, Notification), (17, Webhooks),
+    ];
+
+    private static readonly (double Time, int Lane, string Queue)[] Queues =
+    [
+        (2.15, Ordering, "orders"),
+        (4.65, Payment, "payment-requests"),
+        (7.55, Ordering, "payment-results"),
+        (12.05, Notification, "notification-orders"),
+        (12.75, Invoicing, "invoice-generation"),
+        (15.35, Notification, "invoice-ready"),
+        (11.35, Webhooks, "webhook-events"),
+    ];
+
+    private string ViewBox => Vertical ? "0 0 340 780" : "0 0 1300 540";
+
+    private (double X, double Y) At(double time, double lane) => Vertical
+        ? (38 + lane * 32, 118 + time * 38)
+        : (144 + time * 67, 34 + lane * 52);
+
+    private string Label => SiteContent.IsEnglish
+        ? "Ten services as parallel lines. The order runs through Ordering, Basket, Catalog, Payment, Invoicing, Notification and Webhooks. Advisory, Partners and UserProfile are not involved."
+        : "Zehn Services als parallele Linien. Die Bestellung läuft über Ordering, Basket, Catalog, Payment, Invoicing, Notification und Webhooks. Advisory, Partners und UserProfile sind nicht beteiligt.";
+
+    /// <summary>Quer laufen die Linien über den Rand der Zeichnung hinaus weiter: Die Services enden nicht mit der Bestellung.</summary>
+    private string Lane(int lane)
+    {
+        var (x1, y1) = At(0, lane);
+        var (x2, y2) = At(Vertical ? Duration : Duration * 3, lane);
+        return $"M{F(x1)} {F(y1)}L{F(x2)} {F(y2)}";
+    }
+
+    /// <summary>Rechtwinkliger Weg durch die Haltepunkte mit abgerundeten Ecken.</summary>
+    private string Route(params (double Time, int Lane)[] stops)
+    {
+        const double radius = 11;
+        var points = stops.Select(stop => At(stop.Time, stop.Lane)).ToArray();
+        var path = new StringBuilder($"M{F(points[0].X)} {F(points[0].Y)}");
+        for (var i = 1; i < points.Length - 1; i++)
+        {
+            var before = Toward(points[i], points[i - 1], radius);
+            var after = Toward(points[i], points[i + 1], radius);
+            path.Append($"L{F(before.X)} {F(before.Y)}Q{F(points[i].X)} {F(points[i].Y)} {F(after.X)} {F(after.Y)}");
+        }
+
+        return path.Append($"L{F(points[^1].X)} {F(points[^1].Y)}").ToString();
+    }
+
+    private static (double X, double Y) Toward((double X, double Y) from, (double X, double Y) to, double distance)
+    {
+        var length = Math.Abs(to.X - from.X) + Math.Abs(to.Y - from.Y);
+        var share = Math.Min(0.5, distance / length);
+        return (from.X + (to.X - from.X) * share, from.Y + (to.Y - from.Y) * share);
+    }
+
+    private static string F(double value) => value.ToString("0.#", CultureInfo.InvariantCulture);
+}

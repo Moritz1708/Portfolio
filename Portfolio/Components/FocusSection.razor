@@ -1,23 +1,15 @@
 @inherits LocalizedComponentBase
 
-<section id="schwerpunkte" class="section tint focus">
-    <div class="container">
-        <SectionHeader Title="@Copy.FocusTitle" Intro="@Copy.FocusIntro" />
+<section id="schwerpunkte" class="band" aria-labelledby="focus-title">
+    <h2 id="focus-title" class="headline two-tone"><TwoTone Text="@Headlines.Focus" /></h2>
 
-        <div class="section-wide focus-list">
-            @foreach (var area in C.Focus)
-            {
-                <article class="focus-item">
-                    <h3>@area.Title</h3>
-                    <p>@area.Text</p>
-                    <ul class="tag-list" role="list">
-                        @foreach (var tag in area.Tags)
-                        {
-                            <li><TechChip Name="@tag" /></li>
-                        }
-                    </ul>
-                </article>
-            }
-        </div>
+    <div class="topics">
+        @foreach (var topic in C.Focus)
+        {
+            <article>
+                <h3>@topic.Title</h3>
+                <p>@topic.Text</p>
+            </article>
+        }
     </div>
 </section>

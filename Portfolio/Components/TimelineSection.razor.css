@@ -1,77 +1,109 @@
-.cv-list {
-    display: grid;
-    gap: 2.25rem;
+.career {
+    padding-top: 0;
 }
 
-.cv-entry {
-    display: grid;
-    gap: 0.6rem;
-}
-
-.cv-entry h3 {
-    font-size: var(--fs-lg);
-}
-
-.cv-org,
-.cv-period {
-    color: var(--text-muted);
-}
-
-.cv-period {
-    order: -1;
-    font-variant-numeric: tabular-nums;
-}
-
-.cv-track {
+/* Die Achse beginnt im ersten Gelenk, also eine halbe Gliedbreite eingerückt. */
+.ruler {
+    --slat: clamp(4.5rem, 9.5vw, 9.5rem);
     width: 100%;
-    height: 1.25rem;
-    margin-bottom: 0.75rem;
-    background: var(--bg);
+    max-width: none;
+    height: var(--slat);
+    margin-block: clamp(2rem, 4vw, 3.75rem) clamp(2.25rem, 4.5vw, 4rem);
+    overflow: visible;
 }
 
-.cv-track line {
-    stroke: var(--tint);
-    stroke-width: 2;
+.axis {
+    transform: translateX(calc(var(--slat) / 2));
+}
+
+.slat svg {
+    overflow: visible;
+    max-width: none;
+}
+
+.slat line {
+    stroke: var(--rule);
+    stroke-width: var(--slat);
+    stroke-linecap: round;
+    filter: drop-shadow(0 0.5rem 0.6rem rgb(42 10 14 / 0.3));
+}
+
+.slat path {
+    fill: none;
+    stroke: #fff;
     vector-effect: non-scaling-stroke;
 }
 
-.cv-track rect {
-    fill: var(--accent);
+.slat .tenths {
+    stroke-width: 1px;
+    stroke-opacity: 0.8;
 }
 
-.cv-desc {
-    max-width: var(--measure);
+.slat .months {
+    stroke-width: 1.75px;
 }
 
-.cv-years p {
-    display: flex;
-    margin-top: 1.25rem;
-    color: var(--text-muted);
-    font-size: var(--fs-xs);
-    font-variant-numeric: tabular-nums;
+.slat text {
+    fill: #fff;
+    font-weight: 600;
+    font-stretch: 90%;
 }
 
-.cv-years span {
-    flex: 1;
+.year text {
+    font-size: calc(var(--slat) * 0.2);
+    text-anchor: middle;
 }
 
-@media (min-width: 900px) {
-    .cv-entry,
-    .cv-years {
-        grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) 9rem;
-        gap: 2rem;
+.employer {
+    font-size: calc(var(--slat) * 0.2);
+}
+
+.stations {
+    display: grid;
+    gap: 3rem;
+}
+
+.period {
+    color: var(--muted);
+}
+
+.stations h3 {
+    margin-block: 0.35rem 0.3rem;
+}
+
+.organization {
+    font-weight: 600;
+}
+
+.organization + p {
+    max-width: 38rem;
+    margin-top: 0.9rem;
+}
+
+@media (max-width: 759px) {
+    .slat .tenths {
+        display: none;
     }
 
-    .cv-years {
-        display: grid;
+    .year text,
+    .employer {
+        font-size: 1rem;
+    }
+}
+
+@media (min-width: 760px) {
+    .stations {
+        grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+        gap: clamp(2rem, 4vw, 4rem);
     }
 
-    .cv-years p {
-        grid-column: 2;
+    /* 5/12: Die zweite Station steht genau unter ihrem Glied. */
+    .stations.pair {
+        grid-template-columns: 41.6667% minmax(0, 1fr);
+        column-gap: 0;
     }
 
-    .cv-period {
-        order: 0;
-        line-height: 1.25rem;
+    .stations.pair li:first-child {
+        padding-right: clamp(2rem, 4vw, 4rem);
     }
 }

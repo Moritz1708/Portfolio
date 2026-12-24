@@ -1,17 +1,14 @@
 @inherits LocalizedComponentBase
 
-@*
-    Schlichte Kopfzeile: Name links, Abschnitte rechts. Auf schmalen Bildschirmen klappt
-    ein Menü unter der Leiste auf; Auf/Zu übernimmt js/nav.js (delegierte Listener).
-*@
-<header class="site-header on-blue">
-    <nav class="container nav-bar" aria-label="@Chrome.NavLabel">
+@* Kopfzeile. Auf schmalen Bildschirmen füllt das Menü den ganzen Schirm; Auf/Zu übernimmt js/nav.js. *@
+<header class="site-header">
+    <nav class="nav-bar" aria-label="@Chrome.NavLabel">
         <a class="brand" href=".">@SiteContent.Name</a>
 
         <ul class="nav-links" role="list">
             @foreach (var (href, label) in Links)
             {
-                <li><a href="@href">@label</a></li>
+                <li><NavLink href="@href" Match="NavLinkMatch.All">@label</NavLink></li>
             }
         </ul>
 
@@ -20,14 +17,13 @@
             <ThemeToggle />
             <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-controls="mobile-menu"
                     aria-expanded="false" aria-label="@Chrome.MenuOpen">
-                <Icon Name="menu" Class="icon-open" />
-                <Icon Name="x" Class="icon-close" />
+                <span class="menu-lines" aria-hidden="true"></span>
             </button>
         </div>
     </nav>
 
     <nav id="mobile-menu" class="mobile-menu" aria-label="@Chrome.NavLabel">
-        <ul class="container" role="list">
+        <ul role="list">
             @foreach (var (href, label) in Links)
             {
                 <li><a href="@href">@label</a></li>
@@ -40,10 +36,9 @@
     private static IEnumerable<(string Href, string Label)> Links =>
     [
         ("#ueber-mich", Chrome.NavAbout),
-        ("#schwerpunkte", Chrome.NavFocus),
         ("#projekte", Chrome.NavProjects),
-        ("#werdegang", Chrome.NavCareer),
-        ("#skills", Chrome.NavSkills),
+        ("wissen", Chrome.NavLibrary),
+        ("#schwerpunkte", Chrome.NavTech),
         ("#kontakt", Chrome.NavContact),
     ];
 }

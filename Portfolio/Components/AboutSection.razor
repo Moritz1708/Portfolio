@@ -1,27 +1,16 @@
 @inherits LocalizedComponentBase
 
-<section id="ueber-mich" class="section about">
-    <div class="container section-grid">
-        <div>
-            <SectionHeader Title="@Copy.AboutTitle" />
-            @if (HasPortrait)
-            {
-                <img class="about-portrait" src="@SiteContent.PortraitPath" alt="Porträt von @SiteContent.Name"
-                     width="320" height="400" />
-            }
-        </div>
+<section id="ueber-mich" class="band about" aria-labelledby="about-title">
+    <h2 id="about-title" class="visually-hidden">@Headlines.About</h2>
 
-        <div class="section-body about-text">
-            <p>@C.AboutText</p>
+    <p class="statement two-tone"><TwoTone Text="@C.AboutText" /></p>
 
-            <h3>@Copy.AboutAiTitle</h3>
-            <p>@C.AiText</p>
-
-            <p class="about-hobby">@C.HobbyText</p>
-        </div>
+    <div class="about-more">
+        @if (SiteContent.IsProvided(SiteContent.PortraitPath))
+        {
+            <img class="portrait" src="@SiteContent.PortraitPath" alt="@SiteContent.Name" loading="lazy" />
+        }
+        <p>@C.AiText</p>
+        <p>@C.HobbyText</p>
     </div>
 </section>
-
-@code {
-    private static bool HasPortrait => SiteContent.IsProvided(SiteContent.PortraitPath);
-}

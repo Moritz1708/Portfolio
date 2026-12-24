@@ -1,21 +1,39 @@
-.about-text {
-    max-width: var(--measure);
+.about-more {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: clamp(2.5rem, 6vw, 6rem);
 }
 
-.about-text h3 {
-    margin-top: 1.75rem;
-    margin-bottom: 0.4rem;
+.about-more p {
+    max-width: 30rem;
 }
 
-.about-hobby {
-    margin-top: 1.25rem;
-}
-
-.about-portrait {
+.portrait {
     width: 100%;
-    max-width: 18rem;
-    height: auto;
-    margin-top: 1.5rem;
+    max-width: 24rem;
     aspect-ratio: 4 / 5;
     object-fit: cover;
+}
+
+/* Rechts eingerückt: Der große Absatz läuft links los, die Nachsätze sitzen darunter versetzt. */
+@media (min-width: 760px) {
+    .about-more {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: clamp(1.5rem, 3vw, 3rem);
+        align-items: end;
+    }
+
+    .about-more p {
+        grid-column: 5 / span 4;
+        align-self: start;
+    }
+
+    .about-more p + p {
+        grid-column: 9 / span 4;
+    }
+
+    .portrait {
+        grid-column: 1 / span 4;
+        grid-row: 1;
+    }
 }

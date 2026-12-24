@@ -1,73 +1,58 @@
 @inherits LocalizedComponentBase
 
-<section id="projekte" class="section projects">
-    <div class="container">
-        <SectionHeader Title="@Copy.ProjectsTitle" Intro="@Copy.ProjectsIntro" />
+<section id="projekte" aria-labelledby="projects-title">
+    <h2 id="projects-title" class="visually-hidden">@Headlines.Projects</h2>
 
-        <div class="section-wide">
-            @foreach (var project in C.FeaturedProjects)
+    @foreach (var project in C.FeaturedProjects)
+    {
+        <article class="band night own">
+            <h3 class="headline two-tone"><strong>@(TextBreaks.CamelCase(project.Title)).</strong> @project.Claim</h3>
+            <p class="lead">@project.Description</p>
+
+            @if (project.Slug == "ordersphere")
             {
-                <article class="feature">
-                    <div>
-                        <h3 class="feature-title">
-                            <a href="@("projekte/" + project.Slug)">@TextBreaks.CamelCase(project.Title)</a>
-                        </h3>
-                        <p class="feature-kicker">@project.Kicker</p>
-                        <p class="feature-text">@project.Description</p>
-
-                        <ul class="feature-list">
-                            @foreach (var highlight in project.Highlights)
-                            {
-                                <li>@highlight</li>
-                            }
-                        </ul>
-
-                        <ul class="tag-list" role="list">
-                            @foreach (var tech in project.Technologies)
-                            {
-                                <li><TechChip Name="@tech" /></li>
-                            }
-                        </ul>
-
-                        <p class="feature-links">
-                            <a class="link link-arrow" href="@("projekte/" + project.Slug)">
-                                @Chrome.ProjectDetailMore <Icon Name="arrow-right" />
-                            </a>
-                            <a class="link link-arrow" href="@project.RepoUrl" target="_blank" rel="noopener">
-                                @Chrome.ViewOnGitHub <Icon Name="arrow-up-right" />
-                            </a>
-                        </p>
-                    </div>
-
-                    <figure class="diagram-figure boxed feature-diagram">
-                        <ProjectDiagram Graphic="@project.Graphic" />
-                    </figure>
-                </article>
+                <figure class="trace-figure">
+                    <figcaption>
+                        <h4>@project.TraceTitle</h4>
+                        <p>@project.TraceLegend</p>
+                    </figcaption>
+                    <OrderTrace />
+                    <OrderTrace Vertical="true" />
+                    <ol class="trace-steps">
+                        @foreach (var step in project.TraceSteps)
+                        {
+                            <li><strong>@step.Title</strong> @step.Text</li>
+                        }
+                    </ol>
+                </figure>
             }
 
-            <h3 class="projects-subtitle">@Copy.ProjectsSecondaryTitle</h3>
+            <p class="btn-row">
+                <a class="btn" href="@($"projekte/{project.Slug}")">@Chrome.ProjectDetailMore</a>
+                <a class="btn btn-quiet" href="@project.RepoUrl" target="_blank" rel="noopener">@Chrome.ViewOnGitHub <Icon Name="arrow-up-right" /></a>
+            </p>
+        </article>
+    }
 
-            <div class="project-list">
-                @foreach (var project in C.Projects)
-                {
-                    <article class="project-item">
-                        <h4>@project.Title</h4>
-                        <p>@project.Description</p>
-                        <ul class="tag-list" role="list">
-                            @foreach (var tech in project.Technologies)
-                            {
-                                <li><TechChip Name="@tech" /></li>
-                            }
-                        </ul>
-                        @if (project.Link is not null)
-                        {
-                            <a class="link link-arrow project-link" href="@project.Link" target="_blank" rel="noopener">
-                                @Chrome.ViewProject <Icon Name="arrow-up-right" />
-                            </a>
-                        }
-                    </article>
-                }
-            </div>
+    <article class="band migration">
+        <p class="versions" aria-hidden="true">
+            <span class="version old"><small>@C.Modernization.From</small>4.8</span>
+            <span class="version new"><small>@C.Modernization.To</small>10</span>
+        </p>
+        <div class="client-text">
+            <h3 class="statement two-tone"><TwoTone Text="@C.Modernization.Statement" /></h3>
+            <p>@C.Modernization.Text</p>
         </div>
-    </div>
+    </article>
+
+    <article class="band stage portals">
+        <figure>
+            <dot-field value="@C.Portals.Number" dots="13000" role="img" aria-label="@C.Portals.Number"></dot-field>
+            <figcaption>@C.Portals.Caption</figcaption>
+        </figure>
+        <div class="client-text">
+            <h3 class="statement two-tone"><TwoTone Text="@C.Portals.Statement" /></h3>
+            <p>@C.Portals.Text</p>
+        </div>
+    </article>
 </section>

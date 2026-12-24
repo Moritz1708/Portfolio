@@ -1,73 +1,56 @@
 /* ==========================================================================
-   Gemeinsame Bausteine: Sektionen, Buttons, Links, Tags, Umschalter, Textseiten.
-   Komponentenspezifisches liegt im jeweiligen *.razor.css.
+   Gemeinsame Bausteine: Flächen, zweifarbige Überschriften, Links, Buttons, Umschalter,
+   Textseiten. Komponentenspezifisches liegt im jeweiligen *.razor.css.
    ========================================================================== */
 @layer components {
 
-    /* ---------- Sektionen ---------- */
-    .section {
-        padding-block: var(--section-space);
-    }
-
-    .section.tint {
-        background: var(--tint);
-    }
-
-    /* Blaue Fläche (Kopfzeile, Seitenköpfe, Kontakt, Fußzeile). Setzt die Farb-Tokens für alles
-       darin um, damit Buttons, Links, Icons, Fokusrahmen und Diagramme ohne Sonderregeln passen. */
-    .on-blue {
-        --bg: var(--blue);
-        --surface: transparent;
-        --surface-2: rgb(255 255 255 / 0.14);
-        --border: rgb(255 255 255 / 0.28);
-        --border-strong: #ffffff;
-        --text: #ffffff;
-        --text-muted: #c6d9ec;
-        --heading: #ffffff;
-        --accent: #ffffff;
-        --accent-hover: #d8e6f3;
-        --accent-soft: rgb(255 255 255 / 0.3);
-        --accent-contrast: var(--on-blue-ink);
+    /* ---------- Flächen ---------- */
+    .band {
+        padding: var(--space) var(--pad);
+        scroll-margin-top: calc(var(--nav-h) * -1); /* Sprungziele beginnen unter der Kopfzeile, Platz ist im Innenabstand */
         background: var(--bg);
-        color: var(--text);
+        color: var(--ink);
     }
 
-    /* Überschrift links, Inhalt rechts (ab Tablet-Breite) */
-    .section-grid {
-        display: grid;
-        gap: 1.75rem;
+    .band.stage {
+        background: var(--stage);
     }
 
-    @media (min-width: 900px) {
-        .section-grid {
-            grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-            gap: 2.5rem;
-        }
+    /* Dunkle Fläche in beiden Themes. Setzt die Farb-Tokens für alles darin um. */
+    .night {
+        --bg: var(--night);
+        --stage: #1a1a1d;
+        --ink: #f4f4f5;
+        --muted: #a2a2a8;
+        --line: #35353a;
+        color-scheme: dark;
+        background: var(--night);
+        color: var(--ink);
     }
 
-    .section-head h2 {
-        font-size: var(--fs-h2);
-        hyphens: auto;
+    /* ---------- Zweifarbiger Text ----------
+       „Wissen. Präsentationen und Dokumente …": Das Hervorgehobene in Tinte, der Rest in Grau. */
+    .two-tone {
+        color: var(--muted);
     }
 
-    .section-head p {
-        margin-top: 0.6rem;
-        max-width: var(--measure);
-        color: var(--text-muted);
+    .two-tone strong {
+        color: var(--ink);
+        font-weight: inherit;
     }
 
-    /* Kopf über dem Inhalt statt daneben */
-    .section-head + .section-wide {
-        margin-top: 2.25rem;
+    .headline {
+        max-width: 19em;
     }
 
-    .section-wide,
-    .section-body {
-        min-width: 0;
-    }
-
-    .page-top {
-        padding-top: calc(var(--nav-h) + clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem));
+    .statement {
+        max-width: 26em;
+        font-size: var(--fs-statement);
+        font-weight: 600;
+        font-stretch: 92%;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        text-wrap: pretty;
     }
 
     /* ---------- Icons ---------- */
@@ -84,113 +67,65 @@
         vertical-align: -0.15em;
     }
 
-    .icon[data-filled] {
-        fill: currentColor;
-        stroke: none;
+    /* ---------- Links und Buttons ---------- */
+    .link {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+        text-underline-offset: 0.22em;
+        transition: text-decoration-color 0.15s ease;
     }
 
-    /* ---------- Buttons ---------- */
+    .link:hover {
+        text-decoration-color: currentColor;
+    }
+
     .btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 0.5rem;
         min-height: 2.75rem;
-        padding: 0.7rem 1.25rem;
-        border: 1.5px solid transparent;
+        padding: 0.65rem 1.4rem;
+        border-radius: 99px;
+        background: var(--ink);
+        color: var(--bg);
         font-size: var(--fs-base);
         font-weight: 600;
         line-height: 1.2;
         text-decoration: none;
-        white-space: nowrap;
-        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        transition: opacity 0.15s ease;
     }
 
-    .btn-primary {
-        background: var(--accent);
-        color: var(--accent-contrast);
+    .btn:hover {
+        opacity: 0.84;
     }
 
-    .btn-primary:hover {
-        background: var(--accent-hover);
-    }
-
-    .btn-secondary {
-        background: var(--surface);
-        border-color: var(--border-strong);
-        color: var(--accent);
-    }
-
-    .btn-secondary:hover {
-        background: var(--surface-2);
+    .btn-quiet {
+        background: none;
+        box-shadow: inset 0 0 0 1.5px var(--ink);
+        color: var(--ink);
     }
 
     .btn-row {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.75rem;
-    }
-
-    /* ---------- Textlinks ---------- */
-    .link {
-        color: var(--accent);
-        font-weight: 600;
-        text-decoration: underline;
-        text-decoration-thickness: 1px;
-        text-underline-offset: 0.2em;
-        text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
-        transition: text-decoration-color 0.15s ease, color 0.15s ease;
-    }
-
-    .link:hover {
-        color: var(--accent-hover);
-        text-decoration-color: currentColor;
-    }
-
-    .link-arrow {
-        display: inline-flex;
         align-items: center;
-        gap: 0.35rem;
-        text-decoration: none;
+        gap: 0.75rem 1.5rem;
     }
 
-    .link-arrow:hover {
-        text-decoration: underline;
-        text-underline-offset: 0.2em;
-    }
-
-    /* ---------- Tags (Technologien) ---------- */
-    .tag-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0 0.25rem;
-        padding: 0;
-        list-style: none;
-        color: var(--text-muted);
-        font-size: var(--fs-sm);
-    }
-
-    .tag-list li:not(:last-child)::after {
-        content: ",";
-    }
-
-    .tag {
-        white-space: nowrap;
-    }
-
-    /* ---------- Kleine Icon-Buttons (Theme, Menü, Social) ---------- */
+    /* ---------- Umschalter in der Kopfzeile ---------- */
     .icon-btn {
         display: inline-grid;
         place-items: center;
-        width: 2.5rem;
-        height: 2.5rem;
-        color: var(--text-muted);
-        transition: color 0.15s ease, background-color 0.15s ease;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 99px;
     }
 
-    .icon-btn:hover {
-        color: var(--heading);
-        background: var(--surface-2);
+    .icon-btn:hover,
+    .lang-switch:hover {
+        background: color-mix(in srgb, var(--ink) 8%, transparent);
     }
 
     .icon-btn .icon {
@@ -208,92 +143,44 @@
         display: inline-block;
     }
 
-    /* Sprachumschalter DE | EN */
     .lang-switch {
         display: inline-flex;
         align-items: center;
-        gap: 0.35rem;
-        height: 2.5rem;
-        padding-inline: 0.5rem;
+        gap: 0.45rem;
+        height: 2.75rem;
+        padding-inline: 0.75rem;
+        border-radius: 99px;
+        color: var(--muted);
         font-size: var(--fs-xs);
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        color: var(--text-muted);
-    }
-
-    .lang-switch:hover {
-        background: var(--surface-2);
-    }
-
-    .lang-switch .lang-sep {
-        color: var(--border-strong);
+        font-weight: 500;
     }
 
     .lang-switch[data-lang="de"] .lang-opt[lang="de"],
     .lang-switch[data-lang="en"] .lang-opt[lang="en"] {
-        color: var(--heading);
+        color: var(--ink);
+        font-weight: 600;
     }
 
-    .social-links {
-        display: flex;
-        gap: 0.25rem;
-        margin-left: -0.5rem;
+    /* ---------- Kopf der Unterseiten ---------- */
+    .page-head {
+        padding: calc(var(--nav-h) + var(--space) * 0.55) var(--pad) calc(var(--space) * 0.5);
+        background: var(--stage);
     }
 
-    /* ---------- Architektur-Diagramme ---------- */
-    .diagram-figure {
-        margin: 0;
-    }
-
-    .diagram-figure.boxed {
-        padding: clamp(1rem, 0.5rem + 2vw, 1.75rem);
-        background: var(--tint);
-    }
-
-    .diagram-figure figcaption {
-        margin-top: 0.9rem;
-        color: var(--text-muted);
-        font-size: var(--fs-xs);
-    }
-
-    .diagram {
-        width: 100%;
-        height: auto;
-        font-family: var(--font-sans);
-    }
-
-    .diagram text {
-        fill: var(--accent);
-        font-size: 19px;
-        font-weight: 500;
-        text-anchor: middle;
-    }
-
-    .diagram rect,
-    .diagram ellipse,
-    .diagram path {
-        fill: none;
-        stroke: var(--accent);
-        stroke-width: 1.5;
-    }
-
-    .diagram .solid rect {
-        fill: var(--accent);
-    }
-
-    .diagram .solid text {
-        fill: var(--accent-contrast);
+    .page-head h1 {
+        font-size: min(var(--fs-h2), 9.6vw); /* „Datenschutzerklärung" passt so auch auf 320 px */
     }
 
     /* ---------- Textseiten (Impressum, Datenschutz) ---------- */
     .prose {
-        max-width: var(--measure);
+        max-width: 42rem;
     }
 
     .prose h2 {
-        margin-top: 2.25rem;
-        margin-bottom: 0.5rem;
+        margin-top: 3rem;
+        margin-bottom: 0.6rem;
         font-size: var(--fs-h3);
+        letter-spacing: -0.022em;
     }
 
     .prose h2:first-child {
@@ -301,22 +188,15 @@
     }
 
     .prose p + p {
-        margin-top: 0.75rem;
+        margin-top: 0.9rem;
     }
 
     .prose a {
-        color: var(--accent);
-        text-decoration: underline;
         text-underline-offset: 0.2em;
     }
 
-    /* ---------- Blauer Kopf der Unterseiten ---------- */
-    .page-head {
-        padding-bottom: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
-    }
-
-    .page-head h1 {
-        font-size: clamp(2.125rem, 1.6rem + 2.2vw, 3.25rem);
-        hyphens: auto;
+    .prose .note {
+        margin-top: 2.5rem;
+        color: var(--muted);
     }
 }

@@ -1,0 +1,16 @@
+@inherits LocalizedComponentBase
+
+@* Auszug aus dem Bereich „Wissen": die neuesten Dokumente. Ohne Dateien in wwwroot/downloads entfällt die Sektion. *@
+@if (Library.Documents.Count > 0)
+{
+    <section id="wissen" class="band" aria-labelledby="library-title">
+        <h2 id="library-title" class="headline two-tone"><TwoTone Text="@Headlines.Library" /></h2>
+
+        <DocumentShelf Documents="@Library.Documents.Take(3).ToList()" />
+
+        @if (Library.Documents.Count > 3)
+        {
+            <p class="library-all"><a class="btn btn-quiet" href="wissen">@C.Library.ShowAll</a></p>
+        }
+    </section>
+}

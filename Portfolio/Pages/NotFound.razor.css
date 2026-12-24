@@ -1,21 +1,7 @@
-.not-found {
+.missing {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2.5rem;
     min-height: 100vh;
-}
-
-.nf-code {
-    margin-bottom: 0.5rem;
-    color: var(--text-muted);
-    font-size: var(--fs-lg);
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-}
-
-.nf-lead {
-    margin-top: 1rem;
-    max-width: var(--measure);
-    font-size: var(--fs-lg);
-}
-
-.nf-actions {
-    margin-top: 2rem;
 }

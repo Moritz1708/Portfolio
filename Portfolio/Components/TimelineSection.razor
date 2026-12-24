@@ -1,71 +1,89 @@
 @using System.Globalization
+@using System.Text
 @inherits LocalizedComponentBase
 
 @*
-    Werdegang als Zeitbalken auf einer gemeinsamen Jahresachse. Balken sind SVG mit
-    Geometrie-Attributen, weil die CSP (style-src 'self') style-Attribute blockiert.
+    Werdegang als Zollstock: Jede Station ist ein Glied, die Striche sind Monate mit Zehnteln, die
+    Zahlen Jahre. Der Maßstab ist so gewählt, dass das letzte Glied genau über der letzten Spalte
+    beginnt; es läuft rechts aus dem Bild. Alles sind SVG-Attribute in Prozent, weil die CSP
+    (style-src 'self') style-Attribute blockiert.
 *@
-<section id="werdegang" class="section tint career">
-    <div class="container">
-        <SectionHeader Title="@Copy.TimelineTitle" />
+<section id="werdegang" class="band career" aria-labelledby="career-title">
+    <h2 id="career-title" class="headline">@Headlines.Career</h2>
 
-        <div class="section-wide">
-            <ol class="cv-list" role="list">
-                @foreach (var entry in C.Career)
-                {
-                    <li class="cv-entry">
-                        <div class="cv-head">
-                            <h3>@entry.Role</h3>
-                            <p class="cv-org">@entry.Organization</p>
-                        </div>
+    <svg class="ruler" aria-hidden="true" focusable="false">
+        <g class="axis">
+            @for (var i = 0; i < C.Career.Count; i++)
+            {
+                var entry = C.Career[i];
+                var from = Months(entry.Start);
+                var isLast = i == C.Career.Count - 1;
+                var to = isLast ? Scale * 1.3 : Months(C.Career[i + 1].Start);
 
-                        <div class="cv-body">
-                            @if (entry.Start is { } start)
-                            {
-                                var from = Position(start);
-                                var to = Position(entry.End ?? DateOnly.FromDateTime(DateTime.Today));
-                                <svg class="cv-track" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                                    @for (var year = FirstYear + 1; year < EndYear; year++)
-                                    {
-                                        var x = Number(Position(new DateOnly(year, 1, 1)));
-                                        <line x1="@x" x2="@x" y1="0" y2="20" />
-                                    }
-                                    <rect x="@Number(from)" width="@Number(to - from)" y="0" height="20" />
-                                </svg>
-                            }
-                            <p class="cv-desc">@entry.Description</p>
-                        </div>
-
-                        <p class="cv-period">@entry.Period</p>
-                    </li>
-                }
-            </ol>
-
-            <div class="cv-years" aria-hidden="true">
-                <p>
-                    @for (var year = FirstYear; year < EndYear; year++)
+                <g class="slat">
+                    <line x1="@Percent(from)" x2="@Percent(to)" y1="50%" y2="50%" />
+                    <svg width="100%" height="100%" viewBox="@($"0 0 {N(Scale)} 100")" preserveAspectRatio="none">
+                        <path class="tenths" d="@Ticks(from, to, 0.1, 15)" />
+                        <path class="months" d="@Ticks(from, to, 1, 25)" />
+                    </svg>
+                    @foreach (var year in Years(from, to))
                     {
-                        <span>@year</span>
+                        <g class="year"><text x="@Percent(Months(new DateOnly(year, 1, 1)))" y="50%" dy="0.1em">@year</text></g>
                     }
-                </p>
-            </div>
-        </div>
-    </div>
+                    @if (i > 0)
+                    {
+                        <circle class="rivet-body" cx="@Percent(from)" cy="50%" r="15" />
+                        <circle class="rivet-pin" cx="@Percent(from)" cy="50%" r="6" />
+                    }
+                    <text class="employer" x="@Percent(from)" y="82%" dx="@(i > 0 ? "2.2em" : "0")">@entry.ShortName</text>
+                </g>
+            }
+        </g>
+    </svg>
+
+    <ol class="stations @(C.Career.Count == 2 ? "pair" : null)" role="list">
+        @foreach (var entry in C.Career)
+        {
+            <li>
+                <p class="period">@entry.Period</p>
+                <h3>@entry.Role</h3>
+                <p class="organization">@entry.Organization</p>
+                <p>@entry.Description</p>
+            </li>
+        }
+    </ol>
 </section>
 
 @code {
-    private static int FirstYear => C.Career.Min(e => e.Start?.Year) ?? DateTime.Today.Year;
+    /// <summary>Beginn der letzten Spalte; bei zwei Stationen dasselbe Maß wie .pair im Stylesheet.</summary>
+    private static double LastColumn => C.Career.Count == 2 ? 5 / 12.0 : 1 - 1.0 / C.Career.Count;
 
-    /// <summary>Erstes Jahr nach dem Ende der Achse; das laufende Jahr ist immer vollständig enthalten.</summary>
-    private static int EndYear => DateTime.Today.Year + 1;
+    /// <summary>Monate auf der vollen Breite.</summary>
+    private static double Scale => Math.Max(1, Months(C.Career[^1].Start)) / LastColumn;
 
-    /// <summary>Lage eines Datums auf der Achse (0–1000).</summary>
-    private static double Position(DateOnly date)
+    private static double Months(DateOnly date)
     {
-        var first = new DateOnly(FirstYear, 1, 1).DayNumber;
-        var last = new DateOnly(EndYear, 1, 1).DayNumber;
-        return (date.DayNumber - first) * 1000.0 / (last - first);
+        var first = C.Career[0].Start;
+        return (date.Year - first.Year) * 12 + date.Month - first.Month + (date.Day - 1) / 31.0;
     }
 
-    private static string Number(double value) => value.ToString("0.#", CultureInfo.InvariantCulture);
+    private static string Percent(double months) => N(months / Scale * 100) + "%";
+
+    private static IEnumerable<int> Years(double from, double to) =>
+        Enumerable.Range(C.Career[0].Start.Year, (int)(to / 12) + 2)
+            .Where(year => Months(new DateOnly(year, 1, 1)) is var month && month > from && month < to);
+
+    /// <summary>Striche an der Oberkante; x zählt Monate, y sind Prozent der Höhe.</summary>
+    private static string Ticks(double from, double to, double step, int length)
+    {
+        var path = new StringBuilder();
+        for (var i = (int)Math.Ceiling(from / step - 0.01); i * step < to; i++)
+        {
+            path.Append(CultureInfo.InvariantCulture, $"M{i * step:0.##} 0V{length}");
+        }
+
+        return path.ToString();
+    }
+
+    private static string N(double value) => value.ToString("0.###", CultureInfo.InvariantCulture);
 }

@@ -1,0 +1,90 @@
+.contact-form,
+.contact-success {
+    max-width: 54rem;
+    margin-top: clamp(2.25rem, 4vw, 4rem);
+}
+
+.contact-form {
+    --error: #ffb4a6;
+    display: grid;
+    gap: 1.35rem 1.25rem;
+}
+
+@media (min-width: 640px) {
+    .contact-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .field-wide {
+        grid-column: 1 / -1;
+    }
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 0;
+}
+
+.field label {
+    font-weight: 500;
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.75rem 0.95rem;
+    border: 1.5px solid #6f6f76;
+    border-radius: 0.6rem;
+    background: var(--stage);
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+    border-color: var(--ink);
+    outline: 1.5px solid var(--ink);
+    outline-offset: 0;
+    border-radius: 0.6rem;
+}
+
+.field textarea {
+    min-height: 10rem;
+    resize: vertical;
+}
+
+.field [aria-invalid="true"] {
+    border-color: var(--error);
+}
+
+.field-error,
+.form-error {
+    color: var(--error);
+    font-weight: 500;
+}
+
+/* Köderfeld: nicht display:none, das erkennen viele Bots. */
+.field-extra {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.form-note {
+    color: var(--muted);
+    font-size: var(--fs-sm);
+}
+
+.form-submit .btn:disabled {
+    opacity: 0.7;
+    cursor: progress;
+}
+
+.success-title {
+    margin-bottom: 0.5rem;
+    font-size: var(--fs-h3);
+    font-weight: 600;
+}

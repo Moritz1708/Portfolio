@@ -1,10 +1,8 @@
-@* Rendert ein Icon aus der zentralen Registry (Icons.cs). *@
-<svg class="icon @Class" viewBox="@Def.ViewBox" aria-hidden="true" focusable="false" data-filled="@(Def.Filled ? "true" : null)">@((MarkupString)Def.Body)</svg>
+<svg class="icon @Class" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="@Icons.Get(Name)" /></svg>
 
 @code {
+    /// <summary>Name aus <see cref="Icons"/>.</summary>
     [Parameter, EditorRequired] public string Name { get; set; } = "";
 
     [Parameter] public string? Class { get; set; }
-
-    private IconDef Def => Icons.Get(Name);
 }

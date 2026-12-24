@@ -4,37 +4,45 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Moritz Waldau, IT-Consultant für Softwarearchitektur und Anwendungsentwicklung mit .NET und Azure. Schwerpunkte: Modernisierung bestehender Systeme, Cloud-native Microservices und AI Agents." />
-    <meta name="theme-color" content="#14406e" />
+    <meta name="description" content="Moritz Waldau, IT-Consultant bei Cluster Reply in München. KI-Setup für Entwicklungsteams, GitHub Agentic Workflows und Softwarearchitektur mit .NET und Azure." />
+    <meta name="theme-color" content="#f4f4f5" />
     <meta name="color-scheme" content="light dark" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Moritz Waldau – Portfolio" />
-    <meta property="og:description" content="IT-Consultant für Softwarearchitektur und Anwendungsentwicklung mit .NET und Azure. Schwerpunkte: Modernisierung bestehender Systeme, Cloud-native Microservices und AI Agents." />
+    <meta property="og:description" content="IT-Consultant bei Cluster Reply in München. KI-Setup für Entwicklungsteams, GitHub Agentic Workflows und Softwarearchitektur mit .NET und Azure." />
     <meta property="og:url" content="https://mw-software-solutions.de/" />
     <meta property="og:image" content="https://mw-software-solutions.de/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Moritz Waldau – IT-Consultant für Softwarearchitektur und Entwicklung mit .NET und Azure" />
+    <meta property="og:image:alt" content="Moritz Waldau. Ich bringe KI-Agenten Regeln bei. Daneben ein roter Zollstock in Form eines M." />
     <meta property="og:locale" content="de_DE" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Moritz Waldau – Portfolio" />
-    <meta name="twitter:description" content="IT-Consultant für Softwarearchitektur und Anwendungsentwicklung mit .NET und Azure. Schwerpunkte: Modernisierung bestehender Systeme, Cloud-native Microservices und AI Agents." />
+    <meta name="twitter:description" content="IT-Consultant bei Cluster Reply in München. KI-Setup für Entwicklungsteams, GitHub Agentic Workflows und Softwarearchitektur mit .NET und Azure." />
     <meta name="twitter:image" content="https://mw-software-solutions.de/og-image.png" />
 
     <title>Moritz Waldau – Portfolio</title>
     <base href="/" />
 
-    <!-- Theme vor dem ersten Paint setzen (kein Hell/Dunkel-Flackern) -->
+    <!-- Theme und Sprache vor dem ersten Paint setzen (kein Flackern beim Laden) -->
     <script>
         (function () {
-            var theme = null;
-            try { theme = localStorage.getItem('theme'); } catch (e) { }
+            var root = document.documentElement, theme = null, lang = null;
+            try {
+                theme = localStorage.getItem('theme');
+                lang = localStorage.getItem('lang');
+            } catch (e) { }
             if (theme !== 'light' && theme !== 'dark') {
                 theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             }
-            document.documentElement.setAttribute('data-theme', theme);
+            if (lang !== 'de' && lang !== 'en') {
+                lang = /^en/i.test(navigator.language) ? 'en' : 'de';
+            }
+            root.dataset.theme = theme;
+            root.dataset.boot = location.pathname === '/' ? 'home' : 'page';
+            root.lang = lang;
         })();
     </script>
 
@@ -51,17 +59,18 @@
             "https://github.com/Moritz1708",
             "https://www.linkedin.com/in/moritz-waldau-0a5778238/"
         ],
-        "knowsAbout": ["C#", ".NET", "Azure", "Microservice-Architektur", "Blazor", "Java", "AWS", "AI Agents", "Model Context Protocol (MCP)", "Claude Code", "GitHub Copilot", "Azure OpenAI"]
+        "knowsAbout": ["KI-Agenten", "GitHub Agentic Workflows", "Spec-Driven Development", "Model Context Protocol (MCP)", "Claude Code", "GitHub Copilot", "Microsoft Agent Framework", "Azure OpenAI", "C#", ".NET", "Azure", "Microservices", "Blazor", "Java", "AWS"]
     }
     </script>
-    <link rel="preload" href="fonts/barlow-latin-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="fonts/barlow-semi-condensed-latin-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/shell.css" />
     <link rel="stylesheet" href="Portfolio.styles.css" />
     <link rel="stylesheet" href="css/print.css" media="print" />
-    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon.png" />
     <link href="manifest.webmanifest" rel="manifest" />
     <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
     <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
@@ -69,8 +78,28 @@
 </head>
 
 <body>
+    <!-- Startbild, bis WebAssembly geladen ist: dasselbe Markup wie NavMenu.razor und
+         HeroSection.razor, damit beim Übergang nichts springt (Stile in css/shell.css). -->
     <div id="app">
-        <p class="boot-placeholder">Moritz Waldau</p>
+        <div class="boot">
+            <header class="site-header">
+                <div class="nav-bar"><a class="brand" href=".">Moritz Waldau</a></div>
+            </header>
+            <main class="hero">
+                <div class="hero-text">
+                    <h1>
+                        <span class="hero-name">Moritz Waldau.</span>
+                        <span class="hero-claim" lang="de"><span>Ich bringe KI-Agenten</span> <span>Regeln bei.</span></span>
+                        <span class="hero-claim" lang="en"><span>I teach AI agents</span> <span>the rules.</span></span>
+                    </h1>
+                    <div class="hero-foot">
+                        <p lang="de">IT-Consultant bei Cluster Reply in München. KI für Entwicklungsteams, Architektur mit .NET und Azure.</p>
+                        <p lang="en">IT consultant at Cluster Reply in Munich. AI for development teams, architecture with .NET and Azure.</p>
+                    </div>
+                </div>
+                <div class="hero-stage" aria-hidden="true"><folding-rule></folding-rule></div>
+            </main>
+        </div>
     </div>
 
     <div id="blazor-error-ui">

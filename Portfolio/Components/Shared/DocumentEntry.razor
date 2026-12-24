@@ -1,0 +1,48 @@
+@inherits LocalizedComponentBase
+
+@* Ein Dokument mit Umschlag, Angaben und Download. „download" umgeht den Blazor-Router, „_blank" beim Öffnen auch. *@
+<article class="entry" id="@Document.Id">
+    <a class="entry-cover" href="@Document.Url" download tabindex="-1" aria-hidden="true">
+        <DocumentCover Document="@Document" />
+    </a>
+
+    <div class="entry-text">
+        <h3>@Document.Title</h3>
+        @if (Document.Description is { } description)
+        {
+            <p>@description</p>
+        }
+        <p class="facts">@Facts</p>
+        <p class="entry-actions">
+            <a class="btn" href="@Document.Url" download aria-label="@($"{Texts.Download}: {Document.Title}")">
+                @Texts.Download <Icon Name="download" />
+            </a>
+            @if (Document.OpensInBrowser)
+            {
+                <a class="link" href="@Document.Url" target="_blank" rel="noopener"
+                   aria-label="@($"{Texts.Open}: {Document.Title} ({Texts.NewTab})")">@Texts.Open</a>
+            }
+        </p>
+    </div>
+</article>
+
+@code {
+    [Parameter, EditorRequired] public LibraryDocument Document { get; set; } = null!;
+
+    private static LibraryContent Texts => SiteContent.Current.Library;
+
+    /// <summary>„PDF, 0,5 MB, 24 Seiten, Englisch, 09/2026"; Unbekanntes fehlt einfach.</summary>
+    private string Facts => string.Join(", ", new[]
+    {
+        Document.Format,
+        Document.Size,
+        Document.Pages is { } pages ? $"{pages} {(Document.Kind == DocumentKind.Presentation ? Texts.Slides : Texts.Pages)}" : null,
+        Document.Language switch
+        {
+            DocumentLanguage.German => Texts.GermanLanguage,
+            DocumentLanguage.English => Texts.EnglishLanguage,
+            _ => null,
+        },
+        Document.Date?.ToString("MM'/'yyyy", System.Globalization.CultureInfo.InvariantCulture),
+    }.Where(fact => fact is not null));
+}

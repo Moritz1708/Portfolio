@@ -1,0 +1,11 @@
+@* Dokumente nebeneinander wie im Regal, unten bündig. Solange es nur eines gibt, bekommt es die ganze Breite. *@
+<div class="shelf @(Library.Documents.Count == 1 ? "single" : null)">
+    @foreach (var document in Documents)
+    {
+        <DocumentEntry @key="document.File" Document="@document" />
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<LibraryDocument> Documents { get; set; } = [];
+}

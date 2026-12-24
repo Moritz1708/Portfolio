@@ -1,0 +1,40 @@
+@using System.Globalization
+
+@*
+    Umschlag eines Dokuments, nur aus Schrift und dem Maßstab des Zollstocks: ein Strich je Seite,
+    jeder fünfte länger und beziffert. Ohne Seitenzahl steht oben ein neutraler Maßstab.
+*@
+<span class="cover @(Document.Kind == DocumentKind.Presentation ? "landscape" : "portrait") @(HasLongWord ? "narrow" : null)" aria-hidden="true">
+    <svg viewBox="0 0 1000 110" focusable="false">
+        @for (var mark = 1; mark < Marks; mark++)
+        {
+            var x = Position(mark);
+            var isLong = mark % Interval == 0;
+            <path class="@(isLong ? "long" : null)" d="@($"M{x} 0V{(isLong ? 58 : 34)}")" />
+            @if (isLong && Document.Pages is not null)
+            {
+                <g><text x="@x" y="98">@mark</text></g>
+            }
+        }
+    </svg>
+    <span class="cover-title" lang="@(IsEnglish ? "en" : "de")">@CoverTitle</span>
+    <span class="cover-author">@SiteContent.Name</span>
+</span>
+
+@code {
+    [Parameter, EditorRequired] public LibraryDocument Document { get; set; } = null!;
+
+    // Der Umschlag zeigt den Titel in der Sprache des Dokuments, nicht in der der Seite.
+    private bool IsEnglish => Document.Language is { } language ? language == DocumentLanguage.English : SiteContent.IsEnglish;
+
+    private string CoverTitle => IsEnglish ? Document.Title.English ?? Document.Title.German : Document.Title.German;
+
+    /// <summary>Etwa ab „Architekturentscheidung" passt ein Wort nicht mehr in die Breite.</summary>
+    private bool HasLongWord => CoverTitle.Split(' ', '-', '/').Any(word => word.Length > 20);
+
+    private int Marks => Document.Pages ?? 50;
+
+    private int Interval => Marks > 60 ? 10 : 5;
+
+    private string Position(int mark) => (mark * 1000.0 / Marks).ToString("0.##", CultureInfo.InvariantCulture);
+}

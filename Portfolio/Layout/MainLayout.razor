@@ -30,40 +30,17 @@
 
         try
         {
-            await InitLanguageAsync();
             await ScrollToFragmentAsync();
         }
         catch (JSException)
         {
-            // js/main.js nicht geladen — Seite bleibt ohne Animationen voll benutzbar.
+            // js/main.js nicht geladen — die Seite bleibt ohne Animationen voll benutzbar.
         }
     }
 
     private void OnLanguageChanged() => InvokeAsync(StateHasChanged);
 
-    private async Task InitLanguageAsync()
-    {
-        string? stored = null;
-        try
-        {
-            stored = await JS.InvokeAsync<string?>("localStorage.getItem", "lang");
-        }
-        catch (JSException)
-        {
-            // localStorage gesperrt (z.B. privater Modus) — Browsersprache entscheidet.
-        }
-
-        var english = stored switch
-        {
-            "en" => true,
-            "de" => false,
-            _ => (await JS.InvokeAsync<string>("portfolio.getBrowserLanguage")).StartsWith("en", StringComparison.OrdinalIgnoreCase),
-        };
-        SiteContent.SetLanguage(english);
-        await JS.InvokeVoidAsync("portfolio.setLanguage", english ? "en" : "de", false);
-    }
-
-    private async void OnLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e)
+    private async void OnLocationChanged(object? sender, LocationChangedEventArgs e)
     {
         try
         {
