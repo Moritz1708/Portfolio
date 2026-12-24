@@ -6,14 +6,10 @@
 <PageTitle>404 – @SiteContent.Name</PageTitle>
 <PageMeta NoIndex="true" />
 
-<section class="page-head page-top on-blue not-found">
-    <div class="container">
-        <p class="nf-code">404</p>
-        <h1>@Chrome.NotFoundTitle</h1>
-        <p class="nf-lead">@Chrome.NotFoundLead</p>
-        <div class="btn-row nf-actions">
-            <a class="btn btn-primary" href=".">@Chrome.NotFoundHome</a>
-            <a class="btn btn-secondary" href="#projekte">@Chrome.NotFoundProjects</a>
-        </div>
-    </div>
-</section>
+<div class="page-head missing">
+    <h1 class="headline two-tone"><strong>@(Chrome.NotFoundTitle).</strong> @Chrome.NotFoundLead</h1>
+    <p class="btn-row">
+        <a class="btn" href=".">@Chrome.NotFoundHome</a>
+        <a class="btn btn-quiet" href="#projekte">@Chrome.NotFoundProjects</a>
+    </p>
+</div>

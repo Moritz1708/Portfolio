@@ -17,7 +17,7 @@ public abstract class LocalizedComponentBase : ComponentBase, IDisposable
 
     protected static ChromeCopyContent Chrome => SiteContent.Current.Chrome;
 
-    protected static SectionCopyContent Copy => SiteContent.Current.SectionCopy;
+    protected static HeadlineContent Headlines => SiteContent.Current.Headlines;
 
     protected virtual void OnLanguageChanged() => InvokeAsync(StateHasChanged);
 

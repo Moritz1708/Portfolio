@@ -1,73 +1,84 @@
 /* ==========================================================================
-   Druckansicht (Lebenslauf als PDF über den Browser-Druckdialog).
-   Eingebunden mit media="print" — wirkt nur beim Drucken.
+   Druckansicht (Profil als PDF über den Browser-Druckdialog).
+   Eingebunden mit media="print", wirkt nur beim Drucken: schwarz auf weiß, ohne Bedienelemente
+   und ohne die großen Grafiken.
    ========================================================================== */
+:root,
+.night {
+    color-scheme: light !important;
+    --bg: #fff !important;
+    --stage: #fff !important;
+    --ink: #111 !important;
+    --muted: #555 !important;
+    --line: #ccc !important;
+    --night: #fff !important;
+}
+
+@page {
+    margin: 18mm 16mm;
+}
+
 :root {
-    color-scheme: light;
-    --bg: #fff;
-    --surface: #fff;
-    --tint: #fff;
-    --surface-2: #f4f4f4;
-    --text: #222;
-    --text-muted: #444;
-    --heading: #000;
-    --border: #ccc;
-    --border-strong: #999;
-    --accent: #14406e;
-}
-
-/* Blaue Flächen ohne Füllung drucken */
-.on-blue {
-    --text: #222;
-    --text-muted: #444;
-    --heading: #000;
-    --border: #ccc;
-    --border-strong: #999;
-    --accent: #14406e;
-    --accent-contrast: #fff;
-    background: none;
-    color: #222;
-}
-
-html, body {
-    background: #fff !important;
-    color: #222 !important;
+    --pad: 0px;
+    --fs-base: 10.5pt;
+    --fs-sm: 9.5pt;
+    --fs-lead: 11.5pt;
+    --fs-statement: 13pt;
+    --fs-h3: 13pt;
+    --fs-h2: 19pt;
 }
 
 .site-header,
 .skip-link,
-.btn,
-.btn-row,
-.icon-btn,
-.theme-toggle,
-.lang-switch,
-.social-links,
-.contact-form,
 .site-footer,
-.feature-diagram,
-.case-diagram,
-.cv-track,
-.cv-years,
-.feature-links,
-.case-back {
+.hero-stage,
+.hero-links,
+.btn-row,
+.entry-cover,
+.entry-actions,
+.case-back,
+.ruler,
+.trace,
+.diagram,
+.versions,
+.portals figure,
+#kontakt {
     display: none !important;
 }
 
-.page-top {
-    padding-top: 0 !important;
+.hero,
+.hero-text,
+.band,
+.page-head {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 0 9mm !important;
 }
 
-.section {
-    padding-block: 1.25rem !important;
-    break-inside: avoid-page;
+.hero-text {
+    gap: 4mm !important;
 }
 
-a[href^="http"]::after {
-    content: " (" attr(href) ")";
-    font-size: 0.8em;
-    color: #555;
+.hero h1,
+.case-head h1 {
+    font-size: 26pt !important;
 }
 
-h1, h2, h3 {
+.hero-foot,
+.statement,
+.lead {
+    max-width: none !important;
+}
+
+h1, h2, h3, h4 {
+    line-height: 1.22 !important; /* enger gesetzt ragen Umlautpunkte über den Seitenumbruch */
     break-after: avoid;
+}
+
+.career h2 {
+    margin-bottom: 4mm !important;
+}
+
+li, article, dl > div {
+    break-inside: avoid;
 }

@@ -1,15 +1,7 @@
 @inherits LocalizedComponentBase
 
-<section id="kontakt" class="section contact on-blue">
-    <div class="container">
-        <SectionHeader Title="@Copy.ContactTitle" />
+<section id="kontakt" class="band night contact" aria-labelledby="contact-title">
+    <h2 id="contact-title" class="headline two-tone"><TwoTone Text="@Headlines.Contact" /></h2>
 
-        <div class="contact-body">
-            <p class="contact-intro">@Copy.ContactIntro</p>
-
-            <ContactForm />
-
-            <SocialLinks Class="contact-socials" />
-        </div>
-    </div>
+    <ContactForm />
 </section>

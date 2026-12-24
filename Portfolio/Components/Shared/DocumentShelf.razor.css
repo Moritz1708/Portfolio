@@ -1,0 +1,112 @@
+.shelf {
+    display: grid;
+    gap: clamp(3rem, 6vw, 5rem) 0;
+    margin-top: clamp(2.5rem, 5vw, 5rem);
+}
+
+.shelf ::deep .entry {
+    display: grid;
+    align-content: start;
+    gap: 1.75rem;
+    scroll-margin-top: 2rem;
+}
+
+.shelf ::deep .entry-cover {
+    display: block;
+    max-width: 17rem;
+    text-decoration: none;
+    transition: translate 0.25s ease;
+}
+
+.shelf ::deep .entry-cover:has(.landscape) {
+    max-width: 27rem;
+}
+
+.shelf ::deep .entry-cover:hover {
+    translate: 0 -0.35rem;
+}
+
+.shelf ::deep .entry-text {
+    max-width: 30rem;
+    font-size: 1rem;
+}
+
+.shelf ::deep .entry-text h3 {
+    font-size: 1.375rem;
+}
+
+.shelf ::deep .entry-text h3 + p {
+    margin-top: 0.6rem;
+}
+
+.shelf ::deep .facts {
+    margin-top: 0.6rem;
+    color: var(--muted);
+}
+
+.shelf ::deep .entry-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.5rem;
+    margin-top: 1.35rem;
+}
+
+.shelf ::deep .entry-actions .link {
+    padding-block: 0.65rem;
+}
+
+/* Feine Spalten: Hochformate belegen vier davon, Querformate sechs. So stehen beide im gleichen
+   Maßstab nebeneinander und unten auf einer Linie. */
+@media (min-width: 640px) {
+    .shelf {
+        grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr));
+    }
+
+    .shelf ::deep .entry {
+        grid-column: span 4;
+        grid-row: span 2;
+        grid-template-rows: subgrid;
+        padding-right: 2.5rem;
+    }
+
+    .shelf ::deep .entry:has(.landscape) {
+        grid-column: span 6;
+    }
+
+    .shelf ::deep .entry-cover,
+    .shelf ::deep .entry-cover:has(.landscape) {
+        align-self: end;
+        max-width: none;
+    }
+}
+
+/* Solange es nur ein Dokument gibt: Umschlag groß, Text daneben */
+@media (min-width: 760px) {
+    .shelf.single {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .shelf.single ::deep .entry {
+        grid-column: auto;
+        grid-row: auto;
+        grid-template-columns: 41.6667% minmax(0, 1fr);
+        grid-template-rows: auto;
+        gap: 0;
+        padding-right: 0;
+    }
+
+    .shelf.single ::deep .entry-cover {
+        align-self: start;
+        margin-right: clamp(2.5rem, 6vw, 6rem);
+    }
+
+    .shelf.single ::deep .entry-text {
+        max-width: 38rem;
+        font-size: inherit;
+    }
+
+    .shelf.single ::deep .entry-text h3 {
+        font-size: var(--fs-statement);
+    }
+}

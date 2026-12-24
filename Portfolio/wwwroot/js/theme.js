@@ -1,6 +1,6 @@
 // Hell/Dunkel: Den Startwert setzt bereits das Inline-Script in index.html (kein Flackern).
 const KEY = 'theme';
-const THEME_COLORS = { dark: '#102f50', light: '#14406e' };
+const THEME_COLORS = { dark: '#18181b', light: '#f4f4f5' };
 const root = document.documentElement;
 
 function stored() {

@@ -3,6 +3,23 @@
 ###############################################################################
 * text=auto
 
+# Dokumente, Bilder und Schriften unverändert speichern. Git hält ein PDF sonst leicht für Text,
+# tauscht die Zeilenenden und beschädigt es damit.
+*.pdf   binary
+*.ppt   binary
+*.pptx  binary
+*.ppsx  binary
+*.doc   binary
+*.docx  binary
+*.xls   binary
+*.xlsx  binary
+*.zip   binary
+*.png   binary
+*.jpg   binary
+*.webp  binary
+*.woff2 binary
+Portfolio/wwwroot/downloads/** binary
+
 ###############################################################################
 # Set default behavior for command prompt diff.
 #

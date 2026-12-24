@@ -1,0 +1,42 @@
+@page "/wissen"
+@inherits LocalizedComponentBase
+
+<PageTitle>@Texts.PageTitle – @SiteContent.Name</PageTitle>
+<PageMeta Path="/wissen" />
+
+<header class="page-head">
+    <h1 class="headline two-tone"><TwoTone Text="@Headlines.Library" /></h1>
+
+    @if (HasBothKinds)
+    {
+        <div class="filter" role="group" aria-label="@Texts.FilterLabel">
+            <button type="button" aria-pressed="@Pressed(null)" @onclick="() => _kind = null">@Texts.All</button>
+            <button type="button" aria-pressed="@Pressed(DocumentKind.Presentation)" @onclick="() => _kind = DocumentKind.Presentation">@Texts.Presentations</button>
+            <button type="button" aria-pressed="@Pressed(DocumentKind.Document)" @onclick="() => _kind = DocumentKind.Document">@Texts.Documents</button>
+        </div>
+    }
+</header>
+
+<div class="band library">
+    <h2 class="visually-hidden">@Texts.Documents</h2>
+    @if (Library.Documents.Count == 0)
+    {
+        <p class="statement">@Texts.Empty</p>
+    }
+    else
+    {
+        <DocumentShelf Documents="@Shown" />
+    }
+</div>
+
+@code {
+    private DocumentKind? _kind;
+
+    private static LibraryContent Texts => SiteContent.Current.Library;
+
+    private static bool HasBothKinds => Library.Documents.Select(d => d.Kind).Distinct().Count() > 1;
+
+    private List<LibraryDocument> Shown => [.. Library.Documents.Where(d => _kind is null || d.Kind == _kind)];
+
+    private string Pressed(DocumentKind? kind) => _kind == kind ? "true" : "false";
+}

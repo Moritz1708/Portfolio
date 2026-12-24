@@ -59,7 +59,7 @@ else
         </p>
 
         <div class="form-submit field-wide">
-            <button type="submit" class="btn btn-primary" disabled="@(_state == FormState.Sending)">
+            <button type="submit" class="btn" disabled="@(_state == FormState.Sending)">
                 @(_state == FormState.Sending ? Form.Sending : Form.Submit)
             </button>
         </div>

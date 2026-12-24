@@ -1,14 +1,40 @@
-.focus-list {
-    display: grid;
-    gap: 2.25rem 2.75rem;
+.topics {
+    margin-top: clamp(2.5rem, 5vw, 5rem);
 }
 
-@media (min-width: 900px) {
-    .focus-list {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+article {
+    padding-block: clamp(1.75rem, 3vw, 3rem) clamp(2rem, 3.6vw, 3.6rem);
+    border-top: 1px solid var(--line);
+}
+
+article:last-child {
+    border-bottom: 1px solid var(--line);
+}
+
+h3 {
+    font-size: var(--fs-statement);
+}
+
+p {
+    max-width: 42rem;
+    margin-top: 0.9rem;
+    font-size: var(--fs-lead);
+    line-height: 1.42;
+}
+
+/* 5/12 wie im Werdegang: Die zweite Spalte steht in beiden Abschnitten an derselben Stelle. */
+@media (min-width: 860px) {
+    article {
+        display: grid;
+        grid-template-columns: 41.6667% minmax(0, 1fr);
+        align-items: baseline;
     }
-}
 
-.focus-item p {
-    margin-block: 0.5rem 0.75rem;
+    h3 {
+        padding-right: clamp(2rem, 4vw, 4rem);
+    }
+
+    p {
+        margin-top: 0;
+    }
 }

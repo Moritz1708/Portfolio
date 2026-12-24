@@ -1,0 +1,61 @@
+.diagram {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: var(--font);
+}
+
+.diagram path {
+    fill: none;
+    stroke: #5b5b61;
+    stroke-width: 1.5;
+}
+
+.diagram rect {
+    fill: #242428;
+}
+
+.diagram text {
+    fill: var(--ink);
+    font-size: 17px;
+    font-weight: 500;
+    text-anchor: middle;
+}
+
+.diagram g path {
+    stroke: #8b8b91;
+    stroke-width: 1.25;
+}
+
+.diagram .solid rect {
+    fill: var(--ink);
+}
+
+.diagram .solid text {
+    fill: var(--night);
+    font-weight: 600;
+}
+
+.tall {
+    max-width: 28rem;
+}
+
+.tall text {
+    font-size: 14.5px;
+}
+
+.tall .start {
+    text-anchor: start;
+}
+
+@media (max-width: 619px) {
+    .wide {
+        display: none;
+    }
+}
+
+@media (min-width: 620px) {
+    .tall {
+        display: none;
+    }
+}

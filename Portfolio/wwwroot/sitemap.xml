@@ -5,6 +5,10 @@
         <priority>1.0</priority>
     </url>
     <url>
+        <loc>https://mw-software-solutions.de/wissen</loc>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://mw-software-solutions.de/impressum</loc>
         <priority>0.3</priority>
     </url>

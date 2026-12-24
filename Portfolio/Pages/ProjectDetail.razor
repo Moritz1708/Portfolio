@@ -3,58 +3,36 @@
 
 @if (Project is not { } project)
 {
-    <PageTitle>@Chrome.NotFoundTitle – @SiteContent.Name</PageTitle>
-    <PageMeta NoIndex="true" />
-    <section class="page-head page-top on-blue not-found">
-        <div class="container">
-            <h1>@Chrome.NotFoundTitle</h1>
-            <p class="case-lead">@Chrome.NotFoundLead</p>
-            <p class="case-actions"><a class="btn btn-primary" href="#projekte">@Chrome.NotFoundProjects</a></p>
-        </div>
-    </section>
+    <NotFound />
 }
 else
 {
     <PageTitle>@project.Title – @SiteContent.Name</PageTitle>
     <PageMeta Path="@($"/projekte/{project.Slug}")" />
 
-    <article class="case">
-        <header class="page-head page-top on-blue">
-            <div class="container">
-                <a class="link link-arrow case-back" href="#projekte">
-                    <Icon Name="arrow-left" /> @Chrome.ProjectDetailBack
-                </a>
-                <div class="case-intro">
-                    <div>
-                        <h1>@TextBreaks.CamelCase(project.Title)</h1>
-                        <p class="case-kicker">@project.Kicker</p>
-                        <p class="case-lead">@project.Description</p>
-                        <p class="case-actions">
-                            <a class="btn btn-primary" href="@project.RepoUrl" target="_blank" rel="noopener">
-                                <Icon Name="github" /> @Chrome.ViewOnGitHub
-                            </a>
-                        </p>
-                    </div>
-
-                    <figure class="diagram-figure case-diagram" @key="project.Slug">
-                        <ProjectDiagram Graphic="@project.Graphic" />
-                        <figcaption>@Chrome.CaseArchitecture</figcaption>
-                    </figure>
-                </div>
-            </div>
+    <article>
+        <header class="page-head case-head">
+            <a class="link case-back" href="#projekte"><Icon Name="arrow-left" /> @Chrome.ProjectDetailBack</a>
+            <h1>@TextBreaks.CamelCase(project.Title)</h1>
+            <p class="statement two-tone"><TwoTone Text="@project.Context" /></p>
+            <p class="btn-row">
+                <a class="btn" href="@project.RepoUrl" target="_blank" rel="noopener">@Chrome.ViewOnGitHub <Icon Name="arrow-up-right" /></a>
+                @if (Library.ForProject(project.Slug) is { } document)
+                {
+                    <a class="btn btn-quiet" href="@($"wissen#{document.Id}")">@Chrome.ProjectDetailDocuments</a>
+                }
+            </p>
         </header>
 
-        <section class="section">
-            <div class="container section-grid">
-                <header class="section-head"><h2>@Chrome.CaseContext</h2></header>
-                <p class="section-body case-text">@project.Context</p>
-            </div>
-        </section>
-
-        <section class="section tint">
-            <div class="container section-grid">
-                <header class="section-head"><h2>@Chrome.ProjectDetailHighlights</h2></header>
-                <ul class="section-body case-list">
+        <section class="band night" aria-labelledby="case-architecture">
+            <h2 id="case-architecture" class="headline">@Chrome.CaseArchitecture</h2>
+            <div class="case-architecture">
+                @if (project.Slug == "ordersphere")
+                {
+                    <OrderSphereDiagram />
+                    <OrderSphereDiagram Vertical />
+                }
+                <ul role="list">
                     @foreach (var highlight in project.Highlights)
                     {
                         <li>@highlight</li>
@@ -63,31 +41,22 @@ else
             </div>
         </section>
 
-        <section class="section">
-            <div class="container section-grid">
-                <header class="section-head"><h2>@Chrome.CaseDecisions</h2></header>
-                <div class="section-body decisions">
-                    @foreach (var decision in project.Decisions)
-                    {
-                        <article class="decision">
-                            <h3>@decision.Title</h3>
-                            <p>@decision.Text</p>
-                        </article>
-                    }
-                </div>
-            </div>
+        <section class="band" aria-labelledby="case-decisions">
+            <h2 id="case-decisions" class="headline">@Chrome.CaseDecisions</h2>
+            <dl class="decisions">
+                @foreach (var decision in project.Decisions)
+                {
+                    <div>
+                        <dt>@decision.Title</dt>
+                        <dd>@decision.Text</dd>
+                    </div>
+                }
+            </dl>
         </section>
 
-        <section class="section tint">
-            <div class="container section-grid">
-                <header class="section-head"><h2>@Chrome.ProjectDetailTechStack</h2></header>
-                <ul class="section-body tag-list" role="list">
-                    @foreach (var tech in project.Technologies)
-                    {
-                        <li><TechChip Name="@tech" /></li>
-                    }
-                </ul>
-            </div>
+        <section class="band case-tech" aria-labelledby="case-tech">
+            <h2 id="case-tech" class="visually-hidden">@Chrome.ProjectDetailTechStack</h2>
+            <p class="statement two-tone">@(Chrome.ProjectDetailTechStack): <strong>@string.Join(", ", project.Technologies)</strong></p>
         </section>
     </article>
 }

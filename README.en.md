@@ -13,9 +13,12 @@ Function; there is no database.
 
 - **Dark & light mode** — follows the system until you pick one; the choice persists in
   `localStorage`, and there is no flash on load (the theme is set before first paint)
-- **Restrained design** — one accent colour, typography and whitespace instead of
-  effects, no animations; all content is visible immediately without script effects
-- **Architecture diagrams** — static SVGs that follow the theme
+- **Library** — presentations and documents to download; dropping a file into a folder is
+  enough (see [Uploading documents](#uploading-documents))
+- **Folding rule in the hero** — four slats form an M, fold up while scrolling and open again
+  as a W; it stays still for visitors whose system is set to reduced motion
+- **Graphics from code** — career, order flow and architecture diagram are SVGs, the field of
+  13,000 dots is a canvas; all of them follow the theme
 - **Case studies** — a dedicated page per featured project with context, architecture,
   decisions and tech stack
 - **Bilingual at runtime** — German/English, switchable without a reload; the initial
@@ -34,7 +37,7 @@ Function; there is no database.
 | Framework | .NET 10, Blazor WebAssembly (standalone) |
 | Styling | Custom CSS design system (design tokens, `@layer`), scoped CSS (`*.razor.css`) |
 | Scripts | Vanilla JS as ES modules (`wwwroot/js/`), interop via `window.portfolio` |
-| Fonts | Barlow and Barlow Semi Condensed (OFL), self-hosted as WOFF2 |
+| Typeface | Instrument Sans (OFL), variable, self-hosted as WOFF2 |
 | API | Azure Functions (.NET 10, isolated), MailKit |
 | Hosting | Azure Static Web Apps (Bicep), deployed with GitHub Actions |
 
@@ -68,19 +71,23 @@ Portfolio.slnx                  Solution
 Portfolio/
 ├── Program.cs                  WASM host, root components
 ├── App.razor                   Router
-├── Components/                 Home page sections (hero, about, focus, projects, …)
-│   ├── Shared/                 Building blocks: Icon, TechChip, SectionHeader, ThemeToggle,
-│   │                           LocalizedComponentBase, …
-│   └── Graphics/               Architecture diagrams (SVG)
-├── Data/SiteContent.cs         ► all site content
+├── Components/                 Home page sections (hero, about, timeline, projects, …)
+│   ├── Shared/                 Building blocks: DocumentShelf, DocumentCover, Icon, TwoTone,
+│   │                           ThemeToggle, LocalizedComponentBase, …
+│   └── Graphics/               Order flow and architecture diagram (SVG)
+├── Data/
+│   ├── SiteContent.cs          ► all copy on the site
+│   └── Library.cs              ► details for the documents (optional)
 ├── Layout/                     MainLayout, NavMenu, SiteFooter (+ scoped CSS)
 ├── Pages/                      Routes (see below)
 └── wwwroot/
-    ├── css/                    tokens · base · components · print
-    ├── js/                     main (entry, interop API) · theme · nav
-    └── index.html, fonts, icons, service worker
+    ├── downloads/              ► documents to download
+    ├── css/                    tokens · base · components · shell · print
+    ├── js/                     main (entry, interop API) · theme · nav · rule · dots · pow
+    └── index.html, typeface, icons, service worker
 Portfolio.Api/                  Azure Function for the contact form
 Portfolio.Api.Tests/            Its tests (xUnit)
+build/                          Document list (build), hosting configuration (deployment)
 .github/workflows/              Deployment
 ```
 
@@ -89,10 +96,44 @@ Portfolio.Api.Tests/            Its tests (xUnit)
 | Route | Page |
 |---|---|
 | `/` | Home (all sections) |
+| `/wissen` | All presentations and documents |
 | `/projekte/{slug}` | Case study of a featured project |
 | `/impressum` | Legal notice (German law, § 5 DDG) |
 | `/datenschutz` | Privacy policy |
 | `/not-found` | Fallback |
+
+## Uploading documents
+
+Every file in [`Portfolio/wwwroot/downloads`](Portfolio/wwwroot/downloads) can be downloaded
+by anyone at `/wissen`. The three latest also appear on the home page.
+
+1. Name the file, for example `2027-03 Cloud costs under control.pptx`. This gives the title
+   "Cloud costs under control" and the date 03/2027. The build works out size and format.
+2. Put the file in the folder. This also works on GitHub without a development environment: open
+   the folder, choose **Add file → Upload files**, drop the file in, propose it as a pull request.
+3. Once merged to `master`, the document is online in about two minutes.
+
+To show more, add an entry to [`Library.cs`](Portfolio/Data/Library.cs). Everything is optional:
+
+```csharp
+new("2027-03 Cloud costs under control.pptx")
+{
+    Title = new("Cloud-Kosten im Griff", "Cloud costs under control"),
+    Description = new("Ein Satz auf Deutsch.", "One sentence in English."),
+    Language = DocumentLanguage.English,
+    Pages = 24,
+},
+```
+
+A presentation saved as a PDF also needs `Kind = DocumentKind.Presentation`.
+
+- **Check before uploading:** the files are public, and deleted ones stay in the Git history.
+  Remove client names, comments, speaker notes and document properties first (in Office:
+  *File → Info → Check for Issues*).
+- **File names:** the characters `# % ? & + " '` do not work in web addresses. The build stops
+  with a message, and it also stops if `Library.cs` names a file that is missing.
+- **Size:** the Azure Free plan allows 250 MB for the whole site and 100 GB of traffic a month.
+  GitHub accepts files up to 25 MB in the browser and up to 100 MB with `git push`.
 
 ## Editing content
 
@@ -103,19 +144,25 @@ contain no hardcoded text.
 - **Language-independent facts** are constants on `SiteContent` itself (`Name`,
   `GitHubUrl`, `LinkedInUrl`, `PortraitPath`, `Impressum`).
 - **Translatable content** lives in the `Content` record, once as `Content.German`
-  and once as `Content.English`: job title, tagline, about text, stats, focus areas,
-  skill groups, projects (including the case study copy `Context` and `Decisions`),
-  career timeline, all section headings (`SectionCopy`) and UI strings (`Chrome`).
+  and once as `Content.English`: claim, about text, career, client projects, own projects
+  (including the case study copy `Context` and `Decisions`), focus areas, skill groups, all
+  section headings (`Headlines`) and UI strings (`Chrome`, `Library`, `ContactForm`).
   **Always update both language variants together.**
+- **Two-tone copy:** text between `*asterisks*` is set in ink, the rest in grey.
 - **Language switching** goes through `SiteContent.SetLanguage(bool english)`;
   components inherit from `LocalizedComponentBase`, which subscribes to
   `LanguageChanged` and re-renders.
 
 ### Scripts and Blazor
 
-The scripts in `wwwroot/js/` are deliberately small: `main.js` exposes the interop API
-`window.portfolio` and then starts Blazor, `theme.js` switches light/dark, and `nav.js`
-opens and closes the mobile menu.
+The scripts in `wwwroot/js/` use no libraries: `main.js` exposes the interop API
+`window.portfolio` and then starts Blazor, `theme.js` switches light/dark, `nav.js` runs the
+header and the mobile menu, `rule.js` draws the folding rule, `dots.js` the dot field, and
+`pow.js` solves the contact form's challenge.
+
+> **No `style` attributes in Razor files.** The Content Security Policy (`style-src 'self'`)
+> blocks them. Put measurements in a stylesheet or in SVG attributes. The dev server does not
+> apply the policy, so the mistake only shows in the preview environment.
 
 ### Placeholder convention
 
@@ -126,8 +173,7 @@ site.
 
 To add a portrait photo, drop the file into `Portfolio/wwwroot/img/` and set
 `SiteContent.PortraitPath` to the path relative to `wwwroot` (e.g.
-`"img/portrait.jpg"`). If the value stays empty, the site renders an initials avatar
-instead.
+`"img/portrait.jpg"`). If the value stays empty, the site shows no picture.
 
 ## Contact form
 
@@ -248,8 +294,8 @@ Pages site (`https://moritz1708.github.io/Portfolio/`) with a redirect to
 old app for returning visitors. Keep GitHub Pages enabled afterwards, or the redirect
 goes away.
 
-> **Testing after a deploy:** the service worker caches aggressively. A hard reload
-> (`Ctrl`+`Shift`+`R`) shows the new version.
+> **Do not delete `service-worker.js`.** It no longer caches anything. It clears the old offline
+> cache for returning visitors, who would otherwise keep seeing the old version.
 
 ## Analytics
 

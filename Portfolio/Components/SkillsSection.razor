@@ -1,17 +1,15 @@
 @inherits LocalizedComponentBase
 
-<section id="skills" class="section skills">
-    <div class="container section-grid">
-        <SectionHeader Title="@Copy.SkillsTitle" />
+<section id="skills" class="band skills" aria-labelledby="skills-title">
+    <h2 id="skills-title" class="headline two-tone"><TwoTone Text="@Headlines.Skills" /></h2>
 
-        <dl class="section-body skill-table">
-            @foreach (var group in C.SkillGroups)
-            {
-                <div class="skill-row">
-                    <dt>@group.Title</dt>
-                    <dd>@string.Join(", ", group.Skills)</dd>
-                </div>
-            }
-        </dl>
-    </div>
+    <dl class="statement">
+        @foreach (var group in C.SkillGroups)
+        {
+            <div>
+                <dt>@group.Title</dt>
+                <dd>@string.Join(", ", group.Skills)</dd>
+            </div>
+        }
+    </dl>
 </section>

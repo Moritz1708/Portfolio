@@ -18,4 +18,6 @@
     <Content Update="staticwebapp.config.json" CopyToOutputDirectory="Never" CopyToPublishDirectory="Never" />
   </ItemGroup>
 
+  <Import Project="../build/Downloads.targets" />
+
 </Project>

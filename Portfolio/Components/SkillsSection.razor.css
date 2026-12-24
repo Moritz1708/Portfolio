@@ -1,17 +1,22 @@
-.skill-table {
-    display: grid;
-    gap: 1rem;
+.skills {
+    padding-top: 0;
 }
 
-@media (min-width: 700px) {
-    .skill-row {
-        display: grid;
-        grid-template-columns: 14rem minmax(0, 1fr);
-        gap: 1.5rem;
-    }
+dl {
+    max-width: none;
+    margin-top: clamp(2rem, 4vw, 4rem);
 }
 
-.skill-row dt {
-    color: var(--heading);
-    font-weight: 600;
+dl div + div {
+    margin-top: 0.55em;
+}
+
+dt,
+dd {
+    display: inline;
+}
+
+dt {
+    margin-right: 0.35em;
+    color: var(--muted);
 }

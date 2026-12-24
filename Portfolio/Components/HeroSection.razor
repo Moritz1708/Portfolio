@@ -1,21 +1,26 @@
 @inherits LocalizedComponentBase
 
-<section id="start" class="hero page-top on-blue">
-    <div class="container">
-        <h1>@SiteContent.Name</h1>
+@* Dasselbe Markup steht als Startbild in wwwroot/index.html; Stile in css/shell.css, Bewegung in js/rule.js. *@
+<section id="start" class="hero">
+    <div class="hero-text">
+        <h1>
+            <span class="hero-name">@(SiteContent.Name).</span>
+            <span class="hero-claim">
+                @foreach (var part in C.Claim)
+                {
+                    <span>@part</span>@(" ")
+                }
+            </span>
+        </h1>
 
-        <div class="section-grid hero-inner">
-            <p class="hero-role">@C.HeroBadge</p>
-
-            <div class="hero-copy">
-                <p class="hero-lead">@C.Tagline</p>
-
-                <div class="btn-row hero-actions">
-                    <a class="btn btn-primary" href="#kontakt">@Chrome.HeroCtaContact</a>
-                    <a class="btn btn-secondary" href="#projekte">@Chrome.HeroCtaProjects</a>
-                    <SocialLinks />
-                </div>
-            </div>
+        <div class="hero-foot">
+            <p>@C.Intro</p>
+            <p class="hero-links">
+                <a class="link" href="#projekte">@Chrome.HeroCtaProjects</a>
+                <a class="link" href="#kontakt">@Chrome.HeroCtaContact</a>
+            </p>
         </div>
     </div>
+
+    <div class="hero-stage" aria-hidden="true"><folding-rule></folding-rule></div>
 </section>

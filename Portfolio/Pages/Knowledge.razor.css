@@ -1,0 +1,32 @@
+.library {
+    padding-top: clamp(1rem, 2vw, 2rem);
+}
+
+.library > .statement {
+    padding-block: 3rem;
+}
+
+.filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.filter button {
+    min-height: 2.75rem;
+    color: var(--muted);
+    font-size: var(--fs-lead);
+    font-weight: 600;
+}
+
+.filter button[aria-pressed="true"] {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4em;
+}
+
+.filter button:hover {
+    color: var(--ink);
+}

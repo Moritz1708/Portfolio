@@ -1,0 +1,70 @@
+.cover {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    background: var(--rule);
+    color: #fff;
+    filter: drop-shadow(0 0.4rem 0.6rem rgb(20 8 10 / 0.28));
+}
+
+.portrait {
+    aspect-ratio: 210 / 297;
+}
+
+.landscape {
+    aspect-ratio: 16 / 9;
+}
+
+svg {
+    width: 100%;
+    height: auto;
+}
+
+path {
+    stroke: #fff;
+    stroke-width: 2.4;
+}
+
+.long {
+    stroke-width: 3.6;
+}
+
+text {
+    fill: #fff;
+    font-size: 34px;
+    font-weight: 600;
+    font-stretch: 90%;
+    text-anchor: middle;
+}
+
+.cover-title {
+    margin: 10.5cqw 8.5cqw 0;
+    font-size: 9.2cqw;
+    font-weight: 700;
+    font-stretch: 84%;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    overflow-wrap: break-word;
+}
+
+.portrait.narrow .cover-title {
+    font-size: 8cqw;
+    font-stretch: 75%;
+}
+
+.landscape .cover-title {
+    margin: 4.5cqw 6cqw 0;
+    font-size: 8cqw;
+}
+
+.cover-author {
+    margin: auto 8.5cqw 8cqw;
+    font-size: max(0.6875rem, 4.4cqw);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.landscape .cover-author {
+    margin: auto 6cqw 5cqw;
+    font-size: max(0.6875rem, 3cqw);
+}
